@@ -14,6 +14,9 @@
 #include <BLEServer.h>
 #include <BLE2902.h>
 #include <BLESecurity.h>
+#if defined(CONFIG_NIMBLE_ENABLED)
+#include "host/ble_store.h"
+#endif
 #include <Preferences.h>
 #include <ESPmDNS.h>
 #include <freertos/FreeRTOS.h>
@@ -113,7 +116,7 @@
 #define BLE_DEVICE_NAME "SB-Room101"
 #define BLE_SERVICE_UUID "7c6f0001-4f3b-4c1a-9b2d-8a8b2f010101"
 #define BLE_FRAME_UUID "7c6f0002-4f3b-4c1a-9b2d-8a8b2f010101"
-#define FW_VERSION "room101-2026.11.30"
+#define FW_VERSION "room101-2026.11.30b"
 
 // Relay K1 is a CW-020 module (5 V coil, pins IN VCC GND). A low-level-input module is driven through NPN
 // transistor Q1 (BC547, R5 1k to the base, R6 10k base to GND): GPIO10 HIGH turns Q1 on, pulls IN low and closes
@@ -1592,7 +1595,32 @@ void printHelp() {
   Serial.println("  R G B W K  RGB red / green / blue / white / off (PWM)");
   Serial.println("  D          RGB channel diagnostic: each colour pin plain HIGH for 4 s");
   Serial.println("  S          read sensors      I  scan I2C      X  end bench session now");
+  Serial.println("  P          print the BLE pairing passkey   U  forget all BLE pairings (re-pair the Pi after)");
   Serial.println("  H          this help");
+}
+
+// Forget every stored BLE bond (e.g. after the Pi was reinstalled: its old keys no longer match, so a new
+// pairing is refused until the stale bond is removed). The passkey itself is kept.
+void forgetBleBonds() {
+#if defined(CONFIG_BLUEDROID_ENABLED)
+  int n = esp_ble_get_bond_device_num();
+  if (n > 0) {
+    esp_ble_bond_dev_t* list = (esp_ble_bond_dev_t*)malloc(sizeof(esp_ble_bond_dev_t) * n);
+    if (list != nullptr) {
+      esp_ble_get_bond_device_list(&n, list);
+      for (int i = 0; i < n; i++) esp_ble_remove_bond_device(list[i].bd_addr);
+      free(list);
+    }
+  }
+  Serial.printf("BLE: removed %d stored pairing(s); pair the Pi again with passkey %06lu\n", n,
+                (unsigned long)blePairingPasskey);
+#elif defined(CONFIG_NIMBLE_ENABLED)
+  int rc = ble_store_clear();
+  Serial.printf("BLE: stored pairings cleared (rc %d); pair the Pi again with passkey %06lu\n", rc,
+                (unsigned long)blePairingPasskey);
+#else
+  Serial.println("BLE: bond removal not supported by this BLE stack");
+#endif
 }
 
 void startBench(const char* what) {
@@ -1620,6 +1648,8 @@ void handleSerialCommands() {
         setRGB(0, 0, 0);
         Serial.println("Bench session ended; relay and LED OFF");
         break;
+      case 'P': case 'p': Serial.printf("BLE pairing passkey: %06lu\n", (unsigned long)blePairingPasskey); break;
+      case 'U': case 'u': forgetBleBonds(); break;
       case 'H': case 'h': case '?': printHelp(); break;
       default: break;
     }

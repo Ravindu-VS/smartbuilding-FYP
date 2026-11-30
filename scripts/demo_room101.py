@@ -150,7 +150,7 @@ def main():
         drive(0, 102, 0, "light DIM (40 %)", lambda d: d.get("light_level") == 102, 6)
         drive(0, 0, 0, "light OFF", lambda d: d.get("light_level") == 0, 5)
 
-        banner(5, "Fan through the relay: ON -> OFF", "the relay (listen for the click) and its LED, the fan")
+        banner(5, "Fan / AC command: ON -> OFF (confirmed by the board)", "the AC indicator LED and the fan state on the dashboard")
         drive(255, 0, 0, "fan ON (relay closed)", lambda d: d.get("fan_on") is True, 8)
         drive(0, 0, 0, "fan OFF (relay open)", lambda d: d.get("fan_on") is False, 6)
 
