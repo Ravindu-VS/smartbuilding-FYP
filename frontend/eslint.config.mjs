@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Third-party three.js copied as-is for the 3D twin (not our code)
+    "public/twin3d/vendor/**",
   ]),
 ]);
 
