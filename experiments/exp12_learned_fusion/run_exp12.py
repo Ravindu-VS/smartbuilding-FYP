@@ -1,6 +1,6 @@
 import sys, time, json
-from twin.runner import run_episode, make_controller, DEFAULT_START
-from twin.spec import build_spec
+from simulation.runner import run_episode, make_controller, DEFAULT_START
+from simulation.spec import build_spec
 ctrl_name, seed, days, warm = sys.argv[1], int(sys.argv[2]), float(sys.argv[3]), float(sys.argv[4])
 specs = build_spec(); transit = {r.room_id for r in specs if r.transit}
 ctrl = make_controller(ctrl_name, specs)

@@ -59,7 +59,7 @@ def main() -> int:
              "(nothing recomputed). Control results are synthetic (digital twin): 7 measured days, seeds 1-3, "
              "matched weather, occupants, sensor noise and faults; mean ± sd over seeds. A control run is reused from "
              "`experiments/results/run_cache/` only when the simulator and controller code, the policy file and the "
-             "model version it depends on are byte-identical (`rl/evaluate.py`).", "",
+             "model version it depends on are byte-identical (`ai/rl/evaluate.py`).", "",
              "## Status", "", "| experiment | status | finished | wall time |", "|---|---|---|---|"]
     for p in sorted(glob.glob(os.path.join(RES, "exp*", "status.json"))):
         with open(p, encoding="utf-8") as f:
