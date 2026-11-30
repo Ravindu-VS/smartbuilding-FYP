@@ -4,12 +4,19 @@ Live end-to-end test of Room 101 on the Raspberry Pi, against the real ESP32 boa
 
 Runs on the Pi next to the edge brain (standard library only):
 
-    python3 scripts/live_test_room101.py            # ~2 minutes, prints PASS/FAIL per check and a JSON summary
+    python3 scripts/live_test_room101.py            # ~2 minutes, prints PASS/FAIL/SKIP per check and a JSON summary
+    python3 scripts/live_test_room101.py --supply 5 # bench without the 12 V adapter (e.g. a 5 V power bank)
+
+--supply auto (default) reads the INA219 bus voltage: 9 V or more means the 12 V fan supply is connected,
+less means it is not. Without 12 V the fan cannot draw its current, so the checks that need it (bus voltage
+10.5-12.8 V, fan current ON vs OFF) are reported as SKIP with the reason, never as PASS; the relay is then
+checked through the state the board reports back.
 
 What it checks, using only what the board itself reports back:
   link      the real board is connected, sends every ~3 s, over MQTT and Bluetooth LE
   sensors   BME280, BH1750, MQ-135, PIR, INA219 present and in a plausible range
-  relay     fan ON and OFF through the relay, confirmed by the INA219 current (catches inverted wiring)
+  relay     fan ON and OFF through the relay, confirmed by the INA219 current (catches inverted wiring);
+            on a 5 V-only bench by the relay state the board reports
   light     light LED ON / DIM / OFF reported back by the board
   LEDs      status LED shows MANUAL during manual control and leaves it afterwards; AC LED reported
   AI        manual control cleared -> the AI decides again from the real readings
@@ -19,6 +26,7 @@ It changes the room only through the normal manual-override API and always clear
 """
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 import time
@@ -43,6 +51,12 @@ def post(path, body, timeout=10):
 def check(name, ok, detail=""):
     RESULTS.append({"check": name, "pass": bool(ok), "detail": detail})
     print(f"{'PASS' if ok else 'FAIL'}  {name}" + (f"  ·  {detail}" if detail else ""), flush=True)
+
+
+def skip(name, reason):
+    """A check that cannot run on this bench: listed, never counted as passed."""
+    RESULTS.append({"check": name, "pass": None, "detail": reason})
+    print(f"SKIP  {name}  ·  {reason}", flush=True)
 
 
 def room():
@@ -70,6 +84,10 @@ def override(fan, light, reason):
 
 def main():
     global HW
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--supply", choices=("auto", "12", "5"), default="auto",
+                    help="fan supply on this bench: 12 V adapter, 5 V only (power bank), or read it from the INA219")
+    args = ap.parse_args()
     h = get("/health")
     for _ in range(60):                    # the board may still be booting (e.g. right after flashing)
         if h["hardware"]["connected"]:
@@ -108,7 +126,14 @@ def main():
     check("MQ-135 read by the Pi", co2.get("rs_kohm") is not None or co2.get("adc_mv") is not None,
           f"state {co2.get('state')}, Rs {co2.get('rs_kohm')} kΩ, eCO2 {co2.get('co2_ppm')}")
     v = pm.get("voltage_v")
-    check("INA219 bus voltage 10.5–12.8 V", v is not None and 10.5 <= v <= 12.8, f"{v} V")
+    supply = args.supply if args.supply != "auto" else ("12" if v is not None and v >= 9.0 else "5")
+    print(f"fan supply: {'12 V adapter' if supply == '12' else 'no 12 V input (5 V bench)'}"
+          f" ({'given' if args.supply != 'auto' else f'read from the INA219: {v} V'})")
+    if supply == "12":
+        check("INA219 bus voltage 10.5–12.8 V", v is not None and 10.5 <= v <= 12.8, f"{v} V")
+    else:
+        check("INA219 measuring (bus voltage read, no 12 V input)", v is not None and 2.5 <= v <= 5.6, f"{v} V")
+        skip("INA219 bus voltage 10.5–12.8 V", f"no 12 V supply on this bench (bus {v} V)")
     if pm.get("voltage_v") and pm.get("current_mA") is not None and pm.get("power_mW") is not None:
         calc = pm["voltage_v"] * pm["current_mA"]
         ok = abs(calc - pm["power_mW"]) <= max(30.0, 0.08 * abs(calc))
@@ -126,7 +151,12 @@ def main():
     st_manual = (on.get("device_state") or {}).get("status_led")
     check("board reports fan ON", bool((on.get("device_state") or {}).get("fan_on")), str((on.get("device_state") or {}).get("fan_on")))
     check("board reports fan OFF", (off.get("device_state") or {}).get("fan_on") is False, str((off.get("device_state") or {}).get("fan_on")))
-    if i_on is not None and i_off is not None:
+    r_on, r_off = (on.get("device_state") or {}).get("relay_on"), (off.get("device_state") or {}).get("relay_on")
+    check("relay follows the fan command (board-reported)", r_on is True and r_off is False, f"ON → {r_on}, OFF → {r_off}")
+    if supply != "12":
+        skip("relay switches the fan (INA219 current ON vs OFF)",
+             f"needs the 12 V fan supply; on 5 V: ON {i_on} mA, OFF {i_off} mA (board electronics only)")
+    elif i_on is not None and i_off is not None:
         inverted = i_off > 40 and i_on < 15
         check("relay switches the fan (INA219 current ON vs OFF)", i_on - i_off > 40,
               f"ON {i_on:.0f} mA, OFF {i_off:.0f} mA" + ("  ← INVERTED: relay wiring does not match the firmware" if inverted else ""))
@@ -172,10 +202,13 @@ def main():
           f"{acc_l} vs {acc_r}")
     check("continual learning running", bool(ol.get("enabled")), f"{ol.get('buffer_rows')} rows, {len(ol.get('rounds') or [])} rounds")
 
-    passed = sum(1 for r in RESULTS if r["pass"])
-    print(f"\n{passed} of {len(RESULTS)} checks passed")
-    print("SUMMARY " + json.dumps({"passed": passed, "total": len(RESULTS), "results": RESULTS}))
-    return 0 if passed == len(RESULTS) else 1
+    passed = sum(1 for r in RESULTS if r["pass"] is True)
+    failed = sum(1 for r in RESULTS if r["pass"] is False)
+    skipped = sum(1 for r in RESULTS if r["pass"] is None)
+    print(f"\n{passed} passed, {failed} failed, {skipped} skipped (of {len(RESULTS)})")
+    print("SUMMARY " + json.dumps({"passed": passed, "failed": failed, "skipped": skipped, "total": len(RESULTS),
+                                   "supply": supply, "results": RESULTS}))
+    return 0 if failed == 0 else 1
 
 
 HW = "f2_office_a"
