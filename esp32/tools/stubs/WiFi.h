@@ -24,6 +24,7 @@ class IPAddress : public Printable {
   bool operator==(const IPAddress&) const { return false; }
   String toString() const { return String(); }
 };
+enum { WIFI_POWER_19_5dBm = 78, WIFI_POWER_8_5dBm = 34 };
 class WiFiClass {
  public:
   void mode(int) {}
@@ -31,10 +32,17 @@ class WiFiClass {
   int status() { return WL_CONNECTED; }
   IPAddress localIP() { return IPAddress(); }
   int32_t RSSI() { return 0; }
+  int32_t RSSI(uint8_t) { return 0; }
+  String SSID(uint8_t) { return String(); }
+  int32_t channel(uint8_t) { return 0; }
+  int encryptionType(uint8_t) { return 0; }
+  int16_t scanNetworks(bool = false, bool = false) { return 0; }
+  void scanDelete() {}
   bool disconnect(bool = false, bool = false, unsigned long = 100) { return true; }
   void reconnect() {}
   void setAutoReconnect(bool) {}
   void setSleep(bool) {}
+  bool setTxPower(int) { return true; }
   void setScanMethod(int) {}
   void setSortMethod(int) {}
   template <class Callback> void onEvent(Callback) {}

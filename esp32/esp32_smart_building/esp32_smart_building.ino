@@ -40,6 +40,10 @@
 #endif
 // Broker on the second network. Empty = the same as MQTT_BROKER_IP. Either setting may be an IP address or the
 // Pi's mDNS name (for example "raspberrypi.local"), which works when the network gives the Pi a different address.
+// Wi-Fi transmit power (see connectWiFi). WIFI_POWER_19_5dBm is the maximum.
+#ifndef WIFI_TX_POWER
+#define WIFI_TX_POWER WIFI_POWER_8_5dBm
+#endif
 #ifndef MQTT_BROKER_IP_2
 #define MQTT_BROKER_IP_2 ""
 #endif
@@ -1018,6 +1022,29 @@ void nextWifiNet() {
   }
 }
 
+// What the board can see: signal, channel and security of the configured networks (at most once a minute).
+// Weak signal (below about -80 dBm) or a WPA3-only network are the usual reasons a join fails.
+void reportWifiScan() {
+  static unsigned long lastScan = 0;
+  if (lastScan != 0 && millis() - lastScan < 60000) {
+    return;
+  }
+  lastScan = millis();
+  const int n = WiFi.scanNetworks(false, false);
+  Serial.printf("[WiFi scan] %d networks\n", n);
+  for (int i = 0; i < n; i++) {
+    bool ours = false;
+    for (int k = 0; k < WIFI_NET_COUNT; k++) {
+      if (wifiNetConfigured(k) && WiFi.SSID(i) == WIFI_NETS[k].ssid) ours = true;
+    }
+    if (ours) {
+      Serial.printf("[WiFi scan] \"%s\" RSSI %d dBm, channel %d, security %d\n", WiFi.SSID(i).c_str(),
+                    (int)WiFi.RSSI(i), (int)WiFi.channel(i), (int)WiFi.encryptionType(i));
+    }
+  }
+  WiFi.scanDelete();
+}
+
 void connectWiFi() {
   if (WiFi.status() == WL_CONNECTED) {
     setOnboardStatus(true);
@@ -1040,6 +1067,7 @@ void connectWiFi() {
     Serial.printf("Wi-Fi \"%s\" did not connect in 15 s, trying the next network...\n", WIFI_NETS[wifiNet].ssid);
     WiFi.disconnect(false, false, 1000);
     wifiBeginStarted = false;
+    reportWifiScan();
     nextWifiNet();
   }
 
@@ -1059,6 +1087,9 @@ void connectWiFi() {
   WiFi.setSleep(true);
   esp_coex_preference_set(ESP_COEX_PREFER_WIFI);   // BLE is the fallback link; Wi-Fi gets the radio first
   WiFi.begin(net.ssid, net.password);
+  // Many ESP32-S3 DevKit boards hear the router well but are not heard back at full transmit power (poor antenna
+  // matching): the join then fails with reason 2 (AUTH_EXPIRE) even at -30 dBm. A lower transmit power fixes it.
+  WiFi.setTxPower(WIFI_TX_POWER);
 }
 
 // Point the MQTT client at the broker of the network in use. An IP address is used as it is; a name ending in
@@ -1086,9 +1117,10 @@ bool resolveBroker() {
       }
       char name[64];
       snprintf(name, sizeof(name), "%.*s", (int)(n - 6), brokerHost);
-      ip = MDNS.queryHost(name, 2000);
-      if (ip == IPAddress(0, 0, 0, 0)) {
-        Serial.printf("MQTT broker %s not found on this network (mDNS)\n", brokerHost);
+      ip = MDNS.queryHost(name, 3000);
+      // Many home and 4G routers also answer for their DHCP clients' names, so try the plain name with DNS.
+      if (ip == IPAddress(0, 0, 0, 0) && !WiFi.hostByName(name, ip)) {
+        Serial.printf("MQTT broker %s not found on this network (mDNS, DNS \"%s\")\n", brokerHost, name);
         return false;
       }
     } else if (!WiFi.hostByName(brokerHost, ip)) {

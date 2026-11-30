@@ -10,6 +10,9 @@ Wants=network-online.target bluetooth.target
 Type=oneshot
 RemainAfterExit=yes
 WorkingDirectory=@PI_DIR@
+# Raspberry Pi OS starts with Bluetooth soft-blocked until a desktop turns it on: unblock and power the adapter
+ExecStartPre=-/usr/sbin/rfkill unblock bluetooth
+ExecStartPre=-/usr/bin/bluetoothctl power on
 ExecStart=/usr/bin/docker compose up -d --wait --wait-timeout 300
 ExecStop=/usr/bin/docker compose stop
 TimeoutStartSec=420

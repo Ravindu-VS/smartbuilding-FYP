@@ -28,6 +28,10 @@ chmod 600 .env
 
 step "3/6 Bluetooth and the D-Bus policy for the container"
 systemctl enable --now bluetooth
+rfkill unblock bluetooth || true             # Raspberry Pi OS Lite starts with Bluetooth soft-blocked
+bluetoothctl power on || true
+# dbus-daemon only accepts connections from uids that exist on the host: give the container's uid an account
+getent passwd 10001 >/dev/null || useradd --system --uid 10001 --no-create-home --shell /usr/sbin/nologin sb-edge
 install -m 0644 dbus/smartbuilding-ble.conf /etc/dbus-1/system.d/smartbuilding-ble.conf
 systemctl reload dbus
 echo "installed /etc/dbus-1/system.d/smartbuilding-ble.conf (uid 10001 may talk to org.bluez only)"
