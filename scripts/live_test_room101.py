@@ -130,7 +130,13 @@ def main():
         inverted = i_off > 40 and i_on < 15
         check("relay switches the fan (INA219 current ON vs OFF)", i_on - i_off > 40,
               f"ON {i_on:.0f} mA, OFF {i_off:.0f} mA" + ("  ← INVERTED: relay wiring does not match the firmware" if inverted else ""))
-    check("status LED MANUAL during manual control", st_manual == "MANUAL", str(st_manual))
+    # A warning (hot room, high CO2, failed sensor) outranks MANUAL on the status LED by design
+    warn = (on.get("device_state") or {}).get("warnings") or []
+    t_on = (on.get("sensors") or {}).get("Temperature")
+    warned = bool(warn) or (t_on is not None and t_on >= 30.0)
+    check("status LED MANUAL during manual control (WARNING outranks it)",
+          st_manual == "MANUAL" or (st_manual == "WARNING" and warned),
+          str(st_manual) + (f"  · warning active: {', '.join(warn) or f'{t_on:.1f} C'}" if st_manual == "WARNING" and warned else ""))
 
     # ---------------- light LED
     levels = {}
