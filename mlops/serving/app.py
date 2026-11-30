@@ -47,9 +47,9 @@ from prometheus_client import (CONTENT_TYPE_LATEST, CollectorRegistry, Counter, 
                                generate_latest)
 from pydantic import BaseModel, ConfigDict, Field                        # noqa: E402
 
-from ml.drift import PSI_MODERATE, PSI_SIGNIFICANT, psi                  # noqa: E402
+from ai.ml.drift import PSI_MODERATE, PSI_SIGNIFICANT, psi                  # noqa: E402
 from mlops.data import features_from_reading                             # noqa: E402
-from sbops.logs import setup as setup_logs                               # noqa: E402
+from monitoring.logs import setup as setup_logs                               # noqa: E402
 
 log = logging.getLogger("ml-api")
 SERVICE_VERSION = "1.0.0"

@@ -1,19 +1,19 @@
 # Hardware, transport and the live room (Room 101)
 
-Source of truth: `firmware/esp32_smart_building/esp32_smart_building.ino` (ESP32-S3) and
-`raspberry_pi/edge_brain.py` (Raspberry Pi 4B edge brain).
+Source of truth: `esp32/esp32_smart_building/esp32_smart_building.ino` (ESP32-S3) and
+`backend/api/edge_brain.py` (Raspberry Pi 4B edge brain).
 
 ## Status of the hardware integration
 
 | Item | Status | Evidence |
 |---|---|---|
-| Firmware source (BME280, BH1750, MQ-135, PIR, INA219, relay/fan, RGB, MQTT and BLE fallback) | implemented | `firmware/esp32_smart_building/esp32_smart_building.ino` |
+| Firmware source (BME280, BH1750, MQ-135, PIR, INA219, relay/fan, RGB, MQTT and BLE fallback) | implemented | `esp32/esp32_smart_building/esp32_smart_building.ino` |
 | Firmware compiled and flashed (previous revision) | **PASS** on the owner's PC, 20 Nov 2026 (T24) | `COMMISSIONING_REPORT.md` |
 | Firmware revision `room101-2026.11.20` (BLE MTU, holds, bench mode, sensor retry/median) | compiled for ESP32-S3 with Arduino-ESP32 core 3.3.12: 1,200,328 B flash (91 %), 67,292 B RAM (20 %); **not yet flashed** | build log in this review; flash with the runner (`--flash`) |
-| Host-side firmware syntax/core-stub check | passes for core 3.x and 2.x stubs | `firmware/tools/check_firmware.py`, `tests/test_firmware_check.py` |
+| Host-side firmware syntax/core-stub check | passes for core 3.x and 2.x stubs | `esp32/tools/check_firmware.py`, `tests/test_firmware_check.py` |
 | Commissioning runner (flash, deploy, every remaining test, evidence files) | implemented; dry-run against a simulated board and a local Mosquitto only | `scripts/commission_room101.py` |
-| Virtual board (software simulation; UCI replay or simulated Office A) | implemented, tested | `raspberry_pi/virtual_board.py`, `tests/test_virtual_board.py`, experiment 11 |
-| Edge brain HTTP ingestion | implemented, tested as a separate test path | `raspberry_pi/test_edge_brain.py`, `tests/test_integration.py` |
+| Virtual board (software simulation; UCI replay or simulated Office A) | implemented, tested | `edge/services/virtual_board.py`, `tests/test_virtual_board.py`, experiment 11 |
+| Edge brain HTTP ingestion | implemented, tested as a separate test path | `tests/test_edge_brain.py`, `tests/test_integration.py` |
 | MQTT transport (edge side) with schema, dedupe, acks, status | implemented, tested with a local broker and a simulated board | `tests/test_store_mqtt.py`, experiment 10 |
 | MQTT in the firmware | live telemetry and command acknowledgements reached the Pi (T12, T13 PASS) | `COMMISSIONING_REPORT.md` |
 | Paired BLE fallback | paired and GATT-connected (T21 PASS); sustained fallback freshness **FAIL** with the previous revision (T22) | `COMMISSIONING_REPORT.md` |
@@ -42,7 +42,7 @@ is probed again every 30 s instead of staying unavailable until the next reboot.
 
 ## Virtual board for software-only testing
 
-`raspberry_pi/virtual_board.py` stands in for the ESP32-S3 on the HTTP test path: the same HTTP POST every 3 s with
+`edge/services/virtual_board.py` stands in for the ESP32-S3 on the HTTP test path: the same HTTP POST every 3 s with
 the digital twin's payload fields, the same handling
 of the edge brain's reply (fan / LED / damper, reported back in the next reading) and the same fail-safe (fan
 and LED off when the edge brain cannot be reached). Two data sources:
@@ -93,7 +93,7 @@ rooms are unchanged (their controller is not affected).
    record the boot log, sensor presence, Wi-Fi IP/RSSI and MQTT connection. A verified flash and valid
    telemetry do not prove that physical actuator wiring works.
 6. On the Pi install `requirements/edge.txt`, ensure Mosquitto and BlueZ are running, then start
-   `raspberry_pi/run_edge.sh`. Confirm `/health`, `/api/hardware/mqtt`, and `/api/hardware/ble` actually answer.
+   `edge/services/run_edge.sh`. Confirm `/health`, `/api/hardware/mqtt`, and `/api/hardware/ble` actually answer.
 7. Pair the BLE gateway using the passkey printed by the ESP32, then confirm `connected` in
    `/api/hardware/ble`. Advertising alone is not a successful BLE connection.
 8. Observe `sb/v1/room/f2_office_a/#` on Mosquitto. Verify telemetry and status first; then send a
@@ -146,12 +146,16 @@ pin or the board.
 ## Room 101
 
 Room 101 is Office A, room id `f2_office_a`, on floor 2 ("Operations") of the twin - the only room with
-`data_source: "hardware"` in `twin/building_config.py`. The other 25 rooms (Rooms 102-126) are simulated.
+`data_source: "hardware"` in `simulation/building_config.py`. The other 25 rooms (Rooms 102-126) are simulated.
 Room numbers are labels for the report and the dashboard; the room ids are the keys everywhere in the code.
 
 ## Board pin map (from the firmware)
 
 Full circuit with every module's printed pin order and the exact header positions: [wiring/room101-wiring.html](wiring/room101-wiring.html).
+KiCad schematic (six sheets, every part): [wiring/kicad/room101/room101-schematic.pdf](wiring/kicad/room101/room101-schematic.pdf),
+project in `wiring/kicad/room101/`; regenerate and check with `python docs/wiring/kicad/check_schematic.py`.
+Perfboard layout to solder it (hole by hole, with tests): [wiring/room101-solder-board.html](wiring/room101-solder-board.html);
+regenerate with `python docs/wiring/perfboard/build.py`.
 
 | Device | Function | ESP32-S3 pins |
 |---|---|---|
@@ -232,18 +236,26 @@ nor BLE is available, or the edge command timeout expires, firmware switches the
 | Topic | Direction | QoS | Payload |
 |---|---|---|---|
 | `sb/v1/room/<room>/telemetry` | board -> edge | 1 | `sb.telemetry/1`: `room_id`, `msg_id`, sensor fields, MQ-135 raw/ADC reading, INA219 measurements and actuator state |
-| `sb/v1/room/<room>/command` | edge -> board | 1 | `sb.command/1`: backend `fan_speed`/`light_level`, or validated `fan`/`relay`/`rgb` manual fields |
+| `sb/v1/room/<room>/command/<actuator>` | edge -> board | 1 | `sb.command/1` for one actuator: `fan` (`fan_speed`, `fan` or `relay`), `light` (`light_level` or `rgb`), `ac_led`, `status_led`, `test` (`mqtt_pause`) |
+| `sb/v1/room/<room>/command` | edge -> board | 1 | legacy: `sb.command/1` with any of the fields above in one message (firmware before 2026.11.29) |
 | `sb/v1/room/<room>/ack` | board -> edge | 1 | `sb.ack/1`: `msg_id` of the command, `status` applied/rejected, `applied` actuator states |
-| `sb/v1/room/<room>/status` | board -> edge | 1, retained, last will | `{"state": "online" \| "offline"}` |
+| `sb/v1/room/<room>/status` | board -> edge | 1, retained, last will | `{"state": "online" \| "offline"}`; firmware 2026.11.29+ adds `"cmd_topics": "split"` |
 | `sb/v1/edge/status` | edge -> boards | 1, retained, last will | `{"state": "online" \| "offline"}` |
+
+Each actuator has its own command topic. A message on `command/<actuator>` may only set that actuator: the
+firmware rejects (with an `ack` of `rejected`) a `command/fan` message that also carries `rgb`, for example.
+Each message has its own `msg_id` and acknowledgement. The edge brain uses these topics for boards whose
+retained status says `"cmd_topics": "split"` and the combined legacy topic for older firmware
+(`MQTT_COMMAND_MODE=auto`, the default; `split` or `combined` force one). Over BLE, which has no topics, the
+gateway puts the topic's actuator into the message as `"actuator"`.
 
 The relay switches the fan, so `relay` and `fan` are alternate command names for the same output, not
 independent actuators. Each command needs a unique string `msg_id`. Examples for a local Pi broker:
 
 ```sh
-mosquitto_pub -h 127.0.0.1 -t sb/v1/room/f2_office_a/command \
+mosquitto_pub -h 127.0.0.1 -t sb/v1/room/f2_office_a/command/fan \
   -m '{"schema":"sb.command/1","msg_id":"manual-fan-001","fan":"ON"}'
-mosquitto_pub -h 127.0.0.1 -t sb/v1/room/f2_office_a/command \
+mosquitto_pub -h 127.0.0.1 -t sb/v1/room/f2_office_a/command/light \
   -m '{"schema":"sb.command/1","msg_id":"manual-rgb-001","rgb":"RED"}'
 ```
 
@@ -259,9 +271,9 @@ reported in telemetry and acknowledgements (`rgb_hold_s`, `fan_hold_s`), the Edg
 actuator as a verification mismatch, and the edge fail-safe still clears every hold.
 
 ```sh
-mosquitto_pub -h 127.0.0.1 -t sb/v1/room/f2_office_a/command \
+mosquitto_pub -h 127.0.0.1 -t sb/v1/room/f2_office_a/command/light \
   -m '{"schema":"sb.command/1","msg_id":"manual-rgb-002","rgb":"RED","hold_s":30}'
-mosquitto_pub -h 127.0.0.1 -t sb/v1/room/f2_office_a/command \
+mosquitto_pub -h 127.0.0.1 -t sb/v1/room/f2_office_a/command/test \
   -m '{"schema":"sb.command/1","msg_id":"ble-test-001","test":"mqtt_pause","seconds":60}'
 ```
 
@@ -311,7 +323,7 @@ boot, 94 of 95 commands acknowledged. 75 readings arrived first over BLE and 20 
 change, a 150 s capture had 27 readings and gaps of up to 30 s. A dedicated access point or phone hotspot
 for the Pi and the board will make the MQTT half far better than the shared guest network.
 
-On the Pi, install `requirements/edge.txt` and run `raspberry_pi/run_edge.sh` with Mosquitto available.
+On the Pi, install `requirements/edge.txt` and run `edge/services/run_edge.sh` with Mosquitto available.
 That launcher enables MQTT and BLE by default. For direct startup, set both `MQTT_ENABLED=1` and
 `BLE_ENABLED=1`. The gateway scans for the configured device and exposes its state at
 `GET /api/hardware/ble` (`connected`, `mqtt_connected`, `last_error`, and transfer counters). BLE status
@@ -331,7 +343,7 @@ missing broker is limited to 3 s (raised from 1.5 s, which was too short on the 
 ## CO2 from the MQ-135 (estimated, `co2_source = "mq135_estimate"`)
 
 The board has no NDIR CO2 sensor, so the Edge Brain estimates CO2 from the MQ-135
-(`raspberry_pi/co2_estimator.py`). The board sends the AO voltage (`mq135_adc_mv`); the Pi converts it:
+(`edge/services/co2_estimator.py`). The board sends the AO voltage (`mq135_adc_mv`); the Pi converts it:
 
     Vout = Vadc x divider        Rs = RL (Vcc - Vout) / Vout          (RL = 1 kOhm on the module, Vcc = 5 V)
     Rs_c = Rs / f(T, RH)         temperature/humidity correction from the datasheet curve, BME280 values
@@ -359,8 +371,8 @@ either MQTT or BLE refreshes the command timeout; BLE connection by itself does 
 
 ## Test harness (no board needed)
 
-* `python raspberry_pi/esp32_test_sender.py` - HTTP, the firmware's payload with `source: "test_sender"`.
-* `python raspberry_pi/mqtt_device_sim.py` - MQTT simulated board (first-order room model responding to its
+* `python edge/services/esp32_test_sender.py` - HTTP, the firmware's payload with `source: "test_sender"`.
+* `python edge/mqtt/mqtt_device_sim.py` - MQTT simulated board (first-order room model responding to its
   commands; options for duplicates, bad values, missing acks, going silent).
 * `scripts/start.sh harness` - local broker + simulated board + edge brain + dashboard.
 * Experiment 10 (`python experiments/run.py exp10_live_room`) runs both paths and checks ingestion,

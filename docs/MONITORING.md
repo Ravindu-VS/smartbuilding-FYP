@@ -30,7 +30,7 @@ service writes one JSON object per log line. Config lives in `monitoring/`. Evid
 | Edge brain | `:8001/metrics` | `sb_edge_up`, `sb_edge_http_requests_total`, `sb_edge_http_request_duration_seconds`, `sb_board_*`, `sb_mqtt_*`, `sb_ble_connected`, `sb_room_*{room_id,floor,source}`, `sb_twin_rooms{source}`, `sb_model_loaded`, `sb_model_live_accuracy`, `sb_model_input_psi` |
 | ML API | `:8080/metrics` | `sb_ml_*` ([MLOPS.md](MLOPS.md#monitoring-and-drift)) |
 | Ingestion | `:8090/metrics` | `sb_ingest_messages_total`, `sb_ingest_rejected_total`, `sb_ingest_rows_stored_total{table,provenance}`, `sb_ingest_duplicates_total`, `sb_ingest_db_up`, `sb_ingest_queue_depth`, `sb_ingest_db_write_seconds`, `sb_ingest_predictions_total` |
-| MLflow | `:5000/metrics` | `mlflow_http_request_*` (`--expose-prometheus`) |
+| MLflow | `:5001/metrics` (internal port; `:5000/metrics` needs the admin login) | `mlflow_http_request_*` (`--expose-prometheus`) |
 | Host, containers | node-exporter `:9100`, cAdvisor `:8080` | standard |
 
 Units are SI: power in W, current in A, voltage in V. The MQ-135 is exported as its raw response in mV, never as ppm.
@@ -80,7 +80,7 @@ active in Alertmanager at 100 s.
 
 ## Logs
 
-* **Format.** Every Python service uses `sbops.logs` (the edge brain with `LOG_FORMAT=json`): one JSON object per
+* **Format.** Every Python service uses `monitoring.logs` (the edge brain with `LOG_FORMAT=json`): one JSON object per
   line with `ts` (UTC), `level`, `service`, `logger`, `msg` and, when relevant, `room_id`, `msg_id`, `model_version`,
   `request_id`, `topic`, `status`, `duration_ms`.
 * **Secrets.** Keys that look like secrets are written as `***`; passwords and tokens are never logged (tested).

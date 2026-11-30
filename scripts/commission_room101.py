@@ -25,6 +25,7 @@ import datetime as dt
 import glob
 import json
 import os
+import re
 import platform
 import shutil
 import statistics
@@ -38,14 +39,20 @@ import uuid
 from collections import deque
 from typing import Any, Callable, Dict, List, Optional
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from edge.mqtt.mqtt_bridge import actuator_for  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOM = "f2_office_a"
 PREFIX = f"sb/v1/room/{ROOM}"
 TOPIC = {k: f"{PREFIX}/{k}" for k in ("telemetry", "command", "ack", "status", "ble_status")}
-EXPECTED_FW = "room101-2026.11.20"
+# the version of the sketch in this repository (what --flash writes to the board)
+_FW = re.search(r'#define FW_VERSION "([^"]+)"', open(os.path.join(ROOT, "esp32", "esp32_smart_building",
+                                                              "esp32_smart_building.ino"), encoding="utf-8").read())
+EXPECTED_FW = _FW.group(1) if _FW else "unknown"
 PI_DIR = "/home/pi/Desktop/Project-pi-ble"
-PI_FILES = ["raspberry_pi/ble_gateway.py", "raspberry_pi/mqtt_bridge.py", "raspberry_pi/edge_brain.py"]
-SKETCH = os.path.join(ROOT, "firmware", "esp32_smart_building")
+PI_FILES = ["edge/services/ble_gateway.py", "edge/mqtt/mqtt_bridge.py", "backend/api/edge_brain.py"]
+SKETCH = os.path.join(ROOT, "esp32", "esp32_smart_building")
 FQBN = "esp32:esp32:esp32s3"
 FRESH_S = 10.0          # the Edge Brain marks the board lost after 10 s without telemetry
 
@@ -211,10 +218,21 @@ class Bus:
             time.sleep(0.1)
         return None
 
+    def board_split(self) -> bool:
+        """True when the board's latest status says it takes per-actuator topics (firmware 2026.11.29+)."""
+        with self.lock:
+            latest = self.status[-1][1] if self.status else {}
+        return isinstance(latest, dict) and latest.get("cmd_topics") == "split"
+
     def command(self, fields: Dict[str, Any], timeout: float = 10) -> Optional[Dict[str, Any]]:
         mid = "commission-" + uuid.uuid4().hex[:12]
         msg = {"schema": "sb.command/1", "msg_id": mid, "room_id": ROOM, **fields}
-        self.client.publish(TOPIC["command"], json.dumps(msg), qos=1)
+        topic = TOPIC["command"]
+        if self.board_split():
+            actuator = actuator_for(fields)
+            topic = f"{TOPIC['command']}/{actuator}"
+            msg["actuator"] = actuator
+        self.client.publish(topic, json.dumps(msg), qos=1)
         end = time.monotonic() + timeout
         while time.monotonic() < end:
             with self.lock:
@@ -351,7 +369,7 @@ class Commissioning:
             self.run.record("T24", BLOCKED, "arduino-cli not found (install the Arduino IDE or put arduino-cli on PATH)")
             return
         if not os.path.exists(os.path.join(SKETCH, "secrets.h")):
-            self.run.record("T24", BLOCKED, "firmware/esp32_smart_building/secrets.h is missing (copy secrets.example.h)")
+            self.run.record("T24", BLOCKED, "esp32/esp32_smart_building/secrets.h is missing (copy secrets.example.h)")
             return
         say("  Close the Arduino IDE Serial Monitor first: it keeps the COM port busy.")
         self.ask.wait("Disconnect the 12 V fan/relay load supply during flashing (GPIOs change state at boot)")

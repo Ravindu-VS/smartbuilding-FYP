@@ -13,8 +13,8 @@ import time
 
 import pytest
 
-import raspberry_pi.edge_brain as eb
-from raspberry_pi.edge_brain import HARDWARE_ROOM_ID, EdgeBrain
+import backend.api.edge_brain as eb
+from backend.api.edge_brain import HARDWARE_ROOM_ID, EdgeBrain
 
 READING = {"room_id": HARDWARE_ROOM_ID, "temperature": 27.4, "humidity": 66.0, "co2": 812.0, "co2_source": "scd41_ndir",
            "lux": 140.0, "motion_detected": True, "presence": True, "presence_source": "pir",

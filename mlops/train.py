@@ -37,7 +37,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from ml.common import classification_metrics, feature_reference, git_commit, sha256_file, versions  # noqa: E402
+from ai.ml.common import classification_metrics, feature_reference, git_commit, sha256_file, versions  # noqa: E402
 from mlops import data as D                                                                        # noqa: E402
 
 log = logging.getLogger("mlops.train")
@@ -227,7 +227,7 @@ def main(argv=None) -> int:
     p.add_argument("--if-no-production", action="store_true",
                    help="exit without training when the registry already has a production version (stack start-up)")
     a = p.parse_args(argv)
-    from sbops.logs import setup
+    from monitoring.logs import setup
     setup("trainer", stream=sys.stderr)
     if a.if_no_production:
         from mlflow import MlflowClient

@@ -1,0 +1,11 @@
+# /etc/systemd/system/smartbuilding-backup.timer: daily at 02:30 local time (missed runs catch up after boot)
+[Unit]
+Description=Daily Smart Building edge backup
+
+[Timer]
+OnCalendar=*-*-* 02:30:00
+Persistent=true
+RandomizedDelaySec=10min
+
+[Install]
+WantedBy=timers.target

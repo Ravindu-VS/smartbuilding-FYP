@@ -15,15 +15,15 @@ class Blocker(importlib.abc.MetaPathFinder):
             raise ImportError(f"{name} is not part of the edge runtime")
 sys.meta_path.insert(0, Blocker())
 sys.path.insert(0, ROOT)
-import raspberry_pi.edge_brain as eb
+import backend.api.edge_brain as eb
 b = eb.EdgeBrain(speed_factor=360, warmup=False, store_path=STORE)
 for _ in range(3):
     b.tick(1.0)
 st = b.get_current_state()
 assert len(st["rooms"]) == 26
 b.inject_hardware_data({"room_id": eb.HARDWARE_ROOM_ID, "source": "test_sender", "temperature": 26.0, "humidity": 60.0, "lux": 100.0})
-from rl.ppo import Policy
-from rl.policy import PPOController, N_OBS, N_ACT
+from ai.rl.ppo import Policy
+from ai.rl.policy import PPOController, N_OBS, N_ACT
 Policy(N_OBS, N_ACT).save(STORE + ".policy.json")
 PPOController.load(STORE + ".policy.json")
 print("EDGE_OK", "pandas" in sys.modules, "sklearn" in sys.modules)

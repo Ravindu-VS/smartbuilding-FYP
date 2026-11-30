@@ -6,8 +6,8 @@ import time
 
 import pytest
 
-from raspberry_pi.mqtt_bridge import MqttBridge, topic, validate_telemetry
-from raspberry_pi.store import MIGRATIONS, Store
+from edge.mqtt.mqtt_bridge import MqttBridge, topic, validate_telemetry
+from edge.services.store import MIGRATIONS, Store
 from tests.conftest import wait_for
 
 ROOM = "f2_office_a"
@@ -138,7 +138,7 @@ def test_bridge_end_to_end_with_broker(mqtt_broker, tmp_path, monkeypatch, caplo
 
 
 def test_bridge_marks_unacknowledged_commands(mqtt_broker, tmp_path, monkeypatch):
-    import raspberry_pi.mqtt_bridge as mb
+    import edge.mqtt.mqtt_bridge as mb
     monkeypatch.setattr(mb, "ACK_TIMEOUT_S", 1.0)
     host, port = mqtt_broker
     store = Store(str(tmp_path / "e.sqlite3"))
@@ -209,3 +209,113 @@ def test_bridge_reconnects_after_broker_restart(tmp_path):
     assert any("disconnected" in e for e in events)
     bridge.stop()
     asyncio.run_coroutine_threadsafe(b2.shutdown(), loop2)
+
+
+def test_bridge_uses_per_actuator_topics_for_split_firmware(mqtt_broker, tmp_path):
+    """A board that reports "cmd_topics": "split" gets one message per actuator on command/<actuator>,
+    each with only its own fields and its own msg_id and acknowledgement."""
+    import paho.mqtt.client as mqtt
+    host, port = mqtt_broker
+    store = Store(str(tmp_path / "s.sqlite3"))
+    bridge = MqttBridge(lambda p: {"hvac_action": "NORMAL", "light_action": "ON", "fan_speed": 255, "light_level": 128,
+                                   "servo_angle": 0, "occupancy_probability": 0.8, "ac_led": "COOL", "status_led": "AI"},
+                        [ROOM], store=store, host=host, port=port, client_id="edge-split")
+    bridge.start()
+    assert wait_for(lambda: bridge.connected)
+    got = []
+    dev = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id="split-device")
+
+    def on_msg(cl, u, m):
+        cmd = json.loads(m.payload)
+        got.append((m.topic, cmd))
+        cl.publish(topic(ROOM, "ack"), json.dumps({"schema": "sb.ack/1", "msg_id": cmd["msg_id"], "status": "applied"}),
+                   qos=1)
+
+    dev.on_message = on_msg
+    dev.connect(host, port)
+    dev.subscribe([(topic(ROOM, "command"), 1), (topic(ROOM, "command/+"), 1)])
+    dev.loop_start()
+    dev.publish(topic(ROOM, "status"), json.dumps({"state": "online", "cmd_topics": "split"}), qos=1, retain=True)
+    assert wait_for(lambda: bridge.split_for(ROOM))
+    dev.publish(topic(ROOM, "telemetry"), json.dumps({"room_id": ROOM, "msg_id": "s-1", "temperature": 26.0}), qos=1)
+    assert wait_for(lambda: bridge.stats["acks"] >= 4)
+    by_topic = {t.rsplit("/", 1)[1]: c for t, c in got}
+    assert set(by_topic) == {"fan", "light", "ac_led", "status_led"}
+    assert {k for k in by_topic["fan"] if k in ("fan_speed", "light_level", "ac_led", "status_led")} == {"fan_speed"}
+    assert by_topic["light"]["light_level"] == 128 and "fan_speed" not in by_topic["light"]
+    assert by_topic["ac_led"] == {**by_topic["ac_led"], "ac_led": "COOL", "actuator": "ac_led"}
+    assert len({c["msg_id"] for c in by_topic.values()}) == 4
+    assert all(c["in_reply_to"] == "s-1" for c in by_topic.values())
+    assert store.summary()["commands"].get("applied") == 4
+    assert bridge.status()["room_cmd_topics"] == {ROOM: "split"}
+    # the board restarts with old firmware (no cmd_topics): back to the combined topic
+    dev.publish(topic(ROOM, "status"), json.dumps({"state": "online"}), qos=1, retain=True)
+    assert wait_for(lambda: not bridge.split_for(ROOM))
+    got.clear()
+    dev.publish(topic(ROOM, "telemetry"), json.dumps({"room_id": ROOM, "msg_id": "s-2", "temperature": 26.0}), qos=1)
+    assert wait_for(lambda: len(got) >= 1)
+    time.sleep(0.3)
+    assert [t for t, _ in got] == [topic(ROOM, "command")] and got[0][1]["fan_speed"] == 255
+    dev.publish(topic(ROOM, "status"), b"", qos=1, retain=True)          # clear the retained status
+    dev.loop_stop(); dev.disconnect()
+    bridge.stop()
+
+
+def test_command_topics_and_actuator_helpers():
+    import edge.mqtt.mqtt_bridge as mb
+    assert mb.command_topic(ROOM, "fan") == f"sb/v1/room/{ROOM}/command/fan"
+    assert mb.command_topic(ROOM) == f"sb/v1/room/{ROOM}/command"
+    with pytest.raises(ValueError):
+        mb.command_topic(ROOM, "heater")
+    assert mb.actuator_for({"fan": "ON", "hold_s": 30}) == "fan"
+    assert mb.actuator_for({"rgb": "RED"}) == "light"
+    with pytest.raises(ValueError):
+        mb.actuator_for({"fan": "ON", "rgb": "RED"})
+    with pytest.raises(ValueError):
+        mb.actuator_for({"hold_s": 5})
+    monkey = os.environ.get("MQTT_COMMAND_MODE")
+    try:
+        os.environ["MQTT_COMMAND_MODE"] = "sideways"
+        with pytest.raises(ValueError):
+            MqttBridge(lambda p: {}, [ROOM])
+    finally:
+        if monkey is None:
+            os.environ.pop("MQTT_COMMAND_MODE", None)
+        else:
+            os.environ["MQTT_COMMAND_MODE"] = monkey
+
+
+def test_ble_gateway_puts_the_topic_actuator_into_the_payload():
+    import edge.services.ble_gateway as bg
+    assert bg.command_actuator(bg.COMMAND_TOPIC) is None
+    assert bg.command_actuator(bg.COMMAND_TOPIC + "/light") == "light"
+    assert bg.command_actuator(bg.COMMAND_TOPIC + "/heater") is False
+    assert bg.command_actuator(bg.ACK_TOPIC) is False
+    gw = bg.BleGateway(host="127.0.0.1", port=1, redundant=True)
+    written = []
+
+    class FakeClient:
+        is_connected = True
+
+    class Msg:
+        def __init__(self, t, p):
+            self.topic, self.payload = t, p
+
+    gw._mqtt_connected = gw._ble_connected = True
+    gw._loop, gw._ble_client = object(), FakeClient()
+    gw._negotiated_mtu = lambda c: 247
+    gw._write_command = lambda client, seq, payload: written.append(json.loads(payload))
+    import asyncio
+    real = asyncio.run_coroutine_threadsafe
+    asyncio.run_coroutine_threadsafe = lambda coro, loop: type("F", (), {"add_done_callback": lambda s, cb: None})()
+    try:
+        gw._on_mqtt_message(None, None, Msg(bg.COMMAND_TOPIC + "/fan",
+                                            json.dumps({"schema": "sb.command/1", "msg_id": "m1", "fan": "ON"}).encode()))
+        gw._on_mqtt_message(None, None, Msg(bg.COMMAND_TOPIC,
+                                            json.dumps({"schema": "sb.command/1", "msg_id": "m2", "fan_speed": 0}).encode()))
+        gw._on_mqtt_message(None, None, Msg(bg.COMMAND_TOPIC + "/heater",
+                                            json.dumps({"schema": "sb.command/1", "msg_id": "m3"}).encode()))
+    finally:
+        asyncio.run_coroutine_threadsafe = real
+    assert written == [{"schema": "sb.command/1", "msg_id": "m1", "fan": "ON", "actuator": "fan"},
+                       {"schema": "sb.command/1", "msg_id": "m2", "fan_speed": 0}]

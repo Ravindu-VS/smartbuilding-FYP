@@ -28,15 +28,15 @@ wait_http() {   # url, name
 
 start_edge() {
   echo "starting edge brain (log: $LOG/edge.log)"
-  "$PY" raspberry_pi/edge_brain.py >"$LOG/edge.log" 2>&1 & pids+=($!)
+  "$PY" backend/api/edge_brain.py >"$LOG/edge.log" 2>&1 & pids+=($!)
   wait_http "http://127.0.0.1:${API_PORT:-8001}/health" "edge brain API"
 }
 
 start_dashboard() {
   command -v npm >/dev/null || { echo "npm not found: install Node.js 20+ for the dashboard"; exit 1; }
-  ( cd dashboard/fyp-research-twin && [ -d node_modules ] || npm ci )
+  ( cd frontend && [ -d node_modules ] || npm ci )
   echo "starting dashboard (log: $LOG/dashboard.log)"
-  ( cd dashboard/fyp-research-twin && npm run dev ) >"$LOG/dashboard.log" 2>&1 & pids+=($!)
+  ( cd frontend && npm run dev ) >"$LOG/dashboard.log" 2>&1 & pids+=($!)
   wait_http "http://127.0.0.1:3000" "dashboard"
 }
 
@@ -59,13 +59,13 @@ asyncio.run(main())" >"$LOG/broker.log" 2>&1 & pids+=($!)
     sleep 2
     start_edge
     echo "starting simulated board (log: $LOG/device.log) - its data is labelled synthetic"
-    "$PY" raspberry_pi/mqtt_device_sim.py --interval 3 >"$LOG/device.log" 2>&1 & pids+=($!)
+    "$PY" edge/mqtt/mqtt_device_sim.py --interval 3 >"$LOG/device.log" 2>&1 & pids+=($!)
     start_dashboard ;;
   virtual|virtual-twin)
     start_edge
     SRC=uci; [ "$MODE" = virtual-twin ] && SRC=twin
     echo "starting the virtual board ($SRC; log: $LOG/virtual_board.log) - labelled virtual_board, stored as synthetic"
-    "$PY" raspberry_pi/virtual_board.py --source "$SRC" >"$LOG/virtual_board.log" 2>&1 & pids+=($!)
+    "$PY" edge/services/virtual_board.py --source "$SRC" >"$LOG/virtual_board.log" 2>&1 & pids+=($!)
     start_dashboard ;;
   *) echo "unknown mode '$MODE' (dev | edge | live | harness | virtual | virtual-twin)"; exit 2 ;;
 esac

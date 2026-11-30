@@ -8,7 +8,7 @@ Generate synthetic building data from the digital twin (provenance "synthetic").
 One CSV (gzip) per (scenario, seed, controller) in data/synthetic/, one row per
 simulated room every --every minutes, plus <name>.meta.json with the configuration,
 scenario, seed, code version, row count, SHA-256 and the result of the validation
-checks (twin/validation.py).  The same arguments always give the same file.
+checks (simulation/validation.py).  The same arguments always give the same file.
 """
 from __future__ import annotations
 
@@ -26,9 +26,9 @@ from datetime import datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-from twin.runner import CONTROLLER_NAMES, DEFAULT_START, run_episode   # noqa: E402
-from twin.scenarios import SCENARIOS                                     # noqa: E402
-from twin.validation import validate_records                             # noqa: E402
+from simulation.runner import CONTROLLER_NAMES, DEFAULT_START, run_episode   # noqa: E402
+from simulation.scenarios import SCENARIOS                                     # noqa: E402
+from simulation.validation import validate_records                             # noqa: E402
 
 
 def git_commit() -> str:

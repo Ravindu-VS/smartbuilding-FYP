@@ -53,7 +53,7 @@ trained on UCI plus these copies, so its scores on any UCI file are not held-out
 
 ## 3. Weather for the twin (synthetic, documented)
 
-`twin/climate.py` generates Colombo weather from published monthly climate normals (1991-2020 temperature;
+`simulation/climate.py` generates Colombo weather from published monthly climate normals (1991-2020 temperature;
 NOAA 1961-1990 humidity and sunshine), deterministic per seed. It is not measured weather. Measured hourly
 Colombo weather (Open-Meteo archive, NASA POWER, Meteostat, NOAA ISD) could not be downloaded: those hosts
 are refused by this environment's network proxy and by the linked PC's shell. To add it later, download an
@@ -65,7 +65,7 @@ hourly series for 6.93 N 79.85 E and drive `ScenarioClimate` from it.
 `.meta.json` per file (configuration, code commit, SHA-256, validation result). Rows: one per simulated room
 every 5 min (1 min for the occupancy check) with the true state, what the sensors delivered (None =
 missing), validated commands, powers and outdoor conditions; provenance `synthetic`. Training seeds 11-16 and
-31; test seeds 21-23 and 32 (never used for training). Every file passed `twin/validation.py`.
+31; test seeds 21-23 and 32 (never used for training). Every file passed `simulation/validation.py`.
 
 ## Candidates considered but not used
 

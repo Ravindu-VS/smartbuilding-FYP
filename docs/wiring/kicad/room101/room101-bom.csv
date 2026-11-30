@@ -1,0 +1,48 @@
+refs,qty,value,description,manufacturer,mpn,footprint,fitted,sheet
+"C1, C2",2,470uF 25V,Aluminium electrolytic 470 uF 25 V 10x12.5 mm low ESR,Panasonic,EEU-FR1E471,Capacitor_THT:CP_Radial_D10.0mm_P5.00mm,carrier board,power
+C3,1,100nF,Ceramic 100 nF 50 V X7R 5.08 mm,KEMET,C320C104K5R5TA,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,carrier board,power
+D3,1,1N5819,"Schottky 1 A 40 V DO-41, ESP32 5 V feed",onsemi / Vishay,1N5819,Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal,carrier board,power
+F1,1,1.6 A hold,PTC resettable fuse 1.6 A hold 3.2 A trip 30 V radial,Bourns,MF-R160,,carrier board,power
+"H1, H2, H3, H4",4,M3,"Board corner hole, 3.2 mm, M3 nylon standoff",,,MountingHole:MountingHole_3.2mm_M3,carrier board,power
+J1,1,USB-A plug breakout,USB-A male to 4-pin 2.54 mm adapter board,,,,off-board module / harness,power
+P1,1,MT3608 wire pads,"4 wire holes: VIN+ AE33, VIN- AC33, VOUT- AC32, VOUT+ U34",,,,carrier board,power
+PB1,1,Baseus PPADM205,"Power bank 20000 mAh 74 Wh 22.5 W, 2x USB-A out",Baseus,PPADM205,,off-board module / harness,power
+U1,1,MT3608 boost 5 V to 12 V,"MT3608 DC-DC step-up module, set to 12.0 V",,,,off-board module / harness,power
+X4,1,USB IN socket,Female socket 1x4 2.54 mm,,,Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical,carrier board,power
+U2,1,ESP32-S3-DevKitC-1 v1.0,"ESP32-S3 dev board, plugs into X1/X2",Espressif,ESP32-S3-DevKitC-1-N8R8,,off-board module / harness,mcu
+X1,1,ESP32 J1 socket,"Female socket 1x22 2.54 mm, column 20",,,Connector_PinSocket_2.54mm:PinSocket_1x22_P2.54mm_Vertical,carrier board,mcu
+X2,1,ESP32 J3 socket,"Female socket 1x22 2.54 mm, column 30, 25.4 mm from X1",,,Connector_PinSocket_2.54mm:PinSocket_1x22_P2.54mm_Vertical,carrier board,mcu
+P3,1,BME280,Pin header 1x4 2.54 mm,,,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,carrier board,sensors
+P4,1,BH1750,Pin header 1x5 2.54 mm,,,Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical,carrier board,sensors
+P5,1,OLED,Pin header 1x4 2.54 mm,,,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,carrier board,sensors
+P6,1,PIR,Pin header 1x3 2.54 mm,,,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,carrier board,sensors
+P7,1,MQ-135,Pin header 1x4 2.54 mm,,,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,carrier board,sensors
+"R1, R3, R6",3,10k,Metal film 10 k 1 % 1/4 W,Yageo,MFR-25FBF52-10K,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,carrier board,sensors
+R2,1,15k,Metal film 15 k 1 % 1/4 W,Yageo,MFR-25FBF52-15K,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,carrier board,sensors
+R4,1,22k,Metal film 22 k 1 % 1/4 W,Yageo,MFR-25FBF52-22K,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,carrier board,sensors
+U3,1,CJMCU-219 INA219 (0x40),"High-side current/voltage monitor in the 12 V fan supply, I2C 0x40",,,,off-board module / harness,sensors
+U4,1,GY-BME280 (0x76),"Temperature, humidity, pressure, I2C 0x76",,,,off-board module / harness,sensors
+U5,1,GY-302 BH1750 (0x23),"Ambient light, I2C 0x23 (ADDR low)",,,,off-board module / harness,sensors
+U6,1,JMD0.96A-2 0.96in OLED (0x3C),"128x64 SSD1306 OLED, I2C 0x3C",,,,off-board module / harness,sensors
+U7,1,MQ-135 module,"Gas sensor module, 5 V heater; outputs up to 5 V",,,,off-board module / harness,sensors
+U8,1,HC-SR501 PIR,"PIR motion sensor, 5 V supply, 3.3 V output",,,,off-board module / harness,sensors
+X3,1,INA219 socket,Female socket 1x6 2.54 mm,,,Connector_PinSocket_2.54mm:PinSocket_1x06_P2.54mm_Vertical,carrier board,sensors
+D2,1,1N4007,"Flyback diode across the fan, 1 A 1000 V DO-41",onsemi / Vishay,1N4007,Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal,carrier board,actuators
+JP1,1,Relay option,"Pin header 1x3 + jumper cap: 1-2 option B (direct), 2-3 option A (via Q1)",,,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,carrier board,actuators
+K1,1,CW-020 relay module,1-channel 5 V relay module; fan on COM-NO,,,,off-board module / harness,actuators
+LED1,1,HW-478 RGB module,"RGB LED module, common cathode (room light)",,,,off-board module / harness,actuators
+LED2,1,RGB LED 5 mm CC,"5 mm RGB LED, common cathode, legs R-K-G-B (ac)",,,,off-board module / harness,actuators
+LED3,1,RGB LED 5 mm CC,"5 mm RGB LED, common cathode, legs R-K-G-B (status)",,,,off-board module / harness,actuators
+M1,1,12 V fan,"12 V DC brushless fan, < 0.2 A",,,,off-board module / harness,actuators
+P10,1,AC LED,Pin header 1x4 2.54 mm,,,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,carrier board,actuators
+P11,1,STATUS LED,Pin header 1x4 2.54 mm,,,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,carrier board,actuators
+P8,1,RELAY,Pin header 1x3 2.54 mm,,,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,carrier board,actuators
+P9,1,LIGHT LED,Pin header 1x4 2.54 mm,,,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,carrier board,actuators
+Q1,1,BC547B,"NPN 45 V 100 mA TO-92 (C-B-E), relay option A",onsemi,BC547BG,Package_TO_SOT_THT:TO-92_Inline,carrier board,actuators
+R5,1,1k,Metal film 1 k 1 % 1/4 W,Yageo,MFR-25FBF52-1K,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,carrier board,actuators
+"R7, R10, R13",3,150,"Metal film 150 ohm 1 % 1/4 W, light LED R",Yageo,MFR-25FBF52-150R,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,carrier board,actuators
+"R8, R9, R11, R12, R14, R15",6,68,"Metal film 68 ohm 1 % 1/4 W, light LED G",Yageo,MFR-25FBF52-68R,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,carrier board,actuators
+TB1,1,RELAY COM/NO,Screw terminal 2-pos 5.08 mm,,KF301-2P,TerminalBlock:TerminalBlock_bornier-2_P5.08mm,carrier board,actuators
+TB2,1,FAN,Screw terminal 2-pos 5.08 mm,,KF301-2P,TerminalBlock:TerminalBlock_bornier-2_P5.08mm,carrier board,actuators
+A1,1,Raspberry Pi 4 Model B,"Edge brain: MQTT broker, BLE gateway, AI models, dashboard",Raspberry Pi Ltd,SC0193/4GB,,off-board module / harness,edge
+W1,1,USB-A to USB-C cable,"USB-A to USB-C cable, 3 A, <= 1 m",,,,off-board module / harness,edge

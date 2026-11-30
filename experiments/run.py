@@ -43,8 +43,8 @@ def load_configs():
 
 
 def versions_snapshot():
-    from ml.common import git_commit, versions
-    from ml.registry import Registry
+    from ai.ml.common import git_commit, versions
+    from ai.ml.registry import Registry
     reg = Registry()
     active = {t: (reg.active(t) or {}).get("version") for t in reg.tasks()}
     data = {}
@@ -58,15 +58,15 @@ def versions_snapshot():
 
 # ---------------------------------------------------------------------------- types
 def run_control(cfg, out_dir):
-    from rl.evaluate import compare, markdown, save
+    from ai.rl.evaluate import compare, markdown, save
     policy = None
     if "ppo" in cfg["controllers"]:
-        from ml.registry import Registry
+        from ai.ml.registry import Registry
         act = Registry().active("ppo_policy")
         if act is None:
             cand = sorted(glob.glob(os.path.join(ROOT, "models", "ppo_runs", "v2_seed*", "policy_best.json")))
             if not cand:
-                return "BLOCKED", {"reason": "no PPO policy (train with python -m rl.train)"}
+                return "BLOCKED", {"reason": "no PPO policy (train with python -m ai.rl.train)"}
             policy = cfg.get("policy") or cand[0]
         else:
             policy = os.path.join(act["path"], "policy.json")
@@ -96,7 +96,7 @@ def run_control(cfg, out_dir):
 
 def extra_controller_failure():
     from datetime import datetime as dt
-    from twin.runner import run_episode
+    from simulation.runner import run_episode
 
     class Crashing:
         name = "crashing controller"
@@ -114,8 +114,8 @@ def extra_controller_failure():
 
 def extra_model_load_failure():
     import tempfile
-    from ml.registry import Registry
-    from ml.serving import LiveModels
+    from ai.ml.registry import Registry
+    from ai.ml.serving import LiveModels
     with tempfile.TemporaryDirectory() as d:
         os.makedirs(os.path.join(d, "thermal_h30", "v1"))
         with open(os.path.join(d, "thermal_h30", "v1", "model.json"), "w") as f:
@@ -132,7 +132,7 @@ def extra_model_load_failure():
 
 def extra_ppo_seed_variability():
     """Every PPO training run's best policy on the same evaluation (normal scenario, seeds 1-3)."""
-    from rl.evaluate import compare
+    from ai.rl.evaluate import compare
     out = {}
     for path in sorted(glob.glob(os.path.join(ROOT, "models", "ppo_runs", "v2_seed*", "policy_best.json"))):
         run = os.path.basename(os.path.dirname(path))
@@ -148,8 +148,8 @@ def extra_ppo_confirmation_new_seeds():
     """The approved PPO policy against the schedule and the optimiser on seeds 4-6. The reward was redesigned
     (v1 -> v2) after v1's evaluation on seeds 1-3, so this checks the result on seeds that played no part in
     that decision (and were never used for training: training uses simulator seeds >= 1000)."""
-    from ml.registry import Registry
-    from rl.evaluate import compare
+    from ai.ml.registry import Registry
+    from ai.rl.evaluate import compare
     act = Registry().active("ppo_policy")
     if act is None:
         return {"passed": False, "result": "no approved ppo_policy version"}
@@ -175,7 +175,7 @@ def run_ml(cfg, out_dir):
     import importlib
     mod = importlib.import_module(cfg["module"])
     rc = mod.main(["--no-register"])        # reproduce the evaluation; registering is a separate decision
-    report = {"ml.occupancy": "occupancy.md", "ml.thermal": "thermal.md", "ml.energy": "energy.md"}[cfg["module"]]
+    report = {"ai.ml.occupancy": "occupancy.md", "ai.ml.thermal": "thermal.md", "ai.ml.energy": "energy.md"}[cfg["module"]]
     src = os.path.join(ROOT, "docs", "results", report)
     if os.path.exists(src):
         with open(src, encoding="utf-8") as f, open(os.path.join(out_dir, "summary.md"), "w", encoding="utf-8") as g:
@@ -185,9 +185,9 @@ def run_ml(cfg, out_dir):
 
 def run_consistency(cfg, out_dir):
     from datetime import datetime as dt
-    from twin.building import TwinBuilding
-    from twin.live import LiveTwin
-    from twin.spec import build_spec
+    from simulation.building import TwinBuilding
+    from simulation.live import LiveTwin
+    from simulation.spec import build_spec
     checks = []
     b = TwinBuilding(build_spec(), 1, dt(2026, 3, 2))
     for rid in b.ids:
@@ -229,9 +229,9 @@ def run_live_room(cfg, out_dir):
     import socket
     import tempfile
     import threading
-    import raspberry_pi.edge_brain as eb
-    from raspberry_pi.edge_brain import HARDWARE_IDS, HARDWARE_ROOM_ID, EdgeBrain
-    from raspberry_pi.mqtt_bridge import MqttBridge
+    import backend.api.edge_brain as eb
+    from backend.api.edge_brain import HARDWARE_IDS, HARDWARE_ROOM_ID, EdgeBrain
+    from edge.mqtt.mqtt_bridge import MqttBridge
     checks = []
     tmp = tempfile.mkdtemp()
     brain = EdgeBrain(speed_factor=360, warmup=False, store_path=os.path.join(tmp, "edge.sqlite3"))
@@ -267,7 +267,7 @@ def run_live_room(cfg, out_dir):
     while not bridge.connected and time.time() - t0 < 10:
         time.sleep(0.1)
     checks.append(("edge connected to the MQTT broker", bridge.connected))
-    from raspberry_pi import mqtt_device_sim
+    from edge.mqtt import mqtt_device_sim
     n = int(cfg.get("messages", 40))
     rc = mqtt_device_sim.main(["--host", "127.0.0.1", "--port", str(port), "--interval", str(cfg.get("interval_s", 0.2)),
                                "--count", str(n), "--duplicate-every", "10", "--bad-every", "13"])
@@ -295,7 +295,7 @@ def run_live_room(cfg, out_dir):
     asyncio.run_coroutine_threadsafe(broker.shutdown(), loop)
     rows = [{"check": k, "passed": bool(v)} for k, v in checks]
     with open(os.path.join(out_dir, "summary.md"), "w", encoding="utf-8") as f:
-        f.write(f"# {cfg['title']}\n\nTest harness: HTTP test payload and raspberry_pi/mqtt_device_sim.py over a local "
+        f.write(f"# {cfg['title']}\n\nTest harness: HTTP test payload and edge/mqtt/mqtt_device_sim.py over a local "
                 "MQTT broker (amqtt). **Physical verification with the ESP32-S3 board: not performed in this "
                 "environment (no board attached).**\n\n| check | result |\n|---|---|\n")
         for r in rows:
@@ -311,10 +311,10 @@ def _replay_variant(name: str, drop, ai_enabled: bool, start: str, end: str, see
     """Room 101's own pipeline (HardwareRoomController: PIR(+mmWave)+CO2 fusion -> multi-objective controller ->
     safety layer) fed with the virtual board's readings, every 3 s of dataset time, from the UCI replay."""
     from datetime import datetime as dt, timedelta
-    from raspberry_pi.virtual_board import UciSource, VirtualBoard
-    from twin.hardware_room import HardwareRoomController
-    from twin.spec import build_spec
-    from raspberry_pi.edge_brain import humidity_ratio
+    from edge.services.virtual_board import UciSource, VirtualBoard
+    from simulation.hardware_room import HardwareRoomController
+    from simulation.spec import build_spec
+    from backend.api.edge_brain import humidity_ratio
     spec = next(r for r in build_spec() if r.room_id == "f2_office_a")
     ctrl = HardwareRoomController(spec)
     src = UciSource(start, minutes_per_post=3.0 / 60.0, loop=False)
@@ -352,10 +352,10 @@ def run_real_room_replay(cfg, out_dir):
     """Experiment 11: Room 101's pipeline on replayed real data (UCI), before the hardware arrives."""
     import numpy as np
     from concurrent.futures import ProcessPoolExecutor
-    from ml.common import classification_metrics
-    from ml.portable import Portable
-    from ml.registry import Registry
-    from raspberry_pi.virtual_board import load_uci
+    from ai.ml.common import classification_metrics
+    from ai.ml.portable import Portable
+    from ai.ml.registry import Registry
+    from edge.services.virtual_board import load_uci
     start, end, seed = cfg["start"], cfg["end"], int(cfg.get("seed", 1))
     variants = [("full board: PIR + mmWave + CO2 (quiet sensors)", [], True, False),
                 ("full board, noisy sensors (10x false triggers)", [], True, True),
@@ -368,7 +368,7 @@ def run_real_room_replay(cfg, out_dir):
     rows = {r["time"]: r for r in load_uci()}
     act = Registry().active("occupancy_rf")
     rf = Portable.load(os.path.join(act["path"], "model.json"))
-    from raspberry_pi.edge_brain import humidity_ratio
+    from backend.api.edge_brain import humidity_ratio
     results, table = {}, []
     for name, minutes, info in outs:
         ts = sorted(minutes)
@@ -393,9 +393,9 @@ def run_real_room_replay(cfg, out_dir):
 
     # end-to-end through the edge brain's HTTP API (Flask test client) with the virtual board, both sources
     import tempfile
-    import raspberry_pi.edge_brain as eb
-    from raspberry_pi.edge_brain import EdgeBrain, HARDWARE_ROOM_ID
-    from raspberry_pi.virtual_board import TwinSource, UciSource, VirtualBoard
+    import backend.api.edge_brain as eb
+    from backend.api.edge_brain import EdgeBrain, HARDWARE_ROOM_ID
+    from edge.services.virtual_board import TwinSource, UciSource, VirtualBoard
     tmp = tempfile.mkdtemp()
     brain = EdgeBrain(speed_factor=360, warmup=False, store_path=os.path.join(tmp, "edge.sqlite3"))
     eb.brain = brain
@@ -439,7 +439,7 @@ def run_real_room_replay(cfg, out_dir):
 
     with open(os.path.join(out_dir, "summary.md"), "w", encoding="utf-8") as f:
         f.write(f"# {cfg['title']}\n\nRoom 101's pipeline (PIR(+mmWave)+CO2 fusion -> multi-objective controller -> "
-                f"safety layer, `twin/hardware_room.py`) fed by the virtual board (`raspberry_pi/virtual_board.py`) "
+                f"safety layer, `simulation/hardware_room.py`) fed by the virtual board (`edge/services/virtual_board.py`) "
                 f"replaying the UCI office measurements of {start[:10]} - {end[:10]} (held out from every UCI-trained "
                 "model) every 3 s of dataset time. Temperature, humidity, light and CO2 are the recorded values; PIR, "
                 "mmWave, MQ-2 and INA226 come from sensor models driven by the recorded occupancy, so the presence "

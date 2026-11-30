@@ -5,14 +5,14 @@
 The repository had a stable-baselines3 PPO agent (`archive/legacy_v1/agents/`, `control/ppo_controller.py`,
 `models/ppo_building_controller.zip`) trained on the first simulator. It could not be run: the simulator it
 was trained on is superseded, and PyTorch/SB3 cannot be installed here (no CPU wheel index reachable). The
-algorithm is kept - PPO - and re-implemented in numpy (`rl/ppo.py`), which also keeps the Raspberry Pi free
+algorithm is kept - PPO - and re-implemented in numpy (`ai/rl/ppo.py`), which also keeps the Raspberry Pi free
 of PyTorch. No second RL framework was added.
 
 Correctness of the implementation: analytic gradients equal finite differences (`tests/test_rl.py`), GAE on
 known values, and CartPole-v1 solved (deterministic evaluation 500/500 steps on 3 seeds;
-`experiments/results/ppo_cartpole.json`, `python -m rl.cartpole_check`).
+`experiments/results/ppo_cartpole.json`, `python -m ai.rl.cartpole_check`).
 
-## Environment (`rl/env.py`)
+## Environment (`ai/rl/env.py`)
 
 The 25 simulated rooms of the twin (ISO 13790 physics, synthetic Colombo weather, stochastic occupants and
 sensors). One policy is shared by all rooms (each room is one sample per step; parameter sharing). This is a
@@ -25,7 +25,7 @@ described as one. `RoomControlEnv` is the gymnasium view of one room (passes gym
   to the design set-point, humidity, CO2 (+ missing flag) and its 15-min trend, the live PIR + CO2 fusion
   estimate, PIR in the last 2/10 min, inside operating hours, time of day, weekday, outdoor temperature,
   daylight estimate, current light level, AC mode and set-point, AC sub-meter power, minutes since the AC
-  command changed, room area, capacity and activity level (`rl/policy.py`).
+  command changed, room area, capacity and activity level (`ai/rl/policy.py`).
 * **Actions (12)** - light {OFF, DIM, ON} x AC {ECO, LOW (27 C), NORMAL at design + 1 C, NORMAL at design};
   set-points 22-27 C only; the AC command may change at most once per 10 min. No actuator the building does
   not have (the fresh-air fan stays under the safety rule R4).
@@ -50,7 +50,7 @@ described as one. `RoomControlEnv` is the gymnasium view of one room (passes gym
   (evaluation seeds 1-3 are never used for training). Faults (sensor dropout, outages, AC failures) are kept
   for evaluation only.
 
-## Training (`python -m rl.train --seed k`)
+## Training (`python -m ai.rl.train --seed k`)
 
 PPO: clipped surrogate (0.2), GAE (gamma 0.99, lambda 0.95), Adam lr 1e-3 decaying, 10 epochs, minibatch
 512, entropy 0.005 -> 0.001, value coefficient 0.5, gradient-norm clip 0.5, actor and critic 64-64 tanh.
@@ -69,7 +69,7 @@ invalid action) and the SafetyLayer. It controls simulated rooms only; the real 
 multi-objective controller. It is selectable in the live twin (`POST /api/simulation/controller
 {"controller": "ppo"}`) only after the `ppo_policy` registry version passed its acceptance tests.
 
-## Comparison protocol (`python -m rl.evaluate`, experiments 1 and 5-8)
+## Comparison protocol (`python -m ai.rl.evaluate`, experiments 1 and 5-8)
 
 Controllers: conventional schedule (lights on + AC at design set-point during operating hours), the
 project's original rule (thresholds on the Random Forest probability), the multi-objective optimiser

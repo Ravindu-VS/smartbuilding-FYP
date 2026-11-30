@@ -16,7 +16,7 @@ import time
 
 import pytest
 
-from ingestion.service import REAL_BOARD_SOURCES, Ingestor, to_row
+from edge.ingestion.service import REAL_BOARD_SOURCES, Ingestor, to_row
 
 DSN = os.environ.get("TEST_DATABASE_URL")
 ROOM = "f2_office_a"
@@ -52,7 +52,7 @@ def free_port():
 
 # ------------------------------------------------------------------ unit
 def test_provenance_rule_matches_the_edge_brain():
-    from raspberry_pi.edge_brain import REAL_BOARD_SOURCES as EDGE
+    from backend.api.edge_brain import REAL_BOARD_SOURCES as EDGE
     assert tuple(REAL_BOARD_SOURCES) == tuple(EDGE)
 
 

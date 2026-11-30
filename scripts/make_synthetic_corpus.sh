@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The synthetic corpus used to train and test the thermal and twin-energy models
-# (ml/thermal.py, ml/energy.py).  Training and test use different seeds; the test set
+# (ai/ml/thermal.py, ai/ml/energy.py).  Training and test use different seeds; the test set
 # also has a scenario never seen in training (hvac_reduced).  ~15 min on 2 vCPUs.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -16,7 +16,7 @@ $G --scenario low_occupancy  --seed 16 --days 7  --controller schedule
 $G --scenario normal         --seed 21 --days 7  --controller mo
 $G --scenario hot_weather    --seed 22 --days 7  --controller schedule
 $G --scenario hvac_reduced   --seed 23 --days 7  --controller mo
-# one-minute rows for the occupancy domain check (ml/occupancy.py --synthetic)
+# one-minute rows for the occupancy domain check (ai/ml/occupancy.py --synthetic)
 G1="python3 scripts/generate_synthetic.py --every 1 --warmup-days 2"
 $G1 --scenario normal --seed 31 --days 7 --controller mo
 $G1 --scenario normal --seed 32 --days 4 --controller schedule

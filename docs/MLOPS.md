@@ -4,7 +4,7 @@ The occupancy model's whole life: data → validation → features → training 
 promotion gate → serving → monitoring → retraining. Code in `mlops/`, tests in `tests/test_mlops.py` and
 `tests/test_ml_api.py`, evidence in [evidence/mlops-registry.txt](evidence/mlops-registry.txt).
 
-The edge brain's own models (`ml/`, numpy-portable, own registry with acceptance tests, continual learning on the
+The edge brain's own models (`ai/ml/`, numpy-portable, own registry with acceptance tests, continual learning on the
 Pi) keep running as before; see [ML.md](ML.md). The MLflow pipeline is the cloud-side lifecycle around them.
 
 ## The model and why
@@ -36,10 +36,16 @@ Pi) keep running as before; see [ML.md](ML.md). The MLflow pipeline is the cloud
 
 ```
 python -m mlops.train                              # local MLflow store in output/mlflow/
-MLFLOW_TRACKING_URI=http://localhost:5000 python -m mlops.train
+MLFLOW_TRACKING_URI=http://localhost:5000 MLFLOW_TRACKING_USERNAME=admin MLFLOW_TRACKING_PASSWORD=<MLFLOW_ADMIN_PASSWORD> \
+  python -m mlops.train
 python -m mlops.train --feature-set with_co2 --no-register      # comparison run only
 docker compose run --rm trainer python -m mlops.train           # in the stack
 ```
+
+The stack's MLflow server asks for a login (MLflow's basic-auth app, `infrastructure/mlflow`): the UI at
+http://localhost:5000 and the trainer use `admin` with `MLFLOW_ADMIN_PASSWORD`; the model API uses the read-only
+user `ml-api` (`MLFLOW_READER_PASSWORD`), which can load models but not change or delete them. Clients take the
+login from `MLFLOW_TRACKING_USERNAME` / `MLFLOW_TRACKING_PASSWORD`. A local run without a server needs neither.
 
 ## Registry: versions, aliases, gate
 

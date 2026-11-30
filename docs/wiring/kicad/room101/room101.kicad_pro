@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "filename": "room101.kicad_pro",
+    "version": 1
+  },
+  "sheets": [
+    [
+      "3c7eec38-b7a4-59e7-8b37-43e8bc65587a",
+      "Root"
+    ],
+    [
+      "467d3197-f8c3-5d9d-bb19-63f5ab3af656",
+      "Power"
+    ],
+    [
+      "ad3c943a-2231-5533-a386-41f5c0232adc",
+      "MCU"
+    ],
+    [
+      "831c2d00-8bc4-5e9a-ac61-0c8c635425d5",
+      "Sensors"
+    ],
+    [
+      "95755840-7f47-54b4-8070-894d422292bc",
+      "Actuators and indicators"
+    ],
+    [
+      "16ff5821-46f5-569b-a2d5-2e7b23fc94e9",
+      "Edge node"
+    ]
+  ]
+}

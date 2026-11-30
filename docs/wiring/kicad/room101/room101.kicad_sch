@@ -1,0 +1,140 @@
+(kicad_sch
+  (version 20230121)
+  (generator eeschema)
+  (uuid "3c7eec38-b7a4-59e7-8b37-43e8bc65587a")
+  (paper "A3")
+  (title_block
+    (title "Room 101 node: system overview")
+    (date "2026-11-29")
+    (rev "F")
+    (company "KDU FYP: Smart Building")
+    (comment 1 "R. V. Rathnayaka (D/BCE/23/0011)")
+    (comment 2 "Perfboard layout: docs/wiring/room101-solder-board.html")
+    (comment 3 "Source: docs/wiring/kicad/room101_sch.py (generated)"))
+  (lib_symbols)
+  (sheet
+    (at 25.4 30.48)
+    (size 111.76 50.8)
+    (fields_autoplaced)
+    (stroke (width 0.1524) (type solid))
+    (fill (color 0 0 0 0))
+    (uuid "467d3197-f8c3-5d9d-bb19-63f5ab3af656")
+    (property
+      "Sheetname"
+      "Power"
+      (at 25.4 29.7688 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom)))
+    (property
+      "Sheetfile"
+      "power.kicad_sch"
+      (at 25.4 81.8738 0)
+      (effects (font (size 1.27 1.27)) (justify left top)))
+    (instances (project "room101" (path "/3c7eec38-b7a4-59e7-8b37-43e8bc65587a" (page "2")))))
+  (text
+    "Power bank PB1, USB entry J1/X4,\nF1, C1, D3, C3, MT3608 U1 (P1), C2,\nmounting holes H1-H4"
+    (at 27.94 34.29 0)
+    (effects (font (size 1.27 1.27)) (justify left top))
+    (uuid "5ef80b88-6835-5a1c-9718-88af1895f231"))
+  (sheet
+    (at 152.4 30.48)
+    (size 111.76 50.8)
+    (fields_autoplaced)
+    (stroke (width 0.1524) (type solid))
+    (fill (color 0 0 0 0))
+    (uuid "ad3c943a-2231-5533-a386-41f5c0232adc")
+    (property
+      "Sheetname"
+      "MCU"
+      (at 152.4 29.7688 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom)))
+    (property
+      "Sheetfile"
+      "mcu.kicad_sch"
+      (at 152.4 81.8738 0)
+      (effects (font (size 1.27 1.27)) (justify left top)))
+    (instances (project "room101" (path "/3c7eec38-b7a4-59e7-8b37-43e8bc65587a" (page "3")))))
+  (text
+    "ESP32-S3-DevKitC-1 U2\non sockets X1 (J1) and X2 (J3)"
+    (at 154.94 34.29 0)
+    (effects (font (size 1.27 1.27)) (justify left top))
+    (uuid "7938b066-c812-5009-8e12-b7a1242a2577"))
+  (sheet
+    (at 279.4 30.48)
+    (size 111.76 50.8)
+    (fields_autoplaced)
+    (stroke (width 0.1524) (type solid))
+    (fill (color 0 0 0 0))
+    (uuid "831c2d00-8bc4-5e9a-ac61-0c8c635425d5")
+    (property
+      "Sheetname"
+      "Sensors"
+      (at 279.4 29.7688 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom)))
+    (property
+      "Sheetfile"
+      "sensors.kicad_sch"
+      (at 279.4 81.8738 0)
+      (effects (font (size 1.27 1.27)) (justify left top)))
+    (instances (project "room101" (path "/3c7eec38-b7a4-59e7-8b37-43e8bc65587a" (page "4")))))
+  (text
+    "BME280 U4, BH1750 U5, OLED U6,\nINA219 U3 (X3), PIR U8, MQ-135 U7,\ndividers R1-R4"
+    (at 281.94 34.29 0)
+    (effects (font (size 1.27 1.27)) (justify left top))
+    (uuid "89a9fa1e-99fa-52b9-aa0a-bde962a6788f"))
+  (sheet
+    (at 25.4 101.6)
+    (size 111.76 50.8)
+    (fields_autoplaced)
+    (stroke (width 0.1524) (type solid))
+    (fill (color 0 0 0 0))
+    (uuid "95755840-7f47-54b4-8070-894d422292bc")
+    (property
+      "Sheetname"
+      "Actuators and indicators"
+      (at 25.4 100.8888 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom)))
+    (property
+      "Sheetfile"
+      "actuators.kicad_sch"
+      (at 25.4 152.9938 0)
+      (effects (font (size 1.27 1.27)) (justify left top)))
+    (instances (project "room101" (path "/3c7eec38-b7a4-59e7-8b37-43e8bc65587a" (page "5")))))
+  (text
+    "Q1, R5, R6, JP1, relay K1 (P8),\nTB1, TB2, fan M1, D2,\nLED1-LED3 (P9-P11), R7-R15"
+    (at 27.94 105.41 0)
+    (effects (font (size 1.27 1.27)) (justify left top))
+    (uuid "636b42ee-cad4-588d-8648-ec73c014f82b"))
+  (sheet
+    (at 152.4 101.6)
+    (size 111.76 50.8)
+    (fields_autoplaced)
+    (stroke (width 0.1524) (type solid))
+    (fill (color 0 0 0 0))
+    (uuid "16ff5821-46f5-569b-a2d5-2e7b23fc94e9")
+    (property
+      "Sheetname"
+      "Edge node"
+      (at 152.4 100.8888 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom)))
+    (property
+      "Sheetfile"
+      "edge.kicad_sch"
+      (at 152.4 152.9938 0)
+      (effects (font (size 1.27 1.27)) (justify left top)))
+    (instances (project "room101" (path "/3c7eec38-b7a4-59e7-8b37-43e8bc65587a" (page "6")))))
+  (text
+    "Raspberry Pi 4B A1,\nUSB-A to USB-C cable W1"
+    (at 154.94 105.41 0)
+    (effects (font (size 1.27 1.27)) (justify left top))
+    (uuid "5eb48f96-e692-5863-89fd-1c34ace5167d"))
+  (text
+    "Room 101 node, hardware rev F"
+    (at 25.4 177.8 0)
+    (effects (font (size 3 3) bold) (justify left bottom))
+    (uuid "ae92ab96-2bd3-52b2-9919-bf0d29a87634"))
+  (text
+    "Power: Baseus PPADM205 power bank. Port 1: USB-A plug board, F1, +5V rail: ESP32 (through D3), sensors,\nrelay, MQ-135 heater, and the MT3608 boost (+12V fan supply). Port 2: USB-A to USB-C cable, Raspberry Pi 4B.\nControl: the ESP32-S3 reads BME280, BH1750, INA219, PIR and MQ-135, drives the fan relay and three RGB\nLEDs, shows status on the OLED, and talks to the Pi over Wi-Fi (MQTT) and BLE. The Pi runs the broker,\nthe edge brain, the AI models, the digital twin and the dashboard.\n\nConventions: every net is named. Global labels cross sheets; power symbols and labels of the same\nname are one net. Parts whose Fitted field says off-board plug into the board's headers and sockets.\nDesignators match the parts list and the perfboard layout. Firmware room101-2026.11.30 (PIN_ defines).\n\nRevision E: relay on GPIO10 direct, 5 V from USB. Revision F: power bank, D3/C3 ESP32 feed, F1 fuse,\nMT3608 12 V fan supply, INA219 on the fan supply, Q1 driver with JP1 option jumper for the CW-020,\nmounting holes."
+    (at 25.4 187.96 0)
+    (effects (font (size 1.27 1.27)) (justify left top))
+    (uuid "a9b671aa-cfb0-5511-b513-e9800cbc730b"))
+  (sheet_instances (path "/" (page "1"))))

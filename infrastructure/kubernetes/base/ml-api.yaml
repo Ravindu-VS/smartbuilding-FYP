@@ -31,6 +31,9 @@ spec:
           env:
             - name: ADMIN_TOKEN
               valueFrom: {secretKeyRef: {name: smartbuilding-secrets, key: ML_ADMIN_TOKEN, optional: true}}
+            - {name: MLFLOW_TRACKING_USERNAME, value: ml-api}      # read-only MLflow user
+            - name: MLFLOW_TRACKING_PASSWORD
+              valueFrom: {secretKeyRef: {name: smartbuilding-secrets, key: MLFLOW_READER_PASSWORD}}
           ports: [{name: http, containerPort: 8080}]
           readinessProbe: {httpGet: {path: /health/ready, port: http}, periodSeconds: 5, failureThreshold: 3}
           lifecycle:

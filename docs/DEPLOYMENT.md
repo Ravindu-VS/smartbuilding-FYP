@@ -13,7 +13,7 @@
 python3 -m pip install -r requirements/edge.txt     # Raspberry Pi: inference and control only
 python3 -m pip install -r requirements/train.txt    # development PC: data, training, evaluation
 python3 -m pip install -r requirements/dev.txt      # + tests (pytest, local MQTT broker)
-cd dashboard/fyp-research-twin && npm ci            # dashboard
+cd frontend && npm ci            # dashboard
 ```
 (On Debian/Ubuntu system Python add `--break-system-packages` or use a virtual environment.)
 
@@ -36,17 +36,42 @@ Start-up waits for each service's health check and stops with a clear message if
 The first start of the edge brain runs the AI's 7-day learning week (cached in `output/twin_cache/`).
 Environment variables of the edge brain: `SPEED_FACTOR` (360), `API_PORT` (8001), `API_HOST`, `HW_TIMEOUT_S`
 (10), `OUTDOOR_TEMP_C` (30, assumed for the real room), `TWIN_SEED`, `TWIN_WARMUP`, `AI_DEFAULT`,
-`EDGE_DB` (store path; `none` disables), `SNAPSHOT_S` (60), `MQTT_ENABLED`, `ADMIN_TOKEN`.
+`EDGE_DB` (store: a SQLite file path, or `postgresql://user@host:port/db` with the password in `PGPASSWORD`;
+`none` disables), `SNAPSHOT_S` (60), `MQTT_ENABLED`, `MQTT_COMMAND_MODE` (`auto`), `ADMIN_TOKEN`.
 
 ## Raspberry Pi 4B
 
+### In containers (current set-up)
+
+Mosquitto, PostgreSQL and the edge brain (with the BLE gateway and the dashboard) run under Docker Compose:
+[DEVOPS.md, Raspberry Pi stack](DEVOPS.md#raspberry-pi-stack-infrastructurepi).
+
+1. Raspberry Pi OS 64-bit, Docker Engine with the compose plugin (Docker's Debian repository), BlueZ.
+2. `cd infrastructure/pi && cp .env.example .env` and set every `CHANGE_ME` (`openssl rand -hex 16`).
+3. Stop the native services if they run (`sudo systemctl disable --now mosquitto`; the edge brain's user service).
+4. `sudo ./install.sh --migrate-sqlite /home/pi/Desktop/Project-pi-ble/output/edge_store.sqlite3` copies the existing
+   history into PostgreSQL; leave the option out on a new Pi.
+5. Board: put `MQTT_USERNAME "device"` and the `MQTT_DEVICE_PASSWORD` value into `secrets.h` and flash firmware
+   2026.11.29 (per-actuator command topics; older firmware still works through the combined topic).
+6. Check: `docker compose ps` (three healthy), `curl -fsS localhost:8001/health`, the dashboard at
+   `http://<pi-ip>:8001/`, `/api/hardware/mqtt` (`room_cmd_topics: split`) and `/api/hardware/ble`.
+7. Host hardening: `sudo ./harden.sh --lan 172.16.0.0/24` (your LAN) shows what it will change; add `--apply`.
+   Install your SSH key first (`ssh-copy-id pi@<pi-ip>`) if you want password logins turned off.
+
+### Native (previous set-up)
+
+A Pi that already runs natively from the old layout (`raspberry_pi/edge_brain.py`) keeps running until it pulls
+this version. After the pull, point the user service at `edge/services/run_edge.sh` (as in
+`edge/services/systemd/edge-brain.service.example`) and run `systemctl --user daemon-reload`; the store, models and
+`output/` stay where they are.
+
 1. Raspberry Pi OS 64-bit, Python 3.11+; `git clone` the repository (models are in git as numpy-only JSON).
 2. `python3 -m pip install -r requirements/edge.txt` (no pandas / torch on the Pi; scikit-learn is optional and
-   only used by the background continual-learning thread, `ml/online_learning.py`).
+   only used by the background continual-learning thread, `ai/ml/online_learning.py`).
 3. Optional broker: `sudo apt install mosquitto`, a `password_file`, `listener 1883 127.0.0.1` (or TLS on 8883
    for remote boards); then `MQTT_ENABLED=1`. The current commissioning broker is anonymous and has TLS
    disabled on the trusted LAN; do not expose it through router port forwarding.
-4. Install/enable BlueZ and start the Edge Brain with `raspberry_pi/run_edge.sh` (`MQTT_ENABLED=1` and
+4. Install/enable BlueZ and start the Edge Brain with `edge/services/run_edge.sh` (`MQTT_ENABLED=1` and
    `BLE_ENABLED=1` by default). Keep BLE disabled until the host controller is powered/unblocked and
    pairing is authorized. The commissioned Pi has its radio powered and the gateway paired with
    `SB-Room101` (commissioning T21). Retrieve the pairing passkey from the Serial Monitor for a new pairing and
@@ -62,7 +87,7 @@ Environment variables of the edge brain: `SPEED_FACTOR` (360), `API_PORT` (8001)
    with the firmware (`scripts/commission_room101.py --deploy-pi` backs them up and copies them). `Linger=yes` is configured for the Pi user service so it can start without an
    interactive login; reboot recovery was tested on 23 Nov 2026 (commissioning T18: Mosquitto, the Edge
    Brain, the BLE link and the board all came back without manual steps). The system-level
-   `raspberry_pi/systemd/edge-brain.service.example` is an alternative, not installed on this Pi; edit its
+   `edge/services/systemd/edge-brain.service.example` is an alternative, not installed on this Pi; edit its
    project path and service security settings before using it. Verify `/health` and
    `/api/hardware/mqtt` after any deployment or restart.
 7. **Dashboard on the Pi (final setup).** Build the static dashboard once (`bash scripts/build_dashboard_for_pi.sh`
@@ -84,7 +109,7 @@ and protection designed for that equipment. Software tests do not make the syste
 
 ## Container stack, Kubernetes and Azure (cloud side)
 
-The Pi keeps running the edge natively (above). The platform services run in containers anywhere else:
+The Pi runs its own edge stack (above). The platform services run in containers anywhere else:
 
 | Where | How | Guide |
 |---|---|---|
@@ -96,7 +121,7 @@ The Pi keeps running the edge natively (above). The platform services run in con
 
 1. `/metrics` on the Pi: `python3 -m pip install prometheus-client==0.26.0`, restart `edge-brain`, check
    `curl localhost:8001/metrics | head`. Add the Pi to `monitoring/prometheus/targets/edge-pi.yml`.
-2. MQTT bridge: copy `infrastructure/mosquitto/bridge-to-cloud.conf.example` to `/etc/mosquitto/conf.d/` on the Pi,
+2. MQTT bridge: copy `edge/mqtt/mosquitto/bridge-to-cloud.conf.example` to `/etc/mosquitto/conf.d/` on the Pi,
    set the cloud address and the `edge` password, then `sudo systemctl restart mosquitto`. The bridge queues while
    the link is down; Room 101 is controlled locally either way.
 3. Ingestion in the cloud stores every reading with provenance `physical` (sender `esp32_room101`) and asks the

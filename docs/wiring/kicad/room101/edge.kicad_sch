@@ -1,0 +1,321 @@
+(kicad_sch
+  (version 20230121)
+  (generator eeschema)
+  (uuid "0cba01a8-47dc-5062-a8ff-9808cedfb720")
+  (paper "A3")
+  (title_block
+    (title "Room 101 node: Edge node")
+    (date "2026-11-29")
+    (rev "F")
+    (company "KDU FYP: Smart Building")
+    (comment 1 "R. V. Rathnayaka (D/BCE/23/0011)")
+    (comment 2 "Perfboard layout: docs/wiring/room101-solder-board.html")
+    (comment 3 "Source: docs/wiring/kicad/room101_sch.py (generated)"))
+  (lib_symbols
+    (symbol
+      "room101:Cable_USB-A_USB-C"
+      (pin_names (offset 1.016))
+      (in_bom yes)
+      (on_board yes)
+      (property
+        "Reference"
+        "W"
+        (at -10.16 6.35 0)
+        (effects (font (size 1.27 1.27)) (justify left bottom)))
+      (property
+        "Value"
+        "Cable_USB-A_USB-C"
+        (at -10.16 -8.89 0)
+        (effects (font (size 1.27 1.27)) (justify left top)))
+      (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (symbol
+        "Cable_USB-A_USB-C_0_1"
+        (rectangle
+          (start -10.16 5.08)
+          (end 10.16 -7.62)
+          (stroke (width 0.254) (type default))
+          (fill (type background)))
+        (text "3 A rated, <= 1 m" (at 0 -3.81 0) (effects (font (size 1.27 1.27) italic))))
+      (symbol
+        "Cable_USB-A_USB-C_1_1"
+        (pin
+          passive
+          line
+          (at -12.7 2.54 0)
+          (length 2.54)
+          (name "A VBUS" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27)))))
+        (pin
+          passive
+          line
+          (at -12.7 0 0)
+          (length 2.54)
+          (name "A GND" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27)))))
+        (pin
+          passive
+          line
+          (at 12.7 2.54 180)
+          (length 2.54)
+          (name "C VBUS" (effects (font (size 1.27 1.27))))
+          (number "3" (effects (font (size 1.27 1.27)))))
+        (pin
+          passive
+          line
+          (at 12.7 0 180)
+          (length 2.54)
+          (name "C GND" (effects (font (size 1.27 1.27))))
+          (number "4" (effects (font (size 1.27 1.27)))))))
+    (symbol
+      "room101:RaspberryPi_4B"
+      (pin_names (offset 1.016))
+      (in_bom yes)
+      (on_board yes)
+      (property
+        "Reference"
+        "A"
+        (at -25.4 8.89 0)
+        (effects (font (size 1.27 1.27)) (justify left bottom)))
+      (property
+        "Value"
+        "RaspberryPi_4B"
+        (at -25.4 -11.43 0)
+        (effects (font (size 1.27 1.27)) (justify left top)))
+      (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (symbol
+        "RaspberryPi_4B_0_1"
+        (rectangle
+          (start -25.4 7.62)
+          (end 25.4 -10.16)
+          (stroke (width 0.254) (type default))
+          (fill (type background)))
+        (text "BCM2711, Wi-Fi 802.11ac, BLE 5.0" (at 0 -1.27 0) (effects (font (size 1.27 1.27) italic)))
+        (text "Mosquitto :1883, edge brain :8001" (at 0 -3.81 0) (effects (font (size 1.27 1.27) italic)))
+        (text "40-pin GPIO header: not used" (at 0 -6.35 0) (effects (font (size 1.27 1.27) italic))))
+      (symbol
+        "RaspberryPi_4B_1_1"
+        (pin
+          power_in
+          line
+          (at -27.94 5.08 0)
+          (length 2.54)
+          (name "USB-C VBUS" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27)))))
+        (pin
+          power_in
+          line
+          (at -27.94 2.54 0)
+          (length 2.54)
+          (name "USB-C GND" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27))))))))
+  (symbol
+    (lib_id "room101:Cable_USB-A_USB-C")
+    (at 101.6 76.2 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board no)
+    (dnp no)
+    (uuid "f58c240d-7dce-5bb8-a1db-029b9447282b")
+    (property
+      "Reference"
+      "W1"
+      (at 91.44 69.85 0)
+      (effects (font (size 1.27 1.27) bold) (justify left)))
+    (property
+      "Value"
+      "USB-A to USB-C cable"
+      (at 91.44 85.09 0)
+      (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "" (at 101.6 76.2 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~" (at 101.6 76.2 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Manufacturer" "" (at 101.6 76.2 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 101.6 76.2 0) (effects (font (size 1.27 1.27)) hide))
+    (property
+      "Description"
+      "USB-A to USB-C cable, 3 A, <= 1 m"
+      (at 101.6 76.2 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property
+      "Fitted"
+      "off-board module / harness"
+      (at 101.6 76.2 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "332f8a64-9290-5648-9696-16953bf59906"))
+    (pin "2" (uuid "5e16312e-69ec-5f8b-8471-906e78d3f8da"))
+    (pin "3" (uuid "3b311f17-de69-5b2a-a434-a83e32da1216"))
+    (pin "4" (uuid "61176e87-08aa-54d4-88e3-177d6eae0fe5"))
+    (instances
+      (project
+        "room101"
+        (path
+          "/3c7eec38-b7a4-59e7-8b37-43e8bc65587a/16ff5821-46f5-569b-a2d5-2e7b23fc94e9"
+          (reference "W1")
+          (unit 1)))))
+  (wire
+    (pts (xy 88.9 73.66) (xy 83.82 73.66))
+    (stroke (width 0) (type default))
+    (uuid "3f672794-b023-5a4f-816c-3e1cbd40ee62"))
+  (global_label
+    "PI_VBUS"
+    (shape passive)
+    (at 83.82 73.66 180)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid "792b4094-fe6d-5e28-9255-6a40518885e9")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 83.82 73.66 180)
+      (effects (font (size 1.27 1.27)) (justify right) hide)))
+  (wire
+    (pts (xy 88.9 76.2) (xy 83.82 76.2))
+    (stroke (width 0) (type default))
+    (uuid "4894e8be-e2fe-5919-8ffd-f59067081017"))
+  (global_label
+    "PI_GND"
+    (shape passive)
+    (at 83.82 76.2 180)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid "86cdd72b-bb3a-5395-974f-42e1a9e81413")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 83.82 76.2 180)
+      (effects (font (size 1.27 1.27)) (justify right) hide)))
+  (wire
+    (pts (xy 114.3 73.66) (xy 119.38 73.66))
+    (stroke (width 0) (type default))
+    (uuid "a6923eac-9919-524b-a082-83654e08febe"))
+  (global_label
+    "PI_VBUS"
+    (shape passive)
+    (at 119.38 73.66 0)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify left))
+    (uuid "51caa35e-8e72-58bc-b084-1d87f087d7df")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 119.38 73.66 0)
+      (effects (font (size 1.27 1.27)) (justify left) hide)))
+  (wire
+    (pts (xy 114.3 76.2) (xy 119.38 76.2))
+    (stroke (width 0) (type default))
+    (uuid "6093b005-4bf9-578c-a58c-ca872a15752c"))
+  (global_label
+    "PI_GND"
+    (shape passive)
+    (at 119.38 76.2 0)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify left))
+    (uuid "cd39da6b-6c7f-5a2f-9977-07bba27767d0")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 119.38 76.2 0)
+      (effects (font (size 1.27 1.27)) (justify left) hide)))
+  (symbol
+    (lib_id "room101:RaspberryPi_4B")
+    (at 213.36 76.2 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board no)
+    (dnp no)
+    (uuid "bf6d7540-3abe-59ec-b9b4-ea4a45b23d4d")
+    (property
+      "Reference"
+      "A1"
+      (at 187.96 67.31 0)
+      (effects (font (size 1.27 1.27) bold) (justify left)))
+    (property
+      "Value"
+      "Raspberry Pi 4 Model B"
+      (at 187.96 87.63 0)
+      (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "" (at 213.36 76.2 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~" (at 213.36 76.2 0) (effects (font (size 1.27 1.27)) hide))
+    (property
+      "Manufacturer"
+      "Raspberry Pi Ltd"
+      (at 213.36 76.2 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "SC0193/4GB" (at 213.36 76.2 0) (effects (font (size 1.27 1.27)) hide))
+    (property
+      "Description"
+      "Edge brain: MQTT broker, BLE gateway, AI models, dashboard"
+      (at 213.36 76.2 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property
+      "Fitted"
+      "off-board module / harness"
+      (at 213.36 76.2 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "e965a72e-5313-50de-ac22-066e7bdc0fc9"))
+    (pin "2" (uuid "af4d08a6-b5a9-525d-840c-317fda465fe3"))
+    (instances
+      (project
+        "room101"
+        (path
+          "/3c7eec38-b7a4-59e7-8b37-43e8bc65587a/16ff5821-46f5-569b-a2d5-2e7b23fc94e9"
+          (reference "A1")
+          (unit 1)))))
+  (wire
+    (pts (xy 185.42 71.12) (xy 180.34 71.12))
+    (stroke (width 0) (type default))
+    (uuid "45ff37dc-1634-57c2-968c-1a30c5cef7b5"))
+  (global_label
+    "PI_VBUS"
+    (shape input)
+    (at 180.34 71.12 180)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid "eff77ec0-c8fd-5cfd-8c0e-7f8ac79940e4")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 180.34 71.12 180)
+      (effects (font (size 1.27 1.27)) (justify right) hide)))
+  (wire
+    (pts (xy 185.42 73.66) (xy 180.34 73.66))
+    (stroke (width 0) (type default))
+    (uuid "8bc0e78f-9944-5a2f-9682-3b8fc93141f2"))
+  (global_label
+    "PI_GND"
+    (shape input)
+    (at 180.34 73.66 180)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid "52170b94-a959-5fa9-8d80-d2890eed94d3")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 180.34 73.66 180)
+      (effects (font (size 1.27 1.27)) (justify right) hide)))
+  (rectangle
+    (start 35.56 35.56)
+    (end 284.48 116.84)
+    (stroke (width 0) (type dash))
+    (fill (type none))
+    (uuid "af5653e7-797f-56cf-986a-7f7c1aa86ca3"))
+  (text
+    "Edge node supply (power bank port 2, sheet 2)"
+    (at 36.83 38.1 0)
+    (effects (font (size 1.778 1.778) bold) (justify left bottom))
+    (uuid "f508b347-b508-5818-b23a-355bc32c9e90"))
+  (text
+    "No wire runs between the Raspberry Pi and the carrier board; they share only the power bank.\nData: Wi-Fi MQTT (sb/v1/room/f2_office_a/...) to Mosquitto on the Pi, and BLE as the second link.\nFlashing: a PC on the DevKit's USB-UART port (Arduino IDE or arduino-cli).\nThe Pi 4B is specified for 5.1 V / 3 A. On a 5 V bank port, check under load that\nvcgencmd get_throttled reads 0x0 (no under-voltage); use a short 3 A cable."
+    (at 35.56 132.08 0)
+    (effects (font (size 1.27 1.27)) (justify left top))
+    (uuid "bca2f59b-83b2-5a59-be0e-2e2e57b692de"))
+  (polyline
+    (pts (xy 284.48 76.2) (xy 375.92 76.2))
+    (stroke (width 0.3) (type dash))
+    (uuid "072ce9a2-7021-56c5-bdc4-6faa74e24a14"))
+  (text
+    "Wi-Fi 2.4 GHz (MQTT) and BLE 5.0\nto U2 ESP32-S3 on sheet 3"
+    (at 289.56 68.58 0)
+    (effects (font (size 1.27 1.27)) (justify left top))
+    (uuid "a624a439-a63c-553a-91a0-e11e805c00cf")))

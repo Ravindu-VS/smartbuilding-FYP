@@ -4,11 +4,11 @@ from datetime import datetime
 
 import pytest
 
-from twin.building import LIGHT_LEVELS, TwinBuilding
-from twin.climate import ColomboClimate
-from twin.physics import RoomPhysics
-from twin.safety import SETPOINT_RANGE, SafetyLayer
-from twin.spec import build_spec, room_number_map
+from simulation.building import LIGHT_LEVELS, TwinBuilding
+from simulation.climate import ColomboClimate
+from simulation.physics import RoomPhysics
+from ai.safety import SETPOINT_RANGE, SafetyLayer
+from simulation.spec import build_spec, room_number_map
 
 START = datetime(2026, 3, 2, 0, 0)
 

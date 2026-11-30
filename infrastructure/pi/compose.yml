@@ -1,0 +1,122 @@
+# Raspberry Pi 4B edge stack in containers (approved decision 4): Mosquitto, PostgreSQL (the edge store,
+# approved decision 1) and the edge brain with its BLE gateway, dashboard and /metrics.
+#
+#   cd infrastructure/pi && cp .env.example .env    # set every CHANGE_ME (openssl rand -hex 16)
+#   sudo ./install.sh                                # once: Docker, BLE D-Bus policy, boot service, daily backup
+#   docker compose pull || docker compose build      # arm64 image from GHCR, or built on the Pi (~15 min)
+#   docker compose up -d && docker compose ps        # all three (healthy)
+#
+# The board talks to Mosquitto on the Pi's LAN address (port 1883, user "device"); the dashboard is on :8001.
+# BLE: the edge brain reaches the host's BlueZ through the D-Bus system socket; dbus/smartbuilding-ble.conf
+# lets the container's user (uid 10001) use org.bluez, nothing else. No privileged mode, no host network.
+# GPIO: the Room 101 actuators are on the ESP32. The Pi's optional GPIO demo output (physical_output.py)
+# stays in simulation mode in the container.
+
+x-restart: &restart
+  restart: unless-stopped
+
+x-logging: &logging
+  logging:
+    driver: json-file
+    options: {max-size: "10m", max-file: "3"}
+
+services:
+  mosquitto:
+    image: ${MOSQUITTO_IMAGE:-eclipse-mosquitto:2.0.20}
+    <<: [*restart, *logging]
+    entrypoint: ["/bin/sh", "/mosquitto/init/start.sh"]
+    environment:
+      MQTT_EDGE_PASSWORD: ${MQTT_EDGE_PASSWORD:?set MQTT_EDGE_PASSWORD in .env}
+      MQTT_DEVICE_PASSWORD: ${MQTT_DEVICE_PASSWORD:?set MQTT_DEVICE_PASSWORD in .env}
+      MQTT_INGEST_PASSWORD: ${MQTT_INGEST_PASSWORD:?set MQTT_INGEST_PASSWORD in .env}
+    volumes:
+      - ../../edge/mqtt/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ../../edge/mqtt/mosquitto/acl:/mosquitto/config/acl:ro
+      - ../../edge/mqtt/mosquitto/start.sh:/mosquitto/init/start.sh:ro
+      - mosquitto-data:/mosquitto/data
+    ports: ["${MQTT_BIND:-0.0.0.0}:1883:1883"]      # the board connects over the LAN
+    healthcheck:
+      test: ["CMD-SHELL", "mosquitto_sub -h 127.0.0.1 -u edge -P \"$$MQTT_EDGE_PASSWORD\" -t '$$SYS/broker/uptime' -C 1 -W 5 >/dev/null"]
+      interval: 15s
+      timeout: 8s
+      retries: 6
+      start_period: 10s
+
+  postgres:
+    image: ${POSTGRES_IMAGE:-postgres:16-alpine}
+    <<: [*restart, *logging]
+    environment:
+      POSTGRES_USER: sbadmin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: postgres
+      EDGE_DB_PASSWORD: ${EDGE_DB_PASSWORD:?set EDGE_DB_PASSWORD in .env}
+    volumes:
+      - ./postgres-init:/docker-entrypoint-initdb.d:ro
+      - postgres-data:/var/lib/postgresql/data
+    # not published: only the edge brain (same compose network) and the backup job connect
+    shm_size: 128mb
+    command: ["postgres", "-c", "shared_buffers=128MB", "-c", "max_connections=30", "-c", "synchronous_commit=on"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sbadmin -d edge"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  edge-brain:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/edge-brain.Dockerfile
+      args:
+        PYTHON_IMAGE: ${PYTHON_IMAGE:-python:3.12-slim}
+        NODE_IMAGE: ${NODE_IMAGE:-node:22-bookworm-slim}
+    image: ${REGISTRY:-ghcr.io/ravindu-vs/smartbuilding}/edge-brain:${PI_TAG:-pi-latest}
+    <<: [*restart, *logging]
+    environment:
+      EDGE_DB: postgresql://edge@postgres:5432/edge
+      PGPASSWORD: ${EDGE_DB_PASSWORD}
+      MQTT_ENABLED: "1"
+      MQTT_HOST: mosquitto
+      MQTT_PORT: "1883"
+      MQTT_USERNAME: edge
+      MQTT_PASSWORD: ${MQTT_EDGE_PASSWORD}
+      MQTT_COMMAND_MODE: ${MQTT_COMMAND_MODE:-auto}
+      BLE_ENABLED: ${BLE_ENABLED:-1}
+      DBUS_SYSTEM_BUS_ADDRESS: unix:path=/run/dbus/system_bus_socket
+      ADMIN_TOKEN: ${EDGE_ADMIN_TOKEN:-}
+      SPEED_FACTOR: ${SPEED_FACTOR:-360}
+      TZ: ${TZ:-Asia/Colombo}
+    volumes:
+      - edge-output:/app/output
+      - /run/dbus/system_bus_socket:/run/dbus/system_bus_socket     # BlueZ on the host (BLE fallback)
+    ports: ["${EDGE_BIND:-0.0.0.0}:8001:8001"]       # dashboard and API on the LAN
+    # root filesystem stays writable: continual learning updates models/ inside the image's volume-less tree
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    mem_limit: ${EDGE_MEM_LIMIT:-1g}
+    depends_on:
+      mosquitto: {condition: service_healthy}
+      postgres: {condition: service_healthy}
+
+  backup:               # daily via systemd (smartbuilding-backup.timer), or: docker compose --profile backup run --rm backup
+    image: ${POSTGRES_IMAGE:-postgres:16-alpine}
+    profiles: [backup]
+    restart: "no"
+    entrypoint: ["/bin/sh", "/scripts/backup.sh"]
+    environment:
+      PGHOST: postgres
+      PGUSER: sbadmin
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      DB_OWNERS: "edge:edge"
+      BACKUP_KEEP: ${BACKUP_KEEP:-14}
+    volumes:
+      - ../../scripts/backup:/scripts:ro
+      - ${BACKUP_DIR:-./backups}:/backups
+      - edge-output:/data/edge-output:ro
+    depends_on:
+      postgres: {condition: service_healthy}
+
+volumes:
+  mosquitto-data:
+  postgres-data:
+  edge-output:

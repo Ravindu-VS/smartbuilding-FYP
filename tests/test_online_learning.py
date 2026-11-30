@@ -6,8 +6,8 @@ from datetime import datetime, timedelta
 import numpy as np
 import pytest
 
-from ml.learned_fusion import LearnedFusionEstimator
-from twin.controllers import Observation
+from ai.ml.learned_fusion import LearnedFusionEstimator
+from ai.controllers import Observation
 
 FEATS = ["pir_2min", "pir_10min", "pir_20min", "pir_log", "CO2", "CO2_d5", "CO2_d15", "CO2_std15",
          "T_d15", "HR_d15", "hour_sin", "hour_cos", "weekday"]
@@ -57,7 +57,7 @@ def test_without_a_model_the_hand_built_estimate_is_used():
 
 
 def _fake_registry(tmp_path):
-    from ml.registry import Registry
+    from ai.ml.registry import Registry
     reg = Registry(str(tmp_path / "registry"))
     os.makedirs(os.path.join(reg.root, "occupancy_twin_fusion", "v1"), exist_ok=True)
     with open(os.path.join(reg.root, "occupancy_twin_fusion", "v1", "metadata.json"), "w") as f:
@@ -75,7 +75,7 @@ def _data(n, rng):
 
 def test_online_round_promotes_a_better_model_and_keeps_a_record(tmp_path):
     pytest.importorskip("sklearn")
-    from ml.online_learning import OnlineLearner
+    from ai.ml.online_learning import OnlineLearner
     reg = _fake_registry(tmp_path)
     promoted = []
     lrn = OnlineLearner(FEATS, on_promoted=lambda: promoted.append(1), registry=reg, min_rows=10)
@@ -98,7 +98,7 @@ def test_online_round_promotes_a_better_model_and_keeps_a_record(tmp_path):
 
 def test_online_round_keeps_the_approved_model_when_the_candidate_is_not_better(tmp_path):
     pytest.importorskip("sklearn")
-    from ml.online_learning import OnlineLearner
+    from ai.ml.online_learning import OnlineLearner
     reg = _fake_registry(tmp_path)
     lrn = OnlineLearner(FEATS, registry=reg, min_rows=10)
     rng = np.random.default_rng(2)
@@ -114,7 +114,7 @@ def test_online_round_keeps_the_approved_model_when_the_candidate_is_not_better(
 
 
 def test_learning_is_disabled_without_scikit_learn_or_by_switch(monkeypatch):
-    from ml.online_learning import OnlineLearner
+    from ai.ml.online_learning import OnlineLearner
     monkeypatch.setenv("ONLINE_LEARNING", "0")
     lrn = OnlineLearner(FEATS)
     lrn.add(datetime(2026, 3, 2), np.zeros((2, len(FEATS))), np.array([0, 1]), np.array([0.1, 0.9]), np.array([0.1, 0.9]))

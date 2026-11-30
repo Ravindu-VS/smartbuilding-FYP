@@ -1,4 +1,4 @@
-"""The virtual board (raspberry_pi/virtual_board.py) behaves like the firmware on the wire, its data is never
+"""The virtual board (edge/services/virtual_board.py) behaves like the firmware on the wire, its data is never
 taken for the real board, and Room 101's controller applies the vacancy rule."""
 import os
 import re
@@ -7,10 +7,10 @@ from datetime import datetime, timedelta
 
 import pytest
 
-from raspberry_pi.virtual_board import TwinSource, UciSource, VirtualBoard, load_uci
+from edge.services.virtual_board import TwinSource, UciSource, VirtualBoard, load_uci
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-INO = os.path.join(ROOT, "firmware", "esp32_smart_building", "esp32_smart_building.ino")
+INO = os.path.join(ROOT, "esp32", "esp32_smart_building", "esp32_smart_building.ino")
 
 
 def firmware_fields():
@@ -23,7 +23,7 @@ def firmware_fields():
 
 
 def test_uci_replay_uses_the_recorded_values():
-    from raspberry_pi.co2_estimator import Mq135Co2Estimator, correction_factor
+    from edge.services.co2_estimator import Mq135Co2Estimator, correction_factor
     rows = {r["time"]: r for r in load_uci()}
     assert len(rows) > 20000
     board = VirtualBoard(UciSource("2015-02-11T15:00", 1.0), seed=3)
@@ -87,8 +87,8 @@ def test_bench_v1_profile_keeps_the_earlier_sensor_set_for_experiment_11():
 
 
 def test_edge_brain_estimates_co2_from_the_virtual_mq135():
-    import raspberry_pi.edge_brain as eb
-    from raspberry_pi.edge_brain import EdgeBrain
+    import backend.api.edge_brain as eb
+    from backend.api.edge_brain import EdgeBrain
     tmp = tempfile.mkdtemp()
     old = eb.MQ135_CALIBRATION_FILE
     eb.MQ135_CALIBRATION_FILE = os.path.join(tmp, "mq.json")
@@ -123,8 +123,8 @@ def test_room_model_responds_to_the_ac_command():
 
 
 def test_edge_brain_labels_virtual_board_and_stores_synthetic():
-    import raspberry_pi.edge_brain as eb
-    from raspberry_pi.edge_brain import EdgeBrain, HARDWARE_ROOM_ID
+    import backend.api.edge_brain as eb
+    from backend.api.edge_brain import EdgeBrain, HARDWARE_ROOM_ID
     brain = EdgeBrain(speed_factor=360, warmup=False, store_path=os.path.join(tempfile.mkdtemp(), "e.sqlite3"))
     eb.brain = brain
     c = eb.app.test_client()
@@ -141,8 +141,8 @@ def test_edge_brain_labels_virtual_board_and_stores_synthetic():
 
 
 def test_vacancy_rule_turns_lights_and_ac_off_despite_high_co2():
-    from twin.hardware_room import HardwareRoomController
-    from twin.spec import build_spec
+    from simulation.hardware_room import HardwareRoomController
+    from simulation.spec import build_spec
     spec = next(r for r in build_spec() if r.room_id == "f2_office_a")
     ctrl = HardwareRoomController(spec)
     t0 = datetime(2026, 3, 2, 18, 0)

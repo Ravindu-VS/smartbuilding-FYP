@@ -1,0 +1,14 @@
+# Installed by infrastructure/pi/harden.sh: LAN-only access to the ports Docker publishes (1883, 8001).
+[Unit]
+Description=Smart Building: LAN-only rule for Docker-published ports (DOCKER-USER)
+After=docker.service
+Requires=docker.service
+PartOf=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=@FW@
+
+[Install]
+WantedBy=multi-user.target docker.service

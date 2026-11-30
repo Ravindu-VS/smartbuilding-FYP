@@ -14,9 +14,9 @@ import pytest
 pytest.importorskip("prometheus_client")
 from prometheus_client.parser import text_string_to_metric_families  # noqa: E402
 
-import raspberry_pi.edge_brain as eb                                   # noqa: E402
-from raspberry_pi.test_edge_brain import BOARD_READING, new_brain      # noqa: E402
-from sbops.logs import JsonFormatter                                   # noqa: E402
+import backend.api.edge_brain as eb                                   # noqa: E402
+from tests.test_edge_brain import BOARD_READING, new_brain      # noqa: E402
+from monitoring.logs import JsonFormatter                                   # noqa: E402
 
 eb.MQ135_CALIBRATION_FILE = os.path.join(tempfile.mkdtemp(prefix="mq135-obs-"), "mq135_calibration.json")
 
@@ -111,7 +111,7 @@ def test_json_log_line_has_service_level_and_context_and_redacts_secrets():
     assert line["service"] == "ingestion" and line["level"] == "WARNING"
     assert line["room_id"] == "f2_office_a" and line["msg"] == "rejected reading"
     assert line["ts"].endswith("Z")
-    from sbops.logs import redact
+    from monitoring.logs import redact
     assert redact({"mqtt_password": "x", "room_id": "r"}) == {"mqtt_password": "***", "room_id": "r"}
 
 

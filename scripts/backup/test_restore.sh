@@ -12,7 +12,7 @@ models_before=$(dc exec -T postgres psql -U sbadmin -d mlflow -tAc "SELECT count
 echo "   telemetry rows: $rows_before, MLflow model versions: $models_before"
 echo "2. backup"
 dc --profile backup run --rm -T backup | tail -3
-latest=$(ls -1d ${BACKUP_DIR:-./backups}/20*Z | sort | tail -1)
+latest=$(find "${BACKUP_DIR:-./backups}" -mindepth 1 -maxdepth 1 -type d -name '20*Z' | sort | tail -1)
 echo "3. simulate data loss: drop the telemetry table and the MLflow registry rows"
 dc stop ingestion >/dev/null
 psql_sb "DROP TABLE telemetry CASCADE" >/dev/null
@@ -25,5 +25,8 @@ found=$(psql_sb "SELECT count(*) FROM telemetry WHERE msg_id='$marker'")
 models_after=$(dc exec -T postgres psql -U sbadmin -d mlflow -tAc "SELECT count(*) FROM model_versions")
 dc start ingestion >/dev/null
 echo "5. verify: telemetry rows $rows_after (marker found: $found), MLflow model versions $models_after"
-[ "$found" = 1 ] && [ "$rows_after" -ge "$rows_before" ] && [ "$models_after" = "$models_before" ] \
-  && echo "RESTORE TEST PASSED" || { echo "RESTORE TEST FAILED"; exit 1; }
+if [ "$found" = 1 ] && [ "$rows_after" -ge "$rows_before" ] && [ "$models_after" = "$models_before" ]; then
+  echo "RESTORE TEST PASSED"
+else
+  echo "RESTORE TEST FAILED"; exit 1
+fi

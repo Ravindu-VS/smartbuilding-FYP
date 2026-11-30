@@ -1,9 +1,9 @@
 # Building simulation (digital twin)
 
-Code: `twin/physics.py` (room model), `twin/building.py` (25 rooms, partitions), `twin/climate.py` (weather),
-`twin/occupancy.py` (people), `twin/sensors.py` (sensor models), `twin/spec.py` + `twin/building_config.py`
-(geometry and per-type parameters), `twin/scenarios.py` (scenarios and faults), `twin/runner.py` (episodes),
-`twin/validation.py` (plausibility checks). It is a simplified thermal model for control studies, not a
+Code: `simulation/physics.py` (room model), `simulation/building.py` (25 rooms, partitions), `simulation/climate.py` (weather),
+`simulation/occupancy.py` (people), `simulation/sensors.py` (sensor models), `simulation/spec.py` + `simulation/building_config.py`
+(geometry and per-type parameters), `simulation/scenarios.py` (scenarios and faults), `simulation/runner.py` (episodes),
+`simulation/validation.py` (plausibility checks). It is a simplified thermal model for control studies, not a
 validated whole-building or CFD simulation.
 
 ## Building
@@ -11,7 +11,7 @@ validated whole-building or CFD simulation.
 Five floors (0 Retail & Lobby, 1 Health & Recreation, 2 Operations, 3 Residential, 4 Penthouse), 26 rooms.
 Room 101 (Office A, `f2_office_a`) is the real room and is not simulated; the other 25 rooms (Rooms 102-126)
 each have their own geometry, exposure, window area, AC size, lighting, plug loads, occupancy profile and
-activity level (`twin/spec.py` TYPE_PARAMS). Heat flows between neighbouring rooms on the same floor through
+activity level (`simulation/spec.py` TYPE_PARAMS). Heat flows between neighbouring rooms on the same floor through
 shared partitions (U = 2.0 W/m2K); floor slabs are treated as adiabatic.
 
 ## Thermal model: ISO 13790 5R1C, explicit Euler, 15 s step
@@ -63,12 +63,12 @@ is not a CO2 instrument.
 
 * Weather: synthetic Colombo climate from monthly normals (not measured; see docs/DATASETS.md), clear-sky
   (Haurwitz) and cloud (Kasten-Czeplak) irradiance, deterministic per seed and date.
-* Occupants: per-type stochastic daily profiles from the hourly schedules in `twin/building_config.py`,
+* Occupants: per-type stochastic daily profiles from the hourly schedules in `simulation/building_config.py`,
   seeded; the thesis's office, meeting-room and kitchen models for those types.
 * Sensors: Gaussian noise (0.1 K, 1 %RH, 2 % light, 10 ppm + 1 % CO2) and 60 s first-order lag; PIR as a
   Poisson process (one detectable movement per occupant per minute, false trigger once per 10 h).
 
-## Scenarios and faults (`twin/scenarios.py`)
+## Scenarios and faults (`simulation/scenarios.py`)
 
 | Scenario | What changes |
 |---|---|
@@ -88,7 +88,7 @@ Rooms affected are chosen from the seed. Faults in readings change only what the
 (> 5 min) data, and the `GuardedController` then falls back to the rule-based schedule (F1), as it does when
 a controller raises (F2) or returns an invalid action (F3).
 
-## Validation checks (`twin/validation.py`)
+## Validation checks (`simulation/validation.py`)
 
 Ranges (air 10-50 C, RH 0-100 %, CO2 >= 380 ppm, illuminance and powers >= 0, occupants 0..capacity),
 equipment consistency (no AC power when off, lighting power = installed x level, total = AC + lighting +

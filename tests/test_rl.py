@@ -4,11 +4,11 @@ from datetime import datetime, timedelta
 import numpy as np
 import pytest
 
-from rl.policy import AC_DWELL_S, N_ACT, N_OBS, PPOController, action_command
-from rl.ppo import Policy, _softmax, gae
-from twin.controllers import Observation
-from twin.runner import run_episode
-from twin.safety import SETPOINT_RANGE
+from ai.rl.policy import AC_DWELL_S, N_ACT, N_OBS, PPOController, action_command
+from ai.rl.ppo import Policy, _softmax, gae
+from ai.controllers import Observation
+from simulation.runner import run_episode
+from ai.safety import SETPOINT_RANGE
 
 
 def test_actor_and_critic_gradients_match_finite_differences():
@@ -55,7 +55,7 @@ def test_policy_save_load_roundtrip_and_shape_check(tmp_path):
 
 
 def test_environment_reset_step_shapes_rewards_and_truncation():
-    from rl.env import BuildingVecEnv
+    from ai.rl.env import BuildingVecEnv
     env = BuildingVecEnv(days=1 / 24, warmup_h=0.5)
     o = env.reset(seed=11, scenario="normal", start=datetime(2026, 3, 2, 9))
     assert o.shape == (25, N_OBS) and np.isfinite(o).all()
@@ -78,7 +78,7 @@ def test_environment_reset_step_shapes_rewards_and_truncation():
 def test_gymnasium_api_check():
     pytest.importorskip("gymnasium")
     from gymnasium.utils.env_checker import check_env
-    from rl.env import RoomControlEnv
+    from ai.rl.env import RoomControlEnv
     check_env(RoomControlEnv(days=0.03, warmup_h=0.5), skip_render_check=True)
 
 

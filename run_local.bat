@@ -2,7 +2,7 @@
 setlocal EnableExtensions EnableDelayedExpansion
 rem ===================================================================
 rem  Smart Building digital twin - starts everything on this PC:
-rem    1. Edge brain   (python raspberry_pi\edge_brain.py, port 8001)
+rem    1. Edge brain   (python backend\api\edge_brain.py, port 8001)
 rem    2. 3D dashboard (Next.js, port 3000) and opens it in the browser
 rem  Optional: "run_local.bat test" also starts the ESP32 TEST SENDER
 rem  (fake readings, shown on the dashboard as TEST SENDER, never as the board);
@@ -25,9 +25,9 @@ if errorlevel 1 (
   echo Python packages missing. Installing requirements\train.txt ...
   "%PY%" -m pip install -r requirements\train.txt || (pause & exit /b 1)
 )
-if not exist "dashboard\fyp-research-twin\node_modules" (
+if not exist "frontend\node_modules" (
   echo Installing dashboard packages ^(first run only^)...
-  pushd dashboard\fyp-research-twin
+  pushd frontend
   call npm install || (popd & pause & exit /b 1)
   popd
 )
@@ -50,24 +50,24 @@ for %%P in (8001 3000) do (
 )
 
 echo [1/3] Starting the edge brain on port 8001...
-start "Edge Brain - port 8001" cmd /k ".venv\Scripts\python.exe raspberry_pi\edge_brain.py"
+start "Edge Brain - port 8001" cmd /k ".venv\Scripts\python.exe backend\api\edge_brain.py"
 
 echo [2/3] Starting the 3D dashboard on port 3000...
-start "3D Digital Twin - port 3000" /d "%~dp0dashboard\fyp-research-twin" cmd /k "npm run dev"
+start "3D Digital Twin - port 3000" /d "%~dp0frontend" cmd /k "npm run dev"
 
 if /i "%~1"=="test" (
   echo       Starting the ESP32 TEST SENDER ^(not the real board^)...
-  start "ESP32 TEST SENDER - not the real board" cmd /k "timeout /t 5 /nobreak >nul & .venv\Scripts\python.exe raspberry_pi\esp32_test_sender.py"
+  start "ESP32 TEST SENDER - not the real board" cmd /k "timeout /t 5 /nobreak >nul & .venv\Scripts\python.exe edge\services\esp32_test_sender.py"
 )
 rem  run_local.bat virtual       virtual board replaying the UCI office data (until the hardware arrives)
 rem  run_local.bat virtual-twin  virtual board with Office A simulated by the digital twin (closed loop)
 if /i "%~1"=="virtual" (
   echo       Starting the VIRTUAL BOARD ^(UCI replay, not the real board^)...
-  start "VIRTUAL BOARD - UCI replay, not the real board" cmd /k "timeout /t 5 /nobreak >nul & .venv\Scripts\python.exe raspberry_pi\virtual_board.py --source uci"
+  start "VIRTUAL BOARD - UCI replay, not the real board" cmd /k "timeout /t 5 /nobreak >nul & .venv\Scripts\python.exe edge\services\virtual_board.py --source uci"
 )
 if /i "%~1"=="virtual-twin" (
   echo       Starting the VIRTUAL BOARD ^(room model, not the real board^)...
-  start "VIRTUAL BOARD - room model, not the real board" cmd /k "timeout /t 5 /nobreak >nul & .venv\Scripts\python.exe raspberry_pi\virtual_board.py --source twin"
+  start "VIRTUAL BOARD - room model, not the real board" cmd /k "timeout /t 5 /nobreak >nul & .venv\Scripts\python.exe edge\services\virtual_board.py --source twin"
 )
 
 echo [3/3] Waiting for both to be ready...

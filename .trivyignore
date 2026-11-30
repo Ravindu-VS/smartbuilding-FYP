@@ -1,0 +1,5 @@
+# Accepted image findings for the CI gate (.github/workflows/ci.yml, "Image scan").
+# The gate fails on a CRITICAL vulnerability that has a fix; a finding goes here only when the fix cannot be taken
+# yet. One line per finding: the id, then a comment with the image, the reason and a review date, for example
+#   CVE-2026-00000   # mlflow image: fixed only in a major MLflow upgrade, not reachable here; review 2027-01-31
+# Empty: no accepted findings.

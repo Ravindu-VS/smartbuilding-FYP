@@ -8,11 +8,11 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from ml.common import classification_metrics, feature_reference, regression_metrics
-from ml.drift import DriftMonitor
-from ml.features import FEATURE_SETS, OnlineFeatures, add_features
-from ml.portable import ModelError, Portable, export
-from ml.registry import Registry
+from ai.ml.common import classification_metrics, feature_reference, regression_metrics
+from ai.ml.drift import DriftMonitor
+from ai.ml.features import FEATURE_SETS, OnlineFeatures, add_features
+from ai.ml.portable import ModelError, Portable, export
+from ai.ml.registry import Registry
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UCI = os.path.join(ROOT, "data", "processed", "uci_occupancy.csv")
@@ -45,7 +45,7 @@ def test_temporal_features_never_cross_a_gap():
 
 
 def test_chronological_splits_do_not_overlap():
-    from ml.occupancy import splits
+    from ai.ml.occupancy import splits
     sp = splits(add_features(_uci()))
     assert sp["B_train"].timestamp.max() < sp["B_val"].timestamp.min()
     assert sp["B_trainval"].timestamp.max() < sp["B_test"].timestamp.min()
@@ -114,7 +114,7 @@ def test_portable_input_validation():
 
 
 def test_training_is_reproducible_with_fixed_seed():
-    from ml.occupancy import candidates
+    from ai.ml.occupancy import candidates
     X, y = _toy()
     a = candidates()["random_forest"].fit(X, y).predict_proba(X)[:, 1]
     b = candidates()["random_forest"].fit(X, y).predict_proba(X)[:, 1]
@@ -126,7 +126,7 @@ def _tiny_registry(tmp_path, f1=0.9):
     from sklearn.linear_model import LogisticRegression
     from sklearn.pipeline import Pipeline
     from sklearn.preprocessing import StandardScaler
-    from ml import common
+    from ai.ml import common
     X, y = _toy()
     m = Pipeline([("imputer", SimpleImputer()), ("scaler", StandardScaler()), ("model", LogisticRegression())]).fit(X, y)
     spec = export(m, ["a", "b", "c", "d"], "classification", X_check=X)
@@ -186,7 +186,7 @@ def test_registered_models_load_and_self_test():
     reg = Registry()
     tasks = reg.tasks()
     if not tasks:
-        pytest.skip("no registry yet (python -m ml.occupancy etc.)")
+        pytest.skip("no registry yet (python -m ai.ml.occupancy etc.)")
     for t in tasks:
         if t == "ppo_policy":
             continue
@@ -196,7 +196,7 @@ def test_registered_models_load_and_self_test():
 
 
 def test_model_failure_is_reported_not_replaced(tmp_path):
-    from ml.serving import LiveModels
+    from ai.ml.serving import LiveModels
     lm = LiveModels(registry=Registry(str(tmp_path)))      # empty registry
     s = lm.summary()
     assert all(not m["loaded"] and m["error"] for m in s["models"])
@@ -204,9 +204,9 @@ def test_model_failure_is_reported_not_replaced(tmp_path):
 
 
 def test_thermal_online_features_equal_batch(tmp_path, monkeypatch):
-    from twin.runner import run_episode
+    from simulation.runner import run_episode
     import csv, gzip
-    from ml import thermal
+    from ai.ml import thermal
     r = run_episode("mo", "normal", seed=8, start=datetime(2026, 3, 2), days=0.3, warmup_days=0.1, record_every=5)
     path = tmp_path / "t_seed8.csv.gz"
     with gzip.open(path, "wt", newline="") as f:

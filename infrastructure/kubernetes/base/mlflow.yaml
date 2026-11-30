@@ -39,8 +39,12 @@ spec:
               valueFrom: {secretKeyRef: {name: smartbuilding-secrets, key: MLFLOW_DB_PASSWORD}}
             - {name: MLFLOW_BACKEND_STORE_URI, value: "postgresql://mlflow:$(MLFLOW_DB_PASSWORD)@postgres:5432/mlflow"}
             - {name: MLFLOW_ALLOWED_HOSTS, value: "mlflow,mlflow:5000,mlflow.smartbuilding.local,localhost,localhost:*,127.0.0.1:*"}
+            - name: MLFLOW_AUTH_ADMIN_PASSWORD      # basic auth (infrastructure/mlflow): users rebuilt at every start
+              valueFrom: {secretKeyRef: {name: smartbuilding-secrets, key: MLFLOW_ADMIN_PASSWORD}}
+            - name: MLFLOW_READER_PASSWORD
+              valueFrom: {secretKeyRef: {name: smartbuilding-secrets, key: MLFLOW_READER_PASSWORD}}
           ports: [{name: http, containerPort: 5000}]
-          readinessProbe: {httpGet: {path: /health, port: http}, periodSeconds: 10, failureThreshold: 3}
+          readinessProbe: {exec: {command: [sh, -c, "test -f /tmp/mlflow-auth/ready"]}, periodSeconds: 10, failureThreshold: 3}
           livenessProbe: {httpGet: {path: /health, port: http}, initialDelaySeconds: 60, periodSeconds: 20}
           startupProbe: {httpGet: {path: /health, port: http}, periodSeconds: 5, failureThreshold: 36}
           resources:

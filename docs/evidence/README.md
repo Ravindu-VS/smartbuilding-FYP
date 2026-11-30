@@ -16,6 +16,10 @@ except the headers and notes.
 | Backup / restore | [restore-test.txt](restore-test.txt) | Dropped table and registry rows restored |
 | Kubernetes | [kubernetes.txt](kubernetes.txt) | k3s: all objects, ingress, in-cluster data flow, 673/673 requests through a pod kill and a rolling restart |
 | Terraform | [terraform.txt](terraform.txt) | `fmt` + `init` + `validate` with the azurerm provider (not applied) |
+| Pi stack (29 Nov) | [pi-stack.txt](pi-stack.txt) | Mosquitto (auth), PostgreSQL and the edge brain in containers; per-actuator commands; backup; rerun after the repository restructure |
+| Pi hardening (29 Nov) | [pi-hardening.txt](pi-hardening.txt) | `harden.sh` in an Ubuntu container: ufw, DOCKER-USER rule, updates, SSH keys only, fail2ban |
+| MLflow login (29 Nov) | [mlflow-auth.txt](mlflow-auth.txt) | Basic auth: 401 without a login, 403 for the read-only user, model API and Prometheus still work |
+| Dependency audit (29 Nov) | [dependency-audit.txt](dependency-audit.txt) | pip-audit clean; npm audit 7 → 0 after Next.js 16.4.6 |
 | CI/CD | GitHub → Actions | The first runs appear after the push (this workspace cannot run GitHub Actions) |
 
 Workspace notes, so the numbers are read correctly:

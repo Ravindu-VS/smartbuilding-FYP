@@ -38,8 +38,19 @@ jobs:
           chmod +x hadolint && ./hadolint infrastructure/docker/*.Dockerfile
       - name: Grafana dashboards match their generator
         run: python monitoring/grafana/build_dashboards.py && git diff --exit-code monitoring/grafana/dashboards
-      - name: docker compose config
-        run: cp .env.example .env && docker compose config --quiet
+      - name: docker compose config (cloud stack and the Pi stack)
+        run: |
+          cp .env.example .env && docker compose config --quiet
+          cp infrastructure/pi/.env.example infrastructure/pi/.env && docker compose -f infrastructure/pi/compose.yml config --quiet
+      - name: Dependency audit (Python requirements, dashboard packages)
+        # Known vulnerabilities in the pinned Python dependencies (PyPI advisory data) and in the dashboard's
+        # production npm packages; fails on any Python finding and on npm findings of high or critical severity.
+        run: |
+          pip install pip-audit==2.9.0
+          for r in requirements/*.txt; do echo "== $r"; pip-audit --progress-spinner off -r "$r"; done
+          cd frontend && npm audit --package-lock-only --omit=dev --audit-level=high
+      - name: shellcheck (Pi installer, backup, init scripts)
+        run: shellcheck infrastructure/pi/install.sh infrastructure/pi/postgres-init/*.sh scripts/backup/*.sh infrastructure/postgres/init/*.sh edge/services/run_edge.sh edge/mqtt/mosquitto/*.sh infrastructure/pi/harden.sh infrastructure/pi/wifi.sh infrastructure/mlflow/start.sh
 
   unit:
     name: Unit tests (Python ${{ matrix.python }})
@@ -86,11 +97,11 @@ jobs:
           cache: pip
           cache-dependency-path: requirements/*.txt
       - run: pip install -r requirements/dev.txt -r requirements/mlops.txt -r requirements/serving.txt -r requirements/ingestion.txt httpx
-      - name: MQTT -> ingestion -> PostgreSQL, model API -> backend, MLflow registry, broker reconnect
+      - name: MQTT -> ingestion -> PostgreSQL, edge store on PostgreSQL, model API, MLflow registry, broker reconnect
         run: >
           python -m pytest -p no:cacheprovider --junitxml=junit-integration.xml -q
           tests/test_ingestion.py tests/test_ml_api.py tests/test_mlops.py tests/test_store_mqtt.py
-          tests/test_observability.py tests/test_backup.py
+          tests/test_store_postgres.py tests/test_observability.py tests/test_backup.py
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: junit-integration, path: junit-integration.xml}
@@ -141,8 +152,9 @@ jobs:
           echo "REGISTRY=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/smartbuilding" >> "$GITHUB_ENV"
           echo "TAG=${GITHUB_SHA::12}" >> "$GITHUB_ENV"
           cp .env.example .env
-          for k in POSTGRES_PASSWORD MLFLOW_DB_PASSWORD INGEST_DB_PASSWORD GRAFANA_DB_PASSWORD MQTT_EDGE_PASSWORD \
-                   MQTT_DEVICE_PASSWORD MQTT_INGEST_PASSWORD GRAFANA_ADMIN_PASSWORD ML_ADMIN_TOKEN; do
+          for k in POSTGRES_PASSWORD MLFLOW_DB_PASSWORD INGEST_DB_PASSWORD GRAFANA_DB_PASSWORD EDGE_DB_PASSWORD \
+                   MQTT_EDGE_PASSWORD MQTT_DEVICE_PASSWORD MQTT_INGEST_PASSWORD GRAFANA_ADMIN_PASSWORD ML_ADMIN_TOKEN \
+                   MLFLOW_ADMIN_PASSWORD MLFLOW_READER_PASSWORD; do
             v=$(openssl rand -hex 16); echo "::add-mask::$v"; sed -i "s|^$k=.*|$k=$v|" .env
           done
           sed -i "s|^REGISTRY=.*|REGISTRY=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/smartbuilding|; s|^TAG=.*|TAG=${GITHUB_SHA::12}|" .env
@@ -181,13 +193,22 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: compose-logs, path: compose-logs.txt}
-      - name: Image scan (Trivy, report)
+      - name: Image scan (Trivy) - report HIGH and CRITICAL, fail on a CRITICAL that has a fix
+        # Policy (docs/SECURITY.md): the report lists fixable HIGH/CRITICAL findings; the build fails only on a
+        # fixable CRITICAL that is not accepted in .trivyignore (each entry: reason and review date).
         run: |
+          trivy() { docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v trivy-cache:/root/.cache \
+                      -v "$PWD/.trivyignore:/.trivyignore:ro" aquasec/trivy:0.65.0 image --quiet --ignorefile /.trivyignore "$@"; }
+          fail=0
           for s in edge-brain ml-api ingestion trainer mlflow; do
-            docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.65.0 image --quiet \
-              --severity CRITICAL,HIGH --ignore-unfixed --format table "$REGISTRY/$s:$TAG" | tee -a trivy.txt
+            trivy --severity CRITICAL,HIGH --ignore-unfixed --format table "$REGISTRY/$s:$TAG" | tee -a trivy.txt
+            if ! trivy --severity CRITICAL --ignore-unfixed --exit-code 1 --format table "$REGISTRY/$s:$TAG" >/dev/null; then
+              echo "::error::$s has a CRITICAL vulnerability with a fix available (see the trivy-report artifact)"; fail=1
+            fi
           done
+          exit "$fail"
       - uses: actions/upload-artifact@v4
+        if: always()
         with: {name: trivy-report, path: trivy.txt}
       - name: docker compose down
         if: always()
@@ -200,7 +221,8 @@ jobs:
           for s in mlflow trainer ml-api ingestion; do kind load docker-image "$REGISTRY/$s:$TAG" --name sb-ci; done
           o=infrastructure/kubernetes/overlays/local
           r() { openssl rand -hex 16; }
-          printf 'POSTGRES_PASSWORD=%s\nMLFLOW_DB_PASSWORD=%s\nINGEST_DB_PASSWORD=%s\nML_ADMIN_TOKEN=%s\n' "$(r)" "$(r)" "$(r)" "$(r)" > "$o/secrets.env"
+          printf 'POSTGRES_PASSWORD=%s\nMLFLOW_DB_PASSWORD=%s\nINGEST_DB_PASSWORD=%s\nML_ADMIN_TOKEN=%s\nMLFLOW_ADMIN_PASSWORD=%s\nMLFLOW_READER_PASSWORD=%s\n' \
+            "$(r)" "$(r)" "$(r)" "$(r)" "$(r)" "$(r)" > "$o/secrets.env"
           printf 'MQTT_EDGE_PASSWORD=%s\nMQTT_DEVICE_PASSWORD=%s\nMQTT_INGEST_PASSWORD=%s\n' "$(r)" "$(r)" "$(r)" > "$o/mqtt.env"
           mkdir -p /tmp/ci-overlay && cat > /tmp/ci-overlay/kustomization.yaml <<YAML
           apiVersion: kustomize.config.k8s.io/v1beta1

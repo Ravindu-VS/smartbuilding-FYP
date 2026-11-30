@@ -6,7 +6,7 @@
 set -eu
 DIR=${1:?usage: restore.sh <backup directory>}
 ( cd "$DIR" && sha256sum -c SHA256SUMS >/dev/null ) || { echo "checksum mismatch in $DIR" >&2; exit 1; }
-for pair in ${DB_OWNERS:-mlflow:mlflow smartbuilding:ingest}; do
+for pair in ${DB_OWNERS:-mlflow:mlflow smartbuilding:ingest edge:edge}; do
   db=${pair%%:*}; owner=${pair##*:}
   [ -f "$DIR/$db.dump" ] || { echo "  $db: no dump in $DIR, skipped"; continue; }
   pg_restore --clean --if-exists --no-owner --role="$owner" --dbname="$db" "$DIR/$db.dump"

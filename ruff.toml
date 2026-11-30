@@ -1,7 +1,7 @@
 # Lint settings used by CI (.github/workflows/ci.yml) and locally:  ruff check .
 target-version = "py311"
 line-length = 120
-extend-exclude = ["dashboard", "dashboard_dist", "Dataset", "output", "models", "archive", "thesis"]
+extend-exclude = ["frontend", "dashboard_dist", "Dataset", "output", "models", "archive", "thesis"]
 
 [lint]
 # syntax errors (E9), pyflakes (F) and likely bugs (B). Style rules (E4/E7: several statements per line,

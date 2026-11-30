@@ -42,7 +42,7 @@ def _score(model_uri: str, parts) -> Dict:
     production model is evaluated correctly even after the code's feature sets have changed."""
     import mlflow
     import mlflow.sklearn
-    from ml.common import classification_metrics
+    from ai.ml.common import classification_metrics
     from mlops.data import TARGET
     feats = (mlflow.models.get_model_info(model_uri).metadata or {}).get("features")
     if not feats:

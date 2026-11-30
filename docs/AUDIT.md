@@ -114,7 +114,18 @@ Additive only: nothing working is replaced. The edge brain, SQLite store, MQTT t
 | 13 | Documentation and evidence | all | [PARTIAL] |
 | 14 | End-to-end validation on the Pi and the board | 2, 3, 6 | [NEEDS TEST] |
 
-### Decisions that need your approval (not done)
+### Decisions that needed your approval
+
+All four were approved on 29 Nov 2026 and are done; the notes below are the original audit text. Outcome:
+
+* **1, storage:** the edge store runs on PostgreSQL (SQLite still works for development and the native set-up);
+  `scripts/migrate_store_to_postgres.py` moves an existing store across with its ids and provenance.
+* **2, MQTT:** per-actuator command topics `command/{fan,light,ac_led,status_led,test}`; the board says it supports
+  them in its status (`cmd_topics: split`), and the combined `command` topic still works for older firmware.
+* **3, layout:** the repository uses the `esp32/ edge/ backend/ frontend/ simulation/ ai/ mlops/ infrastructure/
+  monitoring/` layout.
+* **4, Pi containers:** `infrastructure/pi/` runs Mosquitto, PostgreSQL and the edge brain under Docker Compose; BLE
+  goes through the host's D-Bus with a policy limited to BlueZ. GPIO is not needed: the actuators are on the ESP32.
 
 1. **Moving the Pi's telemetry store from SQLite to PostgreSQL.** SQLite stays on the edge: one writer, no server to fail, works offline. PostgreSQL is added as the cloud-side store fed by the ingestion service.
 2. **Splitting MQTT commands into per-actuator topics** (`command/fan`, `command/rgb`, …). The current single versioned `command` topic carries all actuators with one msg_id and ack, which is what the firmware implements.

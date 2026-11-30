@@ -1,5 +1,5 @@
 """
-Tests for the live digital twin (twin/).
+Tests for the live digital twin (simulation/).
 
     python -m pytest tests/test_twin.py -q
 
@@ -18,15 +18,15 @@ import pytest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-from twin.climate import ColomboClimate, ScenarioClimate                    # noqa: E402
-from twin.controllers import Observation, RandomForestEstimator              # noqa: E402
-from twin.hardware_room import HardwareRoomController, fan_pwm               # noqa: E402
-from twin.live import LiveTwin                                               # noqa: E402
-from twin.occupancy import BuildingOccupancy                                 # noqa: E402
-from twin.physics import RoomPhysics                                         # noqa: E402
-from twin.safety import SafetyLayer                                          # noqa: E402
-from twin.spec import build_spec, schedule_profiles                          # noqa: E402
-from twin.building_config import get_all_rooms                        # noqa: E402
+from simulation.climate import ColomboClimate, ScenarioClimate                    # noqa: E402
+from ai.controllers import Observation, RandomForestEstimator              # noqa: E402
+from simulation.hardware_room import HardwareRoomController, fan_pwm               # noqa: E402
+from simulation.live import LiveTwin                                               # noqa: E402
+from simulation.occupancy import BuildingOccupancy                                 # noqa: E402
+from simulation.physics import RoomPhysics                                         # noqa: E402
+from ai.safety import SafetyLayer                                          # noqa: E402
+from simulation.spec import build_spec, schedule_profiles                          # noqa: E402
+from simulation.building_config import get_all_rooms                        # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 

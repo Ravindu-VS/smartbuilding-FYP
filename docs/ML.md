@@ -10,11 +10,11 @@ the README (section 5) and `experiments/exp12_learned_fusion/README.md`.
 
 * **No random splits of time series.** Every evaluation is chronological (or by unseen seeds / unseen
   buildings). Temporal features use only past readings of the same room and the same contiguous recording
-  (`ml/features.py`, `ml/online.py`).
+  (`ai/ml/features.py`, `ai/ml/online.py`).
 * **Inference = training transformations.** Live features are computed by numpy-only classes in
-  `ml/online.py`; tests check they equal the training tables to 1e-9 (`tests/test_ml.py`). Writing that test
+  `ai/ml/online.py`; tests check they equal the training tables to 1e-9 (`tests/test_ml.py`). Writing that test
   found and fixed a pandas 3 bug in the thermal features (missing values propagated through `astype(str)`).
-* **Portable models.** Every model is exported to JSON (`ml/portable.py`; logistic/linear, trees, random
+* **Portable models.** Every model is exported to JSON (`ai/ml/portable.py`; logistic/linear, trees, random
   forests, histogram gradient boosting, MLPs) and checked against scikit-learn on the training rows
   (max difference ~1e-13) - the Pi needs numpy only, and a scikit-learn version change cannot silently break
   inference. Reference samples in the file are re-checked at every load.
@@ -25,7 +25,7 @@ the README (section 5) and `experiments/exp12_learned_fusion/README.md`.
   file and SHA-256, split, seed, parameters, metrics on every test split, training-feature distribution
   (for drift checks), dependency versions, commit and date; `model_card.md` summarises it.
 
-## A. Occupancy detection (`python -m ml.occupancy`)
+## A. Occupancy detection (`python -m ai.ml.occupancy`)
 
 Data: UCI Occupancy Detection (real, docs/DATASETS.md).
 Splits - protocol B (main, forward in time): train 2-8 Feb, validation 9-10 Feb (model and feature-set
@@ -42,7 +42,7 @@ estimator. Registered: `occupancy_rf`, `occupancy_best`, `occupancy_co2_temporal
 Since 23 Nov 2026 the learned fusion drives the AI in the simulated rooms and retrains itself while the system
 runs (experiment 12 and docs/RETRAINING.md).
 
-## B. Thermal prediction (`python -m ml.thermal`)
+## B. Thermal prediction (`python -m ai.ml.thermal`)
 
 Target: air temperature 15 and 30 min ahead, predicted as the change from the current measured value.
 Twin evaluation (synthetic, ground truth = simulator air temperature): train seeds 11-16 (normal, hot,
@@ -55,7 +55,7 @@ and AC state. Models: ridge, histogram gradient-boosted trees. Real-data check: 
 office's measured temperatures (no HVAC information there). Registered: `thermal_h15`, `thermal_h30`;
 `thermal_h30` runs live and its forecasts are scored against the simulator 30 min later.
 
-## C. Energy prediction (`python -m ml.energy`)
+## C. Energy prediction (`python -m ai.ml.energy`)
 
 Data: BDG2 Panther offices (real). Task: day-ahead hourly electricity; load inputs at least 24 h old (same
 hour 1, 2, 7 and 14 days before, 4-week same-hour mean, previous day and previous week means); observed

@@ -29,20 +29,24 @@ ESP32-S3: BME280, BH1750, MQ-135, PIR, INA219,     MQTT + BLE      Mosquitto bro
                                                                     '- API + Server-Sent Events + the dashboard itself  -> http://<pi>:8001/
 ```
 
-| Part | Where |
-|---|---|
-| Firmware (ESP32-S3) | `firmware/esp32_smart_building/` |
-| Edge brain, MQTT bridge, BLE gateway, MQ-135 CO2 estimator, store | `raspberry_pi/` |
-| Digital twin (physics, weather, occupants, sensors, controllers, safety, scenarios) | `twin/` |
-| Machine learning (occupancy, thermal, energy, portable models, registry, continual learning) | `ml/` |
-| Reinforcement learning (numpy PPO, environment, evaluation) | `rl/` |
-| Dashboard and 3D twin | `dashboard/fyp-research-twin/` |
-| Wiring, parts list, renders | `docs/wiring/` |
-| MLOps (training, MLflow registry gate, FastAPI serving) | `mlops/` |
-| Telemetry ingestion (MQTT → PostgreSQL) | `ingestion/` |
-| Containers, Kubernetes, Terraform, Mosquitto, PostgreSQL | `infrastructure/`, `docker-compose.yml` |
-| Prometheus, Alertmanager, Grafana | `monitoring/` |
-| CI/CD | `.github/workflows/` |
+```
+esp32/            firmware of the Room 101 board (Arduino sketch, host-side check)
+edge/mqtt/        MQTT bridge (topics, validation, per-actuator commands), Mosquitto config and ACL, device simulator
+edge/services/    edge services on the Pi: store (PostgreSQL or SQLite), BLE gateway, MQ-135 CO2 estimator, metrics, virtual board
+edge/ingestion/   telemetry ingestion MQTT -> PostgreSQL (cloud side)
+backend/api/      the edge brain: Flask API, Server-Sent Events, control loop, serves the dashboard
+frontend/         dashboard and 3D digital twin (Next.js)
+simulation/       digital twin: 5R1C physics, weather, occupants, sensors, scenarios, live twin
+ai/               controllers and safety layer; ai/ml/ learned models, registry, continual learning; ai/rl/ PPO
+mlops/            data validation, training with MLflow, promotion gate, FastAPI model serving
+infrastructure/   Dockerfiles, the Pi stack (infrastructure/pi), Kubernetes, Terraform, PostgreSQL init
+monitoring/       Prometheus, Alertmanager, Grafana, structured logging (monitoring/logs.py)
+docs/  tests/  scripts/  experiments/  models/  data/  requirements/  .github/workflows/
+```
+
+Wiring, parts list and the KiCad schematic are in `docs/wiring/`. The paths before 29 Nov 2026 (`raspberry_pi/`,
+`twin/`, `ml/`, `rl/`, `firmware/`, `dashboard/fyp-research-twin/`, …) map to these one to one:
+[ARCHITECTURE.md, repository map](docs/ARCHITECTURE.md#repository-map).
 
 ## 2. Room 101 hardware (final build)
 
@@ -62,6 +66,15 @@ ESP32-S3: BME280, BH1750, MQ-135, PIR, INA219,     MQTT + BLE      Mosquitto bro
 
 Full circuit, parts list, pin table and expected readings: [docs/wiring/room101-wiring.html](docs/wiring/room101-wiring.html)
 (open it in a browser) and [docs/wiring/room101-final-circuit.png](docs/wiring/room101-final-circuit.png).
+KiCad 7 schematic of the whole node (six A3 sheets, every part including the power bank and the Pi):
+[docs/wiring/kicad/room101/](docs/wiring/kicad/room101/) with the PDF
+[room101-schematic.pdf](docs/wiring/kicad/room101/room101-schematic.pdf) and the parts list
+[room101-bom.csv](docs/wiring/kicad/room101/room101-bom.csv); `tests/test_schematic.py` checks it against the
+perfboard and the firmware.
+Perfboard soldering layout (every hole, bare link and wire, build order, continuity and power-up tests):
+[docs/wiring/room101-solder-board.html](docs/wiring/room101-solder-board.html), with a 1:1 print template
+[room101-solder-board-1to1.html](docs/wiring/room101-solder-board-1to1.html). The layout is data in
+`docs/wiring/perfboard/layout.py`; `tests/test_perfboard_layout.py` checks it against the netlist and the firmware pins.
 Bring-up and commissioning: [docs/HARDWARE.md](docs/HARDWARE.md), [docs/COMMISSIONING_REPORT.md](docs/COMMISSIONING_REPORT.md).
 
 **Links.** The board sends every reading over MQTT (Wi-Fi) **and** Bluetooth LE with the same message id; the
@@ -78,12 +91,12 @@ on the same network.
 # on the Pi, once
 python3 -m venv .venv && .venv/bin/pip install -r requirements/edge.txt      # flask, numpy, paho-mqtt, bleak, scikit-learn
 bash scripts/build_dashboard_for_pi.sh      # or copy a built dashboard_dist/ from a PC
-systemctl --user enable --now edge-brain    # raspberry_pi/systemd/edge-brain.service
+systemctl --user enable --now edge-brain    # edge/services/systemd/edge-brain.service
 ```
 
 **Development PC (Windows):** `run_local.bat` starts the edge brain and the dashboard locally
 (http://localhost:3000); `run_local.bat virtual` adds the virtual board that replays real data as Room 101.
-Firmware: open `firmware/esp32_smart_building/` in the Arduino IDE (ESP32 core 3.3.x; libraries Adafruit BME280,
+Firmware: open `esp32/esp32_smart_building/` in the Arduino IDE (ESP32 core 3.3.x; libraries Adafruit BME280,
 INA219, SSD1306, GFX, BH1750, PubSubClient, ArduinoJson), copy `secrets.example.h` to `secrets.h`, flash.
 
 | URL on the Pi | What |
@@ -100,8 +113,8 @@ INA219, SSD1306, GFX, BH1750, PubSubClient, ArduinoJson), copy `secrets.example.
   P(occupied). It **keeps learning while the system runs**: every room-minute is stored with the simulator's true
   label; every 24 simulated hours a new model is trained on older data and tested on the newest data it never saw,
   next to the current model and the hand-built rule on the same rows. It goes live only if it is better and passes
-  the registry's acceptance tests; otherwise the current model stays (`ml/online_learning.py`, status in the
-  dashboard's Models & data tab, rollback with `python -m ml.registry rollback occupancy_twin_fusion`).
+  the registry's acceptance tests; otherwise the current model stays (`ai/ml/online_learning.py`, status in the
+  dashboard's Models & data tab, rollback with `python -m ai.ml.registry rollback occupancy_twin_fusion`).
 * **Occupancy (Room 101):** PIR + CO2 fusion with a 15-min vacancy rule. The real room has no ground-truth labels,
   so it does not retrain itself on its own guesses; its readings are stored for supervised retraining.
 * **Control:** multi-objective optimiser (energy, comfort, light, air quality, switching; 30-min look-ahead) or the
@@ -164,7 +177,7 @@ outputs recorded in [docs/evidence/](docs/evidence/):
 | Containers | 5 images (edge brain + dashboard, ML API, ingestion, trainer, MLflow); Compose with Mosquitto (auth + ACL), PostgreSQL (one role per service), health checks, volumes, networks, non-root | [compose-ps](docs/evidence/compose-ps.txt), [data flow](docs/evidence/data-flow.txt) |
 | CI/CD | GitHub Actions: lint → unit (3.12/3.13) + integration (PostgreSQL, MQTT, MLflow) + config checks → build, stack e2e, recovery, restore, Trivy, kind deploy → GHCR; gated Azure deploy | [.github/workflows](.github/workflows/) |
 | MLOps | Validated data, chronological split, 3 candidates, MLflow tracking + registry, promotion gate (never a silent replacement), manual promotion with a reason, rollback, FastAPI `/predict`, hot reload, PSI drift, weekly retraining | [MLOPS](docs/MLOPS.md), [registry](docs/evidence/mlops-registry.txt) |
-| Telemetry DB | MQTT → validation (same as the edge) → PostgreSQL, idempotent, outage queue, a prediction per reading | [ingestion](ingestion/service.py) |
+| Telemetry DB | MQTT → validation (same as the edge) → PostgreSQL, idempotent, outage queue, a prediction per reading | [ingestion](edge/ingestion/service.py) |
 | Monitoring | Prometheus `/metrics` everywhere, 15 alert rules, Alertmanager, 5 Grafana dashboards (78 queries checked), JSON logs | [MONITORING](docs/MONITORING.md) |
 | Kubernetes | Kustomize base + local/azure overlays; probes, limits, PDB, NetworkPolicies, ingress; tested on k3s with zero failed requests through a pod kill and a rolling restart | [kubernetes](docs/evidence/kubernetes.txt) |
 | Azure | Terraform: VM + cloud-init, VNet/NSG, ACR, Key Vault, storage, Log Analytics, budget (validated, not applied) | [terraform](docs/evidence/terraform.txt) |
@@ -183,7 +196,7 @@ Documentation: [ARCHITECTURE](docs/ARCHITECTURE.md) · [AUDIT](docs/AUDIT.md) ·
 
 ```
 python -m pytest -q                         # unit, integration and end-to-end tests (docs/TESTING.md)
-python firmware/tools/check_firmware.py     # host-side firmware syntax / library-API check
+python esp32/tools/check_firmware.py     # host-side firmware syntax / library-API check
 python experiments/run.py --all             # experiments 1-11
 python experiments/exp12_learned_fusion/run_exp12.py mo_learned 1 7 7
 ```

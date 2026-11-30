@@ -9,7 +9,7 @@ Playwright for Python:  pip install playwright && playwright install chromium
 
     python tests/e2e/twin_flows.py
 
-Flow E runs raspberry_pi/esp32_test_sender.py until its checks are done (shown as TEST SENDER, never as
+Flow E runs edge/services/esp32_test_sender.py until its checks are done (shown as TEST SENDER, never as
 the board). Results are printed and written to twin_flows_results.json; screenshots to
 flow_*.png in the current folder.
 """
@@ -190,7 +190,7 @@ async def main():
         # ---------------- Flow E — live room
         # the test sender runs until stopped; the checks poll (a busy software-rendered tab can lag behind)
         WAIT = float(os.environ.get("FLOWS_WAIT_S", "20"))
-        sender = subprocess.Popen([sys.executable, os.path.join(ROOT, "raspberry_pi", "esp32_test_sender.py"), "--count", "0", "--interval", "2"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        sender = subprocess.Popen([sys.executable, os.path.join(ROOT, "edge", "services", "esp32_test_sender.py"), "--count", "0", "--interval", "2"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         await pg.wait_for_timeout(6000)
         await T("() => twin.setView('room', 2, 'f2_office_a')")
         v = await wait_view("room", room="f2_office_a")

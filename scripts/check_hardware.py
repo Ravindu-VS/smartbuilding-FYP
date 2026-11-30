@@ -12,7 +12,7 @@ never invents a value. Every check is PASS, FAIL, MISSING (the board did not sen
 
 The result is written to experiments/results/hardware_bench/<date_time>/ (result.json, summary.md). It counts
 as a physical verification only when the readings came from the real board (firmware source "sensor_node");
-readings from raspberry_pi/esp32_test_sender.py are labelled as a software check.
+readings from edge/services/esp32_test_sender.py are labelled as a software check.
 """
 from __future__ import annotations
 

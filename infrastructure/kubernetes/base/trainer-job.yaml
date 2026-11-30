@@ -19,6 +19,10 @@ spec:
           image: ghcr.io/ravindu-vs/smartbuilding/trainer:latest
           args: ["python", "-m", "mlops.train", "--if-no-production"]
           envFrom: [{configMapRef: {name: smartbuilding-config}}]
+          env:
+            - {name: MLFLOW_TRACKING_USERNAME, value: admin}
+            - name: MLFLOW_TRACKING_PASSWORD
+              valueFrom: {secretKeyRef: {name: smartbuilding-secrets, key: MLFLOW_ADMIN_PASSWORD}}
           resources:
             requests: {cpu: 250m, memory: 512Mi}
             limits: {cpu: "2", memory: 2Gi}
@@ -51,6 +55,10 @@ spec:
               image: ghcr.io/ravindu-vs/smartbuilding/trainer:latest
               args: ["python", "-m", "mlops.train"]
               envFrom: [{configMapRef: {name: smartbuilding-config}}]
+              env:
+                - {name: MLFLOW_TRACKING_USERNAME, value: admin}
+                - name: MLFLOW_TRACKING_PASSWORD
+                  valueFrom: {secretKeyRef: {name: smartbuilding-secrets, key: MLFLOW_ADMIN_PASSWORD}}
               resources:
                 requests: {cpu: 250m, memory: 512Mi}
                 limits: {cpu: "2", memory: 2Gi}

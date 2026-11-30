@@ -13,10 +13,10 @@ Dataset/
 thesis/
 archive/
 dashboard_dist/
-dashboard/fyp-research-twin/node_modules
-dashboard/fyp-research-twin/.next
-dashboard/fyp-research-twin/out
-firmware/**/secrets.h
+frontend/node_modules
+frontend/.next
+frontend/out
+esp32/**/secrets.h
 infrastructure/terraform/.terraform
 **/*.tfstate*
 docs/

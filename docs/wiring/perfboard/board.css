@@ -1,0 +1,59 @@
+:root{--pcb:#e9dfc6;--pcb-edge:#cdbf9c;--pad:#c58b4f;--hole:#4a3a2b;--guide:#b9a57a;--lead:#9aa1a8;--joint:#aab1b8;
+  --resb:#9cc3e6;--diob:#262626;--cerb:#d98b3a;--ecb:#1f3a5f;--ecs:#c9d6e3;--ptcb:#f0b429;--tob:#262626;--tbb:#2f7d5b;
+  --fh:#262626;--mh:#262626;--mhp:#d4a72c;--ovl:#0e6a5a;--bare:#8d969e;--ghost:#8e7f5e;--tagbg:#ffffff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pcb:#2b2619;--pcb-edge:#4a4130;--pad:#9c6b3a;--hole:#0d0a07;
+  --guide:#6d5f3f;--lead:#8a9198;--joint:#9aa1a8;--resb:#5f8fbf;--diob:#111;--cerb:#b8742e;--ecb:#28507f;--ecs:#a9bccf;
+  --ptcb:#d39b1d;--tob:#111;--tbb:#2b6e50;--fh:#111;--mh:#111;--mhp:#c59b26;--ovl:#4fc3a8;--bare:#b4bcc3;--ghost:#8a7b5a;--tagbg:#19201d}}
+:root[data-theme="dark"]{--pcb:#2b2619;--pcb-edge:#4a4130;--pad:#9c6b3a;--hole:#0d0a07;--guide:#6d5f3f;--lead:#8a9198;
+  --joint:#9aa1a8;--resb:#5f8fbf;--diob:#111;--cerb:#b8742e;--ecb:#28507f;--ecs:#a9bccf;--ptcb:#d39b1d;--tob:#111;--tbb:#2b6e50;
+  --fh:#111;--mh:#111;--mhp:#c59b26;--ovl:#4fc3a8;--bare:#b4bcc3;--ghost:#8a7b5a;--tagbg:#19201d}
+h3{font-size:15px;margin:14px 0 8px;font-weight:600}
+.card h3{margin-top:0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.facts div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 16px;display:grid;gap:2px}
+.facts b{font:600 22px var(--mono);color:var(--ink)} .facts span{font-size:13px;color:var(--muted)}
+.fig.board svg{min-width:980px}
+.wsw{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--muted);vertical-align:-1px;margin-right:6px}
+td .sub{font-size:12.5px;color:var(--muted)}
+.tbl.parts td:nth-child(4){font-family:var(--mono);font-size:13px}
+.tbl.beep td:nth-child(3){font-family:var(--mono);font-size:13px;word-spacing:4px}
+td b{font-family:var(--mono);font-weight:600}
+svg .pcb{fill:var(--pcb);stroke:var(--pcb-edge);stroke-width:2}
+svg .guide{stroke:var(--guide);stroke-width:1;opacity:.55}
+svg .pad{fill:var(--pad);opacity:.55} svg .hole{fill:var(--hole)}
+svg .ax{font:400 7.5px var(--mono);fill:var(--muted)} svg .axb{font:600 8px var(--mono);fill:var(--ink)}
+svg .pt{font:400 8.5px var(--sans);fill:var(--ink)} svg .ref{font-weight:600;font-family:var(--mono)}
+svg .tiny{font:500 6.5px var(--mono);fill:var(--muted)}
+svg .lead{stroke:var(--lead);stroke-width:2.2;stroke-linecap:round}
+svg .joint{fill:var(--joint);stroke:var(--hole);stroke-width:.8} svg .jointu{fill:none;stroke:var(--lead);stroke-width:1}
+svg .resb{fill:var(--resb);stroke:#00000040;stroke-width:.8}
+svg .diob{fill:var(--diob)} svg .cerb{fill:var(--cerb);stroke:#00000040}
+svg .ecb{fill:var(--ecb);stroke:#00000060} svg .ecs{fill:var(--ecs)}
+svg .ecm{font:700 9px var(--mono);fill:var(--ecb)} svg .ecl{font:600 9px var(--mono);fill:#fff} svg .ect{font:500 7.5px var(--mono);fill:#dbe5ef}
+svg .plus{font:700 11px var(--mono);fill:var(--ink)}
+svg .ptcb{fill:var(--ptcb);stroke:#00000040} svg .ptcl{font:600 7px var(--mono);fill:#3a2a00}
+svg .tob{fill:var(--tob)} svg .tol{font:600 6.5px var(--mono);fill:#e8e8e8}
+svg .tbb{fill:var(--tbb);stroke:#00000060} svg .tbe{fill:#00000055} svg .tbs{fill:#c8ced3;stroke:#555;stroke-width:.8}
+svg .tbslot{stroke:#555;stroke-width:1.6} svg .tbn{font:600 6.5px var(--mono);fill:#fff}
+svg .fh{fill:var(--fh)} svg .fhh{fill:#555}
+svg .mh{fill:var(--mh)} svg .mhp{fill:var(--mhp)}
+svg .pinl{font:500 7px var(--mono);fill:var(--ink)} svg .pinu{font:400 7px var(--mono);fill:var(--muted);opacity:.75}
+svg .grp{font:500 8px var(--sans);fill:var(--ink)}
+svg .u1p{fill:none;stroke-width:2.4}
+svg .u1l{font:600 7px var(--mono);fill:var(--ink)}
+svg .ovl{fill:var(--ovl);fill-opacity:.06;stroke:var(--ovl);stroke-width:1.6;stroke-dasharray:6 4}
+svg .ovt{font:600 10px var(--sans);fill:var(--ovl)} svg .ovs{font:400 8px var(--sans);fill:var(--ovl)}
+svg .note{fill:var(--paper);fill-opacity:.85;stroke:var(--ovl);stroke-width:1}
+svg .ghost{fill:none;stroke:var(--ghost);stroke-width:1;stroke-dasharray:3 2;opacity:.7}
+svg .ghl{font:500 7px var(--mono);fill:var(--ghost)}
+svg .bare{stroke:var(--bare);stroke-width:5;stroke-linecap:round}
+svg .barefade{stroke:var(--bare);stroke-width:4;stroke-linecap:round;opacity:.35}
+svg .raill{font:600 8px var(--mono);fill:var(--ink)}
+svg .wout{fill:none;stroke:#00000088;stroke-width:5.2;stroke-linecap:round}
+svg .win{fill:none;stroke-width:3.2;stroke-linecap:round}
+svg .wfade{fill:none;stroke:var(--muted);stroke-width:2.4;opacity:.22;stroke-linecap:round}
+svg .wend{stroke:#000000aa;stroke-width:1}
+svg .wtag{fill:var(--tagbg);stroke-width:1.6} svg .wtagt{font:600 8px var(--mono);fill:var(--ink)}
+@media print{.fig.board svg{min-width:0}}
+svg .pinl,svg .pinu,svg .pt,svg .grp,svg .u1l,svg .tiny,svg .ovs,svg .ovt,svg .raill,svg .ghl,svg .plus{paint-order:stroke;stroke:var(--pcb);stroke-width:3px;stroke-linejoin:round}
+svg .ecm,svg .ecl,svg .ect,svg .tbn,svg .tol,svg .ptcl{paint-order:normal;stroke:none}

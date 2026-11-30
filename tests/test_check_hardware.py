@@ -31,12 +31,12 @@ def edge_with_sender(tmp_path):
     url = f"http://127.0.0.1:{port}"
     env = dict(os.environ, API_PORT=str(port), API_HOST="127.0.0.1", EDGE_DB=str(tmp_path / "edge.sqlite3"),
                TWIN_WARMUP="0", PYTHONUNBUFFERED="1")
-    edge = subprocess.Popen([sys.executable, os.path.join(ROOT, "raspberry_pi", "edge_brain.py")], cwd=ROOT, env=env,
+    edge = subprocess.Popen([sys.executable, os.path.join(ROOT, "backend", "api", "edge_brain.py")], cwd=ROOT, env=env,
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     sender = None
     try:
         assert wait_for(lambda: _up(url), timeout=60), "edge brain did not start"
-        sender = subprocess.Popen([sys.executable, os.path.join(ROOT, "raspberry_pi", "esp32_test_sender.py"),
+        sender = subprocess.Popen([sys.executable, os.path.join(ROOT, "edge", "services", "esp32_test_sender.py"),
                                    "--url", url, "--interval", "0.5"], cwd=ROOT,
                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         yield url

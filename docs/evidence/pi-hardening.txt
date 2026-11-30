@@ -1,0 +1,33 @@
+# infrastructure/pi/harden.sh, 29 Nov 2026. Run in an Ubuntu 24.04 container (Docker, NET_ADMIN), not on the Pi:
+# systemctl is a stub there (no systemd in a container); apt, ufw, iptables, sshd -t and fail2ban are real.
+# User "pi" with an authorized key; LAN 172.16.0.0/24.
+
+$ sudo ./harden.sh --lan 172.16.0.0/24            -> dry run: lists every step, changes nothing
+$ sudo ./harden.sh --lan 172.16.0.0               -> rejected (exit 2), CIDR required
+
+$ sudo ./harden.sh --lan 172.16.0.0/24 --apply
+== 1/5 automatic security updates   -> /etc/apt/apt.conf.d/20auto-upgrades
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";
+== 2/5 ufw
+Status: active
+22/tcp                     ALLOW       172.16.0.0/24              # smartbuilding
+1883/tcp                   ALLOW       172.16.0.0/24              # smartbuilding
+8001/tcp                   ALLOW       172.16.0.0/24              # smartbuilding
+== 3/5 DOCKER-USER (script run twice: the rules are rebuilt, not duplicated)
+-A SMARTBUILDING -m conntrack --ctstate RELATED,ESTABLISHED -j RETURN
+-A SMARTBUILDING -i docker0 -j RETURN
+-A SMARTBUILDING -i br-+ -j RETURN
+-A SMARTBUILDING -s 172.16.0.0/24 -j RETURN
+-A SMARTBUILDING -p tcp -m multiport --dports 1883,8001 -j DROP
+-A DOCKER-USER -j SMARTBUILDING
+== 4/5 SSH   -> /etc/ssh/sshd_config.d/50-smartbuilding.conf, sshd -t ok
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitRootLogin no
+== 5/5 fail2ban installed
+
+$ sudo ./harden.sh --lan 172.16.0.0/24 --apply   (second time)   -> ok; still 3 ufw rules
+user without an authorized key   -> "4/5 SSH: skipped: nokey has no key in /home/nokey/.ssh/authorized_keys"
+
+Not checked here: packets actually dropped from outside the LAN, and the boot unit under systemd (needs the Pi).

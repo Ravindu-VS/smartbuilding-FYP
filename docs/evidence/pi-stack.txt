@@ -1,0 +1,78 @@
+# Raspberry Pi edge stack in containers (infrastructure/pi/compose.yml), run on the development workspace
+# 29 Nov 2026. amd64 here (the Pi is arm64: same compose file, image from edge-arm64.yml); BLE_ENABLED=0 (no
+# Bluetooth controller in this workspace). Images: local builds of the same software (Docker Hub unreachable).
+
+$ docker compose ps
+SERVICE      IMAGE                         STATUS
+edge-brain   local/sb/edge-brain:pi-test   Up About a minute (healthy)
+mosquitto    local/mosquitto:2.0           Up 2 minutes (healthy)
+postgres     local/postgres:16             Up 29 seconds (healthy)
+
+$ simulated board (behaves like firmware 2026.11.29, cmd_topics=split): 15 readings, PostgreSQL restarted,
+$ 5 more readings; then GET /api/hardware/mqtt
+{
+ "connected": true,
+ "command_mode": "auto",
+ "room_cmd_topics": {
+  "f2_office_a": "split"
+ },
+ "pending_acks": 0,
+ "stats": {
+  "accepted": 20,
+  "ack_timeouts": 0,
+  "acks": 80,
+  "commands_sent": 80,
+  "duplicates": 0,
+  "field_problems": 0,
+  "received": 20,
+  "reconnects": 0,
+  "rejected": 0
+ }
+}
+
+$ GET /api/provenance -> store
+{
+ "backend": "postgresql",
+ "path": "postgresql://edge@postgres:5432/edge",
+ "schema_version": 2,
+ "tables": {
+  "commands": 80,
+  "decisions": 20,
+  "events": 8,
+  "predictions": 0,
+  "readings": 20,
+  "room_snapshots": 50
+ },
+ "commands": {
+  "applied": 80
+ }
+}
+
+$ psql edge: commands per actuator topic
+  actuator  | status  | count 
+------------+---------+-------
+ ac_led     | applied |    20
+ fan        | applied |    20
+ light      | applied |    20
+ status_led | applied |    20
+(4 rows)
+
+$ docker compose --profile backup run --rm backup   -> edge: 22812 bytes, manifest 3 files; the backup folder holds:
+SHA256SUMS
+edge-output.tgz
+edge.dump
+roles.sql
+
+secrets (.env values) found in container logs or API responses: 0
+
+# Re-run after the repository restructure (29 Nov 2026, same machine, BLE off): the image built from the new layout
+# (backend/api, edge/mqtt, edge/services, simulation, ai, monitoring/logs.py) with the broker config from
+# edge/mqtt/mosquitto.
+
+$ docker compose up -d --wait   -> mosquitto healthy, postgres healthy, edge-brain healthy
+$ docker compose exec edge-brain python edge/mqtt/mqtt_device_sim.py --interval 0.5 --count 40   (user "device")
+sent 40 telemetry messages, received 160 commands
+$ curl /api/hardware/mqtt   -> connected: True, command_mode: auto, room_cmd_topics: {'f2_office_a': 'split'}
+$ psql edge   -> readings: synthetic 40; commands: applied 160
+$ docker compose --profile backup run --rm backup   -> edge: 26879 bytes, manifest 3 files
+errors or tracebacks in the edge-brain log: 0; secrets (.env values) found in container logs: 0

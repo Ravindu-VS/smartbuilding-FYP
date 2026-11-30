@@ -11,7 +11,7 @@ Starting point and gap analysis: [AUDIT.md](AUDIT.md). Evidence for every claim:
 | **SIMULATED** | produced by software | the 25 digital-twin rooms (5R1C physics), the board simulator (`mqtt_device_sim.py`, `virtual_board.py`) |
 | **ESTIMATED** | derived from a real signal with a model | eCO2 from the MQ-135 (provisional, not a ppm measurement) |
 | **PREDICTED** | model output | occupancy probability, 30-min temperature, PPO actions |
-| **EDGE** | runs on the Raspberry Pi 4B, keeps working without Internet | Mosquitto, edge brain (control loop, twin, store, dashboard), BLE gateway |
+| **EDGE** | runs on the Raspberry Pi 4B in containers, keeps working without Internet | Mosquitto, PostgreSQL, edge brain (control loop, twin, store, dashboard), BLE gateway |
 | **CLOUD** | runs on the cloud VM / Kubernetes, optional | MLflow, ML API, ingestion + PostgreSQL, Prometheus/Alertmanager/Grafana |
 | **AI** | decision making | multi-objective optimiser, PPO policy, safety layer R1–R4 |
 | **ML** | learned models | learned occupancy fusion, Random Forest, thermal forecast, MLflow `room-occupancy` |
@@ -31,7 +31,9 @@ flowchart LR
   end
   subgraph EDGE["Raspberry Pi 4B · EDGE (works offline)"]
     MQ["Mosquitto :1883"]
-    EB["Edge brain :8001<br/>validation · SQLite · AI control<br/>digital twin (25 SIMULATED rooms)<br/>dashboard + SSE · /metrics"]
+    EB["Edge brain :8001<br/>validation · AI control<br/>digital twin (25 SIMULATED rooms)<br/>dashboard + SSE · /metrics"]
+    EPG[("PostgreSQL<br/>edge store")]
+    EB --> EPG
     BLE["BLE gateway"]
     MQ <--> EB
     BLE <--> EB
@@ -49,7 +51,7 @@ flowchart LR
     TR --> MLF --> PG
     API --> MLF
   end
-  ESP <-->|"MQTT sb/v1/room/&lt;id&gt;/…<br/>telemetry · command · ack · status"| MQ
+  ESP <-->|"MQTT sb/v1/room/&lt;id&gt;/…<br/>telemetry · command/&lt;actuator&gt; · ack · status"| MQ
   ESP <-->|"Bluetooth LE"| BLE
   MQ -.->|"bridge sb/v1/# over TLS 8883"| CB
   MON -.->|scrape /metrics| EB
@@ -74,7 +76,7 @@ sequenceDiagram
   participant A as ML API
   B->>M: sb/v1/room/f2_office_a/telemetry (every 3 s, msg_id, QoS 1)
   M->>E: telemetry
-  E->>E: validate · de-duplicate · SQLite (provenance) · AI decision
+  E->>E: validate · de-duplicate · store in PostgreSQL (provenance) · AI decision
   E-->>D: Server-Sent Events (state)
   M-->>I: via bridge (cloud)
   I->>I: same validation as the edge
@@ -95,7 +97,7 @@ sequenceDiagram
   participant R as Relay + fan
   participant N as INA219
   U->>E: manual override / AI decision
-  E->>M: sb/v1/room/f2_office_a/command (msg_id)
+  E->>M: sb/v1/room/f2_office_a/command/{fan,light,ac_led,status_led} (one msg_id each)
   M->>B: command
   B->>R: GPIO10 HIGH → relay → fan ON
   B->>M: ack (msg_id)
@@ -134,22 +136,32 @@ flowchart LR
 
 ## Repository map
 
-The brief's target layout and where each part lives (files were not moved: the Pi, scripts and thesis use these paths).
+The repository uses the brief's layout since 29 Nov 2026 (approved decision 3). Recorded evidence, results and the
+audit keep the paths of the time they were made; this table maps them.
 
-| Target | Here |
+| Now | Before 29 Nov 2026 |
 |---|---|
-| `esp32/` | `firmware/esp32_smart_building/` |
-| `edge/mqtt`, `edge/services` | `raspberry_pi/` (edge brain, MQTT bridge, BLE gateway, store, metrics), `infrastructure/mosquitto/` |
-| `edge/ingestion` | `ingestion/` |
-| `backend/api` | `raspberry_pi/edge_brain.py` (Flask, SSE), `mlops/serving/` (FastAPI) |
+| `esp32/esp32_smart_building/`, `esp32/tools/` | `firmware/esp32_smart_building/`, `firmware/tools/` |
+| `edge/mqtt/mqtt_bridge.py`, `edge/mqtt/mqtt_device_sim.py` | `raspberry_pi/mqtt_bridge.py`, `raspberry_pi/mqtt_device_sim.py` |
+| `edge/mqtt/mosquitto/` (config, ACL, start script) | `infrastructure/mosquitto/` |
+| `edge/services/` (store, BLE gateway, CO2 estimator, metrics, physical output, virtual board, test sender, `run_edge.sh`, `systemd/`) | `raspberry_pi/` |
+| `edge/ingestion/` | `ingestion/` |
+| `backend/api/edge_brain.py` (Flask API, SSE, control loop) | `raspberry_pi/edge_brain.py` |
 | `frontend/` | `dashboard/fyp-research-twin/` |
-| `simulation/` | `twin/` |
-| `ai/` | `rl/` (PPO), `twin/controllers.py`, `twin/safety.py` |
-| `mlops/` | `mlops/` (data, train, promote, serving), `ml/` (edge models, registry, drift) |
-| `infrastructure/docker`, `terraform`, `kubernetes` | `infrastructure/` |
-| `monitoring/` | `monitoring/` (Prometheus, Alertmanager, Grafana) |
-| `.github/workflows` | `.github/workflows/` |
-| shared helpers | `sbops/` (JSON logs) |
+| `simulation/` | `twin/` (all but two files) |
+| `ai/controllers.py`, `ai/safety.py` | `twin/controllers.py`, `twin/safety.py` |
+| `ai/ml/` | `ml/` |
+| `ai/rl/` | `rl/` |
+| `mlops/` (data, train, promote, serving) | `mlops/` |
+| `monitoring/logs.py` | `sbops/logs.py` |
+| `monitoring/` (Prometheus, Alertmanager, Grafana) | `monitoring/` |
+| `infrastructure/` (docker, pi, kubernetes, terraform, postgres) | `infrastructure/` |
+| `tests/test_edge_brain.py`, `tests/test_ble_gateway.py`, `tests/test_co2_estimator.py` | `raspberry_pi/test_*.py` |
+
+Python modules follow the folders: `python -m simulation.runner`, `python -m ai.ml.registry status`,
+`python -m ai.rl.train`, `python -m edge.ingestion.service`, `python backend/api/edge_brain.py`. Kept at the top level:
+`docs/`, `tests/`, `scripts/`, `experiments/`, `models/` (trained models and the registry), `data/`, `Dataset/`,
+`requirements/`.
 
 ## Ports
 

@@ -1,0 +1,15 @@
+# Dependency audit, 29 Nov 2026 (the same commands run in CI's lint job).
+
+$ pip-audit -r requirements/<each>.txt      (dev, edge, ingestion, mlops, serving, train, trainer)
+No known vulnerabilities found              (all seven files)
+
+$ cd frontend && npm audit --package-lock-only --omit=dev       before: next 16.2.10
+7 vulnerabilities (2 moderate, 4 high, 1 critical): next (middleware/proxy bypass; the dashboard is a static export,
+so it has no Next.js server, but the package was still flagged), postcss, sharp, nanoid, source-map-js, fflate,
+baseline-browser-mapping
+-> next and eslint-config-next 16.2.10 -> 16.4.6 (released 9 Nov 2026), npm audit fix on the lock file
+$ npm audit --package-lock-only --omit=dev                      after
+found 0 vulnerabilities
+Dashboard rebuilt in the edge image (Next.js 16.4.6) and loaded in Chromium: stream connected, 0 console errors.
+
+Trivy (image scan) could not run in this workspace (no access to its download and database hosts); it runs in CI.

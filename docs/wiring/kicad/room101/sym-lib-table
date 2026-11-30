@@ -1,0 +1,3 @@
+(sym_lib_table
+  (lib (name "room101")(type "KiCad")(uri "${KIPRJMOD}/room101.kicad_sym")(options "")(descr "Room 101 modules"))
+)

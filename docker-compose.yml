@@ -8,7 +8,7 @@
 #
 # Profiles (COMPOSE_PROFILES in .env): "simulator" adds a simulated Room 101 board, "monitoring" adds
 # Prometheus, Alertmanager, Grafana, node-exporter and cAdvisor, "backup" is the on-demand backup job.
-# On the Raspberry Pi the edge brain and Mosquitto keep running natively (BLE + GPIO); see docs/DEPLOYMENT.md.
+# The Raspberry Pi runs its own edge stack in containers: infrastructure/pi/compose.yml (docs/DEPLOYMENT.md).
 
 x-python-build: &python-build
   context: .
@@ -33,9 +33,9 @@ services:
       MQTT_DEVICE_PASSWORD: ${MQTT_DEVICE_PASSWORD:?set MQTT_DEVICE_PASSWORD in .env}
       MQTT_INGEST_PASSWORD: ${MQTT_INGEST_PASSWORD:?set MQTT_INGEST_PASSWORD in .env}
     volumes:
-      - ./infrastructure/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
-      - ./infrastructure/mosquitto/acl:/mosquitto/config/acl:ro
-      - ./infrastructure/mosquitto/start.sh:/mosquitto/init/start.sh:ro
+      - ./edge/mqtt/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./edge/mqtt/mosquitto/acl:/mosquitto/config/acl:ro
+      - ./edge/mqtt/mosquitto/start.sh:/mosquitto/init/start.sh:ro
       - mosquitto-data:/mosquitto/data
     ports: ["${MQTT_BIND:-127.0.0.1}:${MQTT_PORT:-1883}:1883"]
     healthcheck:
@@ -56,6 +56,7 @@ services:
       MLFLOW_DB_PASSWORD: ${MLFLOW_DB_PASSWORD:?set MLFLOW_DB_PASSWORD in .env}
       INGEST_DB_PASSWORD: ${INGEST_DB_PASSWORD:?set INGEST_DB_PASSWORD in .env}
       GRAFANA_DB_PASSWORD: ${GRAFANA_DB_PASSWORD:?set GRAFANA_DB_PASSWORD in .env}
+      EDGE_DB_PASSWORD: ${EDGE_DB_PASSWORD:?set EDGE_DB_PASSWORD in .env}
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./infrastructure/postgres/init:/docker-entrypoint-initdb.d:ro
@@ -74,6 +75,10 @@ services:
     environment:
       MLFLOW_BACKEND_STORE_URI: postgresql://mlflow:${MLFLOW_DB_PASSWORD}@postgres:5432/mlflow
       MLFLOW_ALLOWED_HOSTS: "mlflow,mlflow:5000,localhost,localhost:*,127.0.0.1,127.0.0.1:*"
+      # basic auth (infrastructure/mlflow): admin for the trainer and operators, a read-only user for the
+      # model API; Prometheus scrapes the internal metrics port 5001
+      MLFLOW_AUTH_ADMIN_PASSWORD: ${MLFLOW_ADMIN_PASSWORD:?set MLFLOW_ADMIN_PASSWORD in .env}
+      MLFLOW_READER_PASSWORD: ${MLFLOW_READER_PASSWORD:?set MLFLOW_READER_PASSWORD in .env}
     volumes: [mlflow-artifacts:/mlartifacts]
     ports: ["${BIND_ADDR:-127.0.0.1}:${MLFLOW_PORT:-5000}:5000"]
     depends_on:
@@ -92,6 +97,8 @@ services:
     restart: "no"
     environment:
       MLFLOW_TRACKING_URI: http://mlflow:5000
+      MLFLOW_TRACKING_USERNAME: admin
+      MLFLOW_TRACKING_PASSWORD: ${MLFLOW_ADMIN_PASSWORD}
     depends_on:
       mlflow: {condition: service_healthy}
     networks: [backend]
@@ -102,6 +109,8 @@ services:
     <<: [*restart, *logging]
     environment:
       MLFLOW_TRACKING_URI: http://mlflow:5000
+      MLFLOW_TRACKING_USERNAME: ml-api
+      MLFLOW_TRACKING_PASSWORD: ${MLFLOW_READER_PASSWORD}
       MODEL_NAME: room-occupancy
       MODEL_ALIAS: production
       MODEL_POLL_SECONDS: "60"
@@ -146,17 +155,20 @@ services:
       MQTT_USERNAME: edge
       MQTT_PASSWORD: ${MQTT_EDGE_PASSWORD}
       ADMIN_TOKEN: ${EDGE_ADMIN_TOKEN:-}
+      EDGE_DB: postgresql://edge@postgres:5432/edge          # the edge store, as on the Pi (approved decision 1)
+      PGPASSWORD: ${EDGE_DB_PASSWORD}
     volumes: [edge-output:/app/output]
     ports: ["${BIND_ADDR:-127.0.0.1}:${EDGE_PORT:-8001}:8001"]
     depends_on:
       mosquitto: {condition: service_healthy}
-    networks: [edge]
+      postgres: {condition: service_healthy}
+    networks: [edge, backend]
 
   board-sim:            # simulated Room 101 board over MQTT (no hardware needed); stored as 'simulated'
     image: ${REGISTRY:-ghcr.io/ravindu-vs/smartbuilding}/edge-brain:${TAG:-latest}
     profiles: [simulator]
     <<: [*restart, *logging]
-    command: ["python", "raspberry_pi/mqtt_device_sim.py", "--host", "mosquitto", "--interval", "3"]
+    command: ["python", "edge/mqtt/mqtt_device_sim.py", "--host", "mosquitto", "--interval", "3"]
     environment:
       MQTT_USERNAME: device
       MQTT_PASSWORD: ${MQTT_DEVICE_PASSWORD}

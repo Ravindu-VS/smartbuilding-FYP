@@ -1,0 +1,1881 @@
+(kicad_sch
+  (version 20230121)
+  (generator eeschema)
+  (uuid "d171872e-07a1-5193-a411-a0e0b93f4630")
+  (paper "A3")
+  (title_block
+    (title "Room 101 node: Power")
+    (date "2026-11-29")
+    (rev "F")
+    (company "KDU FYP: Smart Building")
+    (comment 1 "R. V. Rathnayaka (D/BCE/23/0011)")
+    (comment 2 "Perfboard layout: docs/wiring/room101-solder-board.html")
+    (comment 3 "Source: docs/wiring/kicad/room101_sch.py (generated)"))
+  (lib_symbols
+    (symbol
+      "room101:PowerBank_2xUSB-A"
+      (pin_names (offset 1.016))
+      (in_bom yes)
+      (on_board yes)
+      (property
+        "Reference"
+        "PB"
+        (at -15.24 13.97 0)
+        (effects (font (size 1.27 1.27)) (justify left bottom)))
+      (property
+        "Value"
+        "PowerBank_2xUSB-A"
+        (at -15.24 -19.05 0)
+        (effects (font (size 1.27 1.27)) (justify left top)))
+      (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (symbol
+        "PowerBank_2xUSB-A_0_1"
+        (rectangle
+          (start -15.24 12.7)
+          (end 15.24 -17.78)
+          (stroke (width 0.254) (type default))
+          (fill (type background)))
+        (text "20000 mAh" (at 0 -11.43 0) (effects (font (size 1.27 1.27) italic)))
+        (text "74 Wh, 22.5 W" (at 0 -13.97 0) (effects (font (size 1.27 1.27) italic))))
+      (symbol
+        "PowerBank_2xUSB-A_1_1"
+        (pin
+          power_out
+          line
+          (at 17.78 10.16 180)
+          (length 2.54)
+          (name "USB1 VBUS" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27)))))
+        (pin
+          passive
+          line
+          (at 17.78 7.62 180)
+          (length 2.54)
+          (name "USB1 D-" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27)))))
+        (pin
+          passive
+          line
+          (at 17.78 5.08 180)
+          (length 2.54)
+          (name "USB1 D+" (effects (font (size 1.27 1.27))))
+          (number "3" (effects (font (size 1.27 1.27)))))
+        (pin
+          power_out
+          line
+          (at 17.78 2.54 180)
+          (length 2.54)
+          (name "USB1 GND" (effects (font (size 1.27 1.27))))
+          (number "4" (effects (font (size 1.27 1.27)))))
+        (pin
+          power_out
+          line
+          (at 17.78 0 180)
+          (length 2.54)
+          (name "USB2 VBUS" (effects (font (size 1.27 1.27))))
+          (number "5" (effects (font (size 1.27 1.27)))))
+        (pin
+          passive
+          line
+          (at 17.78 -2.54 180)
+          (length 2.54)
+          (name "USB2 D-" (effects (font (size 1.27 1.27))))
+          (number "6" (effects (font (size 1.27 1.27)))))
+        (pin
+          passive
+          line
+          (at 17.78 -5.08 180)
+          (length 2.54)
+          (name "USB2 D+" (effects (font (size 1.27 1.27))))
+          (number "7" (effects (font (size 1.27 1.27)))))
+        (pin
+          power_out
+          line
+          (at 17.78 -7.62 180)
+          (length 2.54)
+          (name "USB2 GND" (effects (font (size 1.27 1.27))))
+          (number "8" (effects (font (size 1.27 1.27)))))))
+    (symbol
+      "room101:USB-A_Plug_Breakout"
+      (pin_names (offset 1.016))
+      (in_bom yes)
+      (on_board yes)
+      (property
+        "Reference"
+        "J"
+        (at -8.89 6.35 0)
+        (effects (font (size 1.27 1.27)) (justify left bottom)))
+      (property
+        "Value"
+        "USB-A_Plug_Breakout"
+        (at -8.89 -8.89 0)
+        (effects (font (size 1.27 1.27)) (justify left top)))
+      (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (symbol
+        "USB-A_Plug_Breakout_0_1"
+        (rectangle
+          (start -8.89 5.08)
+          (end 8.89 -7.62)
+          (stroke (width 0.254) (type default))
+          (fill (type background))))
+      (symbol
+        "USB-A_Plug_Breakout_1_1"
+        (pin
+          passive
+          line
+          (at -11.43 2.54 0)
+          (length 2.54)
+          (name "VBUS" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27)))))
+        (pin
+          passive
+          line
+          (at -11.43 0 0)
+          (length 2.54)
+          (name "D-" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27)))))
+        (pin
+          passive
+          line
+          (at -11.43 -2.54 0)
+          (length 2.54)
+          (name "D+" (effects (font (size 1.27 1.27))))
+          (number "3" (effects (font (size 1.27 1.27)))))
+        (pin
+          passive
+          line
+          (at -11.43 -5.08 0)
+          (length 2.54)
+          (name "GND" (effects (font (size 1.27 1.27))))
+          (number "4" (effects (font (size 1.27 1.27)))))))
+    (symbol
+      "Connector_Generic:Conn_01x04"
+      (pin_names (offset 1.016) hide)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "J" (at 0 5.08 0) (effects (font (size 1.27 1.27))))
+      (property "Value" "Conn_01x04" (at 0 -7.62 0) (effects (font (size 1.27 1.27))))
+      (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property "Datasheet" "~" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property "ki_keywords" "connector" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property
+        "ki_description"
+        "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "Connector*:*_1x??_*" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (symbol
+        "Conn_01x04_1_1"
+        (rectangle
+          (start -1.27 -4.953)
+          (end 0 -5.207)
+          (stroke (width 0.1524) (type default))
+          (fill (type none)))
+        (rectangle
+          (start -1.27 -2.413)
+          (end 0 -2.667)
+          (stroke (width 0.1524) (type default))
+          (fill (type none)))
+        (rectangle
+          (start -1.27 0.127)
+          (end 0 -0.127)
+          (stroke (width 0.1524) (type default))
+          (fill (type none)))
+        (rectangle
+          (start -1.27 2.667)
+          (end 0 2.413)
+          (stroke (width 0.1524) (type default))
+          (fill (type none)))
+        (rectangle
+          (start -1.27 3.81)
+          (end 1.27 -6.35)
+          (stroke (width 0.254) (type default))
+          (fill (type background)))
+        (pin
+          passive
+          line
+          (at -5.08 2.54 0)
+          (length 3.81)
+          (name "Pin_1" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27)))))
+        (pin
+          passive
+          line
+          (at -5.08 0 0)
+          (length 3.81)
+          (name "Pin_2" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27)))))
+        (pin
+          passive
+          line
+          (at -5.08 -2.54 0)
+          (length 3.81)
+          (name "Pin_3" (effects (font (size 1.27 1.27))))
+          (number "3" (effects (font (size 1.27 1.27)))))
+        (pin
+          passive
+          line
+          (at -5.08 -5.08 0)
+          (length 3.81)
+          (name "Pin_4" (effects (font (size 1.27 1.27))))
+          (number "4" (effects (font (size 1.27 1.27)))))))
+    (symbol
+      "Device:Polyfuse"
+      (pin_numbers hide)
+      (pin_names (offset 0))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "F" (at -2.54 0 90) (effects (font (size 1.27 1.27))))
+      (property "Value" "Polyfuse" (at 2.54 0 90) (effects (font (size 1.27 1.27))))
+      (property "Footprint" "" (at 1.27 -5.08 0) (effects (font (size 1.27 1.27)) (justify left) hide))
+      (property "Datasheet" "~" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property
+        "ki_keywords"
+        "resettable fuse PTC PPTC polyfuse polyswitch"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property
+        "ki_description"
+        "Resettable fuse, polymeric positive temperature coefficient"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "*polyfuse* *PTC*" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (symbol
+        "Polyfuse_0_1"
+        (rectangle
+          (start -0.762 2.54)
+          (end 0.762 -2.54)
+          (stroke (width 0.254) (type default))
+          (fill (type none)))
+        (polyline (pts (xy 0 2.54) (xy 0 -2.54)) (stroke (width 0) (type default)) (fill (type none)))
+        (polyline
+          (pts (xy -1.524 2.54) (xy -1.524 1.524) (xy 1.524 -1.524) (xy 1.524 -2.54))
+          (stroke (width 0) (type default))
+          (fill (type none))))
+      (symbol
+        "Polyfuse_1_1"
+        (pin
+          passive
+          line
+          (at 0 3.81 270)
+          (length 1.27)
+          (name "~" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27)))))
+        (pin
+          passive
+          line
+          (at 0 -3.81 90)
+          (length 1.27)
+          (name "~" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27)))))))
+    (symbol
+      "power:PWR_FLAG"
+      (power)
+      (pin_numbers hide)
+      (pin_names (offset 0) hide)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "#FLG" (at 0 1.905 0) (effects (font (size 1.27 1.27)) hide))
+      (property "Value" "PWR_FLAG" (at 0 3.81 0) (effects (font (size 1.27 1.27))))
+      (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property "Datasheet" "~" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property "ki_keywords" "flag power" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property
+        "ki_description"
+        "Special symbol for telling ERC where power comes from"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (symbol
+        "PWR_FLAG_0_0"
+        (pin
+          power_out
+          line
+          (at 0 0 90)
+          (length 0)
+          (name "pwr" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27))))))
+      (symbol
+        "PWR_FLAG_0_1"
+        (polyline
+          (pts (xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27))
+          (stroke (width 0) (type default))
+          (fill (type none)))))
+    (symbol
+      "Device:C_Polarized"
+      (pin_numbers hide)
+      (pin_names (offset 0.254))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "C" (at 0.635 2.54 0) (effects (font (size 1.27 1.27)) (justify left)))
+      (property
+        "Value"
+        "C_Polarized"
+        (at 0.635 -2.54 0)
+        (effects (font (size 1.27 1.27)) (justify left)))
+      (property "Footprint" "" (at 0.9652 -3.81 0) (effects (font (size 1.27 1.27)) hide))
+      (property "Datasheet" "~" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property "ki_keywords" "cap capacitor" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property "ki_description" "Polarized capacitor" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "CP_*" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (symbol
+        "C_Polarized_0_1"
+        (rectangle
+          (start -2.286 0.508)
+          (end 2.286 1.016)
+          (stroke (width 0) (type default))
+          (fill (type none)))
+        (polyline
+          (pts (xy -1.778 2.286) (xy -0.762 2.286))
+          (stroke (width 0) (type default))
+          (fill (type none)))
+        (polyline
+          (pts (xy -1.27 2.794) (xy -1.27 1.778))
+          (stroke (width 0) (type default))
+          (fill (type none)))
+        (rectangle
+          (start 2.286 -0.508)
+          (end -2.286 -1.016)
+          (stroke (width 0) (type default))
+          (fill (type outline))))
+      (symbol
+        "C_Polarized_1_1"
+        (pin
+          passive
+          line
+          (at 0 3.81 270)
+          (length 2.794)
+          (name "~" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27)))))
+        (pin
+          passive
+          line
+          (at 0 -3.81 90)
+          (length 2.794)
+          (name "~" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27)))))))
+    (symbol
+      "power:+5V"
+      (power)
+      (pin_names (offset 0))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "#PWR" (at 0 -3.81 0) (effects (font (size 1.27 1.27)) hide))
+      (property "Value" "+5V" (at 0 3.556 0) (effects (font (size 1.27 1.27))))
+      (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property "ki_keywords" "global power" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property
+        "ki_description"
+        "Power symbol creates a global label with name \"+5V\""
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (symbol
+        "+5V_0_1"
+        (polyline (pts (xy -0.762 1.27) (xy 0 2.54)) (stroke (width 0) (type default)) (fill (type none)))
+        (polyline (pts (xy 0 0) (xy 0 2.54)) (stroke (width 0) (type default)) (fill (type none)))
+        (polyline (pts (xy 0 2.54) (xy 0.762 1.27)) (stroke (width 0) (type default)) (fill (type none))))
+      (symbol
+        "+5V_1_1"
+        (pin
+          power_in
+          line
+          (at 0 0 90)
+          (length 0)
+          hide
+          (name "+5V" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27)))))))
+    (symbol
+      "power:GND"
+      (power)
+      (pin_names (offset 0))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "#PWR" (at 0 -6.35 0) (effects (font (size 1.27 1.27)) hide))
+      (property "Value" "GND" (at 0 -3.81 0) (effects (font (size 1.27 1.27))))
+      (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property "ki_keywords" "global power" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property
+        "ki_description"
+        "Power symbol creates a global label with name \"GND\" , ground"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (symbol
+        "GND_0_1"
+        (polyline
+          (pts (xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27))
+          (stroke (width 0) (type default))
+          (fill (type none))))
+      (symbol
+        "GND_1_1"
+        (pin
+          power_in
+          line
+          (at 0 0 270)
+          (length 0)
+          hide
+          (name "GND" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27)))))))
+    (symbol
+      "Device:D_Schottky"
+      (pin_numbers hide)
+      (pin_names (offset 1.016) hide)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "D" (at 0 2.54 0) (effects (font (size 1.27 1.27))))
+      (property "Value" "D_Schottky" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+      (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property "Datasheet" "~" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property "ki_keywords" "diode Schottky" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property "ki_description" "Schottky diode" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property
+        "ki_fp_filters"
+        "TO-???* *_Diode_* *SingleDiode* D_*"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (symbol
+        "D_Schottky_0_1"
+        (polyline (pts (xy 1.27 0) (xy -1.27 0)) (stroke (width 0) (type default)) (fill (type none)))
+        (polyline
+          (pts (xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27))
+          (stroke (width 0.254) (type default))
+          (fill (type none)))
+        (polyline
+          (pts
+            (xy -1.905 0.635)
+            (xy -1.905 1.27)
+            (xy -1.27 1.27)
+            (xy -1.27 -1.27)
+            (xy -0.635 -1.27)
+            (xy -0.635 -0.635))
+          (stroke (width 0.254) (type default))
+          (fill (type none))))
+      (symbol
+        "D_Schottky_1_1"
+        (pin
+          passive
+          line
+          (at -3.81 0 0)
+          (length 2.54)
+          (name "K" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27)))))
+        (pin
+          passive
+          line
+          (at 3.81 0 180)
+          (length 2.54)
+          (name "A" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27)))))))
+    (symbol
+      "Device:C"
+      (pin_numbers hide)
+      (pin_names (offset 0.254))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "C" (at 0.635 2.54 0) (effects (font (size 1.27 1.27)) (justify left)))
+      (property "Value" "C" (at 0.635 -2.54 0) (effects (font (size 1.27 1.27)) (justify left)))
+      (property "Footprint" "" (at 0.9652 -3.81 0) (effects (font (size 1.27 1.27)) hide))
+      (property "Datasheet" "~" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property "ki_keywords" "cap capacitor" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property
+        "ki_description"
+        "Unpolarized capacitor"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "C_*" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (symbol
+        "C_0_1"
+        (polyline
+          (pts (xy -2.032 -0.762) (xy 2.032 -0.762))
+          (stroke (width 0.508) (type default))
+          (fill (type none)))
+        (polyline
+          (pts (xy -2.032 0.762) (xy 2.032 0.762))
+          (stroke (width 0.508) (type default))
+          (fill (type none))))
+      (symbol
+        "C_1_1"
+        (pin
+          passive
+          line
+          (at 0 3.81 270)
+          (length 2.794)
+          (name "~" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27)))))
+        (pin
+          passive
+          line
+          (at 0 -3.81 90)
+          (length 2.794)
+          (name "~" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27)))))))
+    (symbol
+      "room101:+5V_ESP"
+      (power)
+      (pin_names (offset 0))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "#PWR" (at 0 -3.81 0) (effects (font (size 1.27 1.27)) hide))
+      (property "Value" "+5V_ESP" (at 0 3.556 0) (effects (font (size 1.27 1.27))))
+      (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property "ki_keywords" "global power" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property
+        "ki_description"
+        "Power symbol creates a global label with name \"+5V_ESP\""
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (symbol
+        "+5V_ESP_0_1"
+        (polyline (pts (xy -0.762 1.27) (xy 0 2.54)) (stroke (width 0) (type default)) (fill (type none)))
+        (polyline (pts (xy 0 0) (xy 0 2.54)) (stroke (width 0) (type default)) (fill (type none)))
+        (polyline (pts (xy 0 2.54) (xy 0.762 1.27)) (stroke (width 0) (type default)) (fill (type none))))
+      (symbol
+        "+5V_ESP_1_1"
+        (pin
+          power_in
+          line
+          (at 0 0 90)
+          (length 0)
+          hide
+          (name "+5V_ESP" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27)))))))
+    (symbol
+      "room101:MT3608_Module"
+      (pin_names (offset 1.016))
+      (in_bom yes)
+      (on_board yes)
+      (property
+        "Reference"
+        "U"
+        (at -12.7 6.35 0)
+        (effects (font (size 1.27 1.27)) (justify left bottom)))
+      (property
+        "Value"
+        "MT3608_Module"
+        (at -12.7 -8.89 0)
+        (effects (font (size 1.27 1.27)) (justify left top)))
+      (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (symbol
+        "MT3608_Module_0_1"
+        (rectangle
+          (start -12.7 5.08)
+          (end 12.7 -7.62)
+          (stroke (width 0.254) (type default))
+          (fill (type background)))
+        (text "2 A boost, set 12.0 V" (at 0 -3.81 0) (effects (font (size 1.27 1.27) italic))))
+      (symbol
+        "MT3608_Module_1_1"
+        (pin
+          power_in
+          line
+          (at -15.24 2.54 0)
+          (length 2.54)
+          (name "VIN+" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27)))))
+        (pin
+          power_in
+          line
+          (at -15.24 0 0)
+          (length 2.54)
+          (name "VIN-" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27)))))
+        (pin
+          power_out
+          line
+          (at 15.24 2.54 180)
+          (length 2.54)
+          (name "VOUT+" (effects (font (size 1.27 1.27))))
+          (number "3" (effects (font (size 1.27 1.27)))))
+        (pin
+          passive
+          line
+          (at 15.24 0 180)
+          (length 2.54)
+          (name "VOUT-" (effects (font (size 1.27 1.27))))
+          (number "4" (effects (font (size 1.27 1.27)))))))
+    (symbol
+      "power:+12V"
+      (power)
+      (pin_names (offset 0))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "#PWR" (at 0 -3.81 0) (effects (font (size 1.27 1.27)) hide))
+      (property "Value" "+12V" (at 0 3.556 0) (effects (font (size 1.27 1.27))))
+      (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property "ki_keywords" "global power" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property
+        "ki_description"
+        "Power symbol creates a global label with name \"+12V\""
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (symbol
+        "+12V_0_1"
+        (polyline (pts (xy -0.762 1.27) (xy 0 2.54)) (stroke (width 0) (type default)) (fill (type none)))
+        (polyline (pts (xy 0 0) (xy 0 2.54)) (stroke (width 0) (type default)) (fill (type none)))
+        (polyline (pts (xy 0 2.54) (xy 0.762 1.27)) (stroke (width 0) (type default)) (fill (type none))))
+      (symbol
+        "+12V_1_1"
+        (pin
+          power_in
+          line
+          (at 0 0 90)
+          (length 0)
+          hide
+          (name "+12V" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27)))))))
+    (symbol
+      "Mechanical:MountingHole"
+      (pin_names (offset 1.016))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "H" (at 0 5.08 0) (effects (font (size 1.27 1.27))))
+      (property "Value" "MountingHole" (at 0 3.175 0) (effects (font (size 1.27 1.27))))
+      (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property "Datasheet" "~" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property "ki_keywords" "mounting hole" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property
+        "ki_description"
+        "Mounting Hole without connection"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "MountingHole*" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (symbol
+        "MountingHole_0_1"
+        (circle (center 0 0) (radius 1.27) (stroke (width 1.27) (type default)) (fill (type none))))))
+  (symbol
+    (lib_id "room101:PowerBank_2xUSB-A")
+    (at 60.96 55.88 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board no)
+    (dnp no)
+    (uuid "6b22f417-e4ad-5d03-a542-9c05365bb601")
+    (property
+      "Reference"
+      "PB1"
+      (at 45.72 41.91 0)
+      (effects (font (size 1.27 1.27) bold) (justify left)))
+    (property
+      "Value"
+      "Baseus PPADM205"
+      (at 45.72 74.93 0)
+      (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "" (at 60.96 55.88 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~" (at 60.96 55.88 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Manufacturer" "Baseus" (at 60.96 55.88 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "PPADM205" (at 60.96 55.88 0) (effects (font (size 1.27 1.27)) hide))
+    (property
+      "Description"
+      "Power bank 20000 mAh 74 Wh 22.5 W, 2x USB-A out"
+      (at 60.96 55.88 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property
+      "Fitted"
+      "off-board module / harness"
+      (at 60.96 55.88 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "f1f273d2-0e3e-52e3-9e3d-c55d57b3bd6f"))
+    (pin "2" (uuid "6bf44aaa-d99a-5522-b4f7-9ce6dd8b52fa"))
+    (pin "3" (uuid "609b7bf8-94bc-52de-951d-79cfb28b6a48"))
+    (pin "4" (uuid "72945e20-0786-5b2d-95a2-28e8ce65bcd5"))
+    (pin "5" (uuid "35a313dd-fa17-5077-8b17-691d5c18199a"))
+    (pin "6" (uuid "b5db07aa-4049-519b-950c-4ac5645ae93d"))
+    (pin "7" (uuid "9d5a8b33-8536-5713-812c-51dfcb4f9f6a"))
+    (pin "8" (uuid "0f7958f3-aba7-5431-855e-3cc7cba4e4b0"))
+    (instances
+      (project
+        "room101"
+        (path
+          "/3c7eec38-b7a4-59e7-8b37-43e8bc65587a/467d3197-f8c3-5d9d-bb19-63f5ab3af656"
+          (reference "PB1")
+          (unit 1)))))
+  (wire
+    (pts (xy 78.74 45.72) (xy 83.82 45.72))
+    (stroke (width 0) (type default))
+    (uuid "37dbcd82-50ed-58c7-8b2f-3f3f15cacdab"))
+  (global_label
+    "VBUS"
+    (shape passive)
+    (at 83.82 45.72 0)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify left))
+    (uuid "48f226fa-6bfe-5d62-8fb3-01da3298d120")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 83.82 45.72 0)
+      (effects (font (size 1.27 1.27)) (justify left) hide)))
+  (wire
+    (pts (xy 78.74 48.26) (xy 83.82 48.26))
+    (stroke (width 0) (type default))
+    (uuid "3b3f654c-8c77-5403-8ef9-718afea511e2"))
+  (global_label
+    "USB1_DM"
+    (shape passive)
+    (at 83.82 48.26 0)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify left))
+    (uuid "5695c450-a756-5f7d-a137-4b4fb0723a5e")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 83.82 48.26 0)
+      (effects (font (size 1.27 1.27)) (justify left) hide)))
+  (wire
+    (pts (xy 78.74 50.8) (xy 83.82 50.8))
+    (stroke (width 0) (type default))
+    (uuid "28a41bf2-5261-5312-b432-58b778d22c51"))
+  (global_label
+    "USB1_DP"
+    (shape passive)
+    (at 83.82 50.8 0)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify left))
+    (uuid "c929b10b-ac63-52a5-8f22-2dd45f1397d4")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 83.82 50.8 0)
+      (effects (font (size 1.27 1.27)) (justify left) hide)))
+  (wire
+    (pts (xy 78.74 53.34) (xy 83.82 53.34))
+    (stroke (width 0) (type default))
+    (uuid "77124d8a-75b6-5062-9923-b817f960e0a9"))
+  (global_label
+    "GND"
+    (shape passive)
+    (at 83.82 53.34 0)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify left))
+    (uuid "cd7300b6-4d6d-555b-9213-d990737b141d")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 83.82 53.34 0)
+      (effects (font (size 1.27 1.27)) (justify left) hide)))
+  (wire
+    (pts (xy 78.74 55.88) (xy 83.82 55.88))
+    (stroke (width 0) (type default))
+    (uuid "224132ef-5db2-5273-ad8b-33c4fcfaa266"))
+  (global_label
+    "PI_VBUS"
+    (shape output)
+    (at 83.82 55.88 0)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify left))
+    (uuid "0ee46022-3f68-56c6-b44e-36ace056a7ec")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 83.82 55.88 0)
+      (effects (font (size 1.27 1.27)) (justify left) hide)))
+  (no_connect (at 78.74 58.42) (uuid "15af3a40-e7f3-561f-a8e1-3a67b41b3d6c"))
+  (no_connect (at 78.74 60.96) (uuid "2b02effb-bdf0-52bd-9867-42099243ab9d"))
+  (wire
+    (pts (xy 78.74 63.5) (xy 83.82 63.5))
+    (stroke (width 0) (type default))
+    (uuid "b6c80d3a-2a4b-5854-8a98-983746fa5230"))
+  (global_label
+    "PI_GND"
+    (shape output)
+    (at 83.82 63.5 0)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify left))
+    (uuid "71ef749d-6255-516c-aea0-f1d616ffb3f2")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 83.82 63.5 0)
+      (effects (font (size 1.27 1.27)) (justify left) hide)))
+  (symbol
+    (lib_id "room101:USB-A_Plug_Breakout")
+    (at 142.24 50.8 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board no)
+    (dnp no)
+    (uuid "7103142c-7199-54e0-abe1-4c9afac407a3")
+    (property
+      "Reference"
+      "J1"
+      (at 133.35 44.45 0)
+      (effects (font (size 1.27 1.27) bold) (justify left)))
+    (property
+      "Value"
+      "USB-A plug breakout"
+      (at 133.35 59.69 0)
+      (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "" (at 142.24 50.8 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~" (at 142.24 50.8 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Manufacturer" "" (at 142.24 50.8 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 142.24 50.8 0) (effects (font (size 1.27 1.27)) hide))
+    (property
+      "Description"
+      "USB-A male to 4-pin 2.54 mm adapter board"
+      (at 142.24 50.8 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property
+      "Fitted"
+      "off-board module / harness"
+      (at 142.24 50.8 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "dd9d5419-7875-534e-8bd1-22cdbe79bdd7"))
+    (pin "2" (uuid "c9ec296c-03fe-5ccb-b69c-efb1c6bec0e1"))
+    (pin "3" (uuid "1a8eaa46-10f6-55dc-8a37-5dc6dcdd6a70"))
+    (pin "4" (uuid "da5d5475-3dd4-582f-b50a-2fd1558121fc"))
+    (instances
+      (project
+        "room101"
+        (path
+          "/3c7eec38-b7a4-59e7-8b37-43e8bc65587a/467d3197-f8c3-5d9d-bb19-63f5ab3af656"
+          (reference "J1")
+          (unit 1)))))
+  (wire
+    (pts (xy 130.81 48.26) (xy 125.73 48.26))
+    (stroke (width 0) (type default))
+    (uuid "e5e42933-e5c8-548e-8c77-85fdad0943d3"))
+  (global_label
+    "VBUS"
+    (shape passive)
+    (at 125.73 48.26 180)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid "f3b3d610-b3e9-5d0b-b2e7-1f5ddf5b1974")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 125.73 48.26 180)
+      (effects (font (size 1.27 1.27)) (justify right) hide)))
+  (wire
+    (pts (xy 130.81 50.8) (xy 125.73 50.8))
+    (stroke (width 0) (type default))
+    (uuid "e6078928-2c9b-56b0-9fad-2a1e54a637c0"))
+  (global_label
+    "USB1_DM"
+    (shape passive)
+    (at 125.73 50.8 180)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid "aa734808-bfcb-5437-a85f-647762a92e4e")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 125.73 50.8 180)
+      (effects (font (size 1.27 1.27)) (justify right) hide)))
+  (wire
+    (pts (xy 130.81 53.34) (xy 125.73 53.34))
+    (stroke (width 0) (type default))
+    (uuid "0f50192a-946d-5c46-83fd-b59b9f7f28f0"))
+  (global_label
+    "USB1_DP"
+    (shape passive)
+    (at 125.73 53.34 180)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid "c98cd816-a2ab-51ca-9ee2-26ce487f734c")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 125.73 53.34 180)
+      (effects (font (size 1.27 1.27)) (justify right) hide)))
+  (wire
+    (pts (xy 130.81 55.88) (xy 125.73 55.88))
+    (stroke (width 0) (type default))
+    (uuid "b85f203b-ec11-598b-bd32-f61a7ef8fe5d"))
+  (global_label
+    "GND"
+    (shape passive)
+    (at 125.73 55.88 180)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid "2f14b57b-b216-5900-9f97-f7b2094f01d5")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 125.73 55.88 180)
+      (effects (font (size 1.27 1.27)) (justify right) hide)))
+  (symbol
+    (lib_id "Connector_Generic:Conn_01x04")
+    (at 182.88 50.8 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "1844aad0-2096-515d-ab3c-1a7e449922cd")
+    (property
+      "Reference"
+      "X4"
+      (at 182.88 45.72 0)
+      (effects (font (size 1.27 1.27) bold) (justify left)))
+    (property
+      "Value"
+      "USB IN socket"
+      (at 182.88 58.42 0)
+      (effects (font (size 1.27 1.27)) (justify left)))
+    (property
+      "Footprint"
+      "Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical"
+      (at 182.88 50.8 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~" (at 182.88 50.8 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Manufacturer" "" (at 182.88 50.8 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 182.88 50.8 0) (effects (font (size 1.27 1.27)) hide))
+    (property
+      "Description"
+      "Female socket 1x4 2.54 mm"
+      (at 182.88 50.8 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property
+      "Fitted"
+      "on the carrier board"
+      (at 182.88 50.8 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "658623fd-27c5-59a0-8bec-67c28e2e51cf"))
+    (pin "2" (uuid "83cfe28f-4424-53b1-b22d-18ef6919a7a3"))
+    (pin "3" (uuid "257fa926-b482-535c-8eb2-e33c8cd587c2"))
+    (pin "4" (uuid "dafd0384-ea40-54d9-a864-0c4f8255bac4"))
+    (instances
+      (project
+        "room101"
+        (path
+          "/3c7eec38-b7a4-59e7-8b37-43e8bc65587a/467d3197-f8c3-5d9d-bb19-63f5ab3af656"
+          (reference "X4")
+          (unit 1)))))
+  (wire
+    (pts (xy 177.8 48.26) (xy 172.72 48.26))
+    (stroke (width 0) (type default))
+    (uuid "c8c664e7-42d8-54e8-b7a0-7f6bf8256e3e"))
+  (global_label
+    "VBUS"
+    (shape passive)
+    (at 172.72 48.26 180)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid "ef034cb5-c2c6-5a58-9553-ad35ef5702da")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 172.72 48.26 180)
+      (effects (font (size 1.27 1.27)) (justify right) hide)))
+  (wire
+    (pts (xy 177.8 50.8) (xy 172.72 50.8))
+    (stroke (width 0) (type default))
+    (uuid "3241c885-177e-5cf0-95ea-b52f35d245e6"))
+  (global_label
+    "USB1_DM"
+    (shape passive)
+    (at 172.72 50.8 180)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid "850227db-0115-5c2d-9899-9b415db13bd6")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 172.72 50.8 180)
+      (effects (font (size 1.27 1.27)) (justify right) hide)))
+  (wire
+    (pts (xy 177.8 53.34) (xy 172.72 53.34))
+    (stroke (width 0) (type default))
+    (uuid "70df1b3c-9f3e-5615-b52d-ca29adc48baf"))
+  (global_label
+    "USB1_DP"
+    (shape passive)
+    (at 172.72 53.34 180)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid "6f470833-aa53-54b9-9469-222dfe269262")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 172.72 53.34 180)
+      (effects (font (size 1.27 1.27)) (justify right) hide)))
+  (wire
+    (pts (xy 177.8 55.88) (xy 172.72 55.88))
+    (stroke (width 0) (type default))
+    (uuid "a7b85c05-9754-55d7-ac1f-e392b548826b"))
+  (global_label
+    "GND"
+    (shape passive)
+    (at 172.72 55.88 180)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid "47251ef1-1e4a-58ea-b2fd-aa2f1a0b82a3")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 172.72 55.88 180)
+      (effects (font (size 1.27 1.27)) (justify right) hide)))
+  (symbol
+    (lib_id "Device:Polyfuse")
+    (at 218.44 45.72 90)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "430b90c7-4e84-53bc-a96d-3f2ac5998a17")
+    (property "Reference" "F1" (at 218.44 43.18 90) (effects (font (size 1.27 1.27) bold)))
+    (property "Value" "1.6 A hold" (at 218.44 48.26 90) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 218.44 45.72 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~" (at 218.44 45.72 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Manufacturer" "Bourns" (at 218.44 45.72 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "MF-R160" (at 218.44 45.72 0) (effects (font (size 1.27 1.27)) hide))
+    (property
+      "Description"
+      "PTC resettable fuse 1.6 A hold 3.2 A trip 30 V radial"
+      (at 218.44 45.72 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property
+      "Fitted"
+      "on the carrier board"
+      (at 218.44 45.72 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "6fa14653-b02d-5290-8eec-0f0e8c87bc30"))
+    (pin "2" (uuid "18d098be-e90f-5756-9e56-e139bcddbd9f"))
+    (instances
+      (project
+        "room101"
+        (path
+          "/3c7eec38-b7a4-59e7-8b37-43e8bc65587a/467d3197-f8c3-5d9d-bb19-63f5ab3af656"
+          (reference "F1")
+          (unit 1)))))
+  (wire
+    (pts (xy 214.63 45.72) (xy 209.55 45.72))
+    (stroke (width 0) (type default))
+    (uuid "7325b991-19b4-5a02-8b13-aa19936f71e9"))
+  (global_label
+    "VBUS"
+    (shape passive)
+    (at 209.55 45.72 180)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid "9fb829a6-b08b-5db5-bce5-187ddebf6d44")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 209.55 45.72 180)
+      (effects (font (size 1.27 1.27)) (justify right) hide)))
+  (wire
+    (pts (xy 222.25 45.72) (xy 227.33 45.72))
+    (stroke (width 0) (type default))
+    (uuid "d13d426b-d99f-55f0-9fb1-94b77b22e03b"))
+  (global_label
+    "+5V"
+    (shape passive)
+    (at 227.33 45.72 0)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify left))
+    (uuid "5bcea1ca-57a5-5c08-9557-ff1d12f42bfb")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 227.33 45.72 0)
+      (effects (font (size 1.27 1.27)) (justify left) hide)))
+  (symbol
+    (lib_id "power:PWR_FLAG")
+    (at 227.33 45.72 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "a4740471-17b9-5ad2-871f-baa41114741c")
+    (property "Reference" "#FLG201" (at 227.33 45.72 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "PWR_FLAG" (at 228.6 41.91 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "" (at 227.33 45.72 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 227.33 45.72 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "2316c374-a3b7-5f41-b6de-82f3e45ec46d"))
+    (instances
+      (project
+        "room101"
+        (path
+          "/3c7eec38-b7a4-59e7-8b37-43e8bc65587a/467d3197-f8c3-5d9d-bb19-63f5ab3af656"
+          (reference "#FLG201")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:C_Polarized")
+    (at 274.32 50.8 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "1d093f50-87b0-52f8-b659-e13b090032dd")
+    (property
+      "Reference"
+      "C1"
+      (at 278.13 49.53 0)
+      (effects (font (size 1.27 1.27) bold) (justify left)))
+    (property "Value" "470uF 25V" (at 278.13 52.07 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property
+      "Footprint"
+      "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm"
+      (at 274.32 50.8 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~" (at 274.32 50.8 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Manufacturer" "Panasonic" (at 274.32 50.8 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "EEU-FR1E471" (at 274.32 50.8 0) (effects (font (size 1.27 1.27)) hide))
+    (property
+      "Description"
+      "Aluminium electrolytic 470 uF 25 V 10x12.5 mm low ESR"
+      (at 274.32 50.8 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property
+      "Fitted"
+      "on the carrier board"
+      (at 274.32 50.8 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "3ae86507-621a-5650-b1c1-d09cf95a4d1c"))
+    (pin "2" (uuid "355a845a-d8a5-5022-a05e-639e0d323cdb"))
+    (instances
+      (project
+        "room101"
+        (path
+          "/3c7eec38-b7a4-59e7-8b37-43e8bc65587a/467d3197-f8c3-5d9d-bb19-63f5ab3af656"
+          (reference "C1")
+          (unit 1)))))
+  (wire
+    (pts (xy 274.32 46.99) (xy 274.32 44.45))
+    (stroke (width 0) (type default))
+    (uuid "dedca8d3-038a-5b6a-ad79-60a689570820"))
+  (symbol
+    (lib_id "power:+5V")
+    (at 274.32 44.45 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "37042ad1-f2c7-5b80-a7a1-800dfa5fa684")
+    (property "Reference" "#PWR202" (at 274.32 44.45 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "+5V" (at 274.32 39.37 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 274.32 44.45 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 274.32 44.45 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "6db91580-69de-536f-812f-75a278c5a9d1"))
+    (instances
+      (project
+        "room101"
+        (path
+          "/3c7eec38-b7a4-59e7-8b37-43e8bc65587a/467d3197-f8c3-5d9d-bb19-63f5ab3af656"
+          (reference "#PWR202")
+          (unit 1)))))
+  (wire
+    (pts (xy 274.32 54.61) (xy 274.32 57.15))
+    (stroke (width 0) (type default))
+    (uuid "2f2aeb89-b53f-5dcb-81ae-ebc8f3b1dfc8"))
+  (symbol
+    (lib_id "power:GND")
+    (at 274.32 57.15 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "628febaf-a05c-5db9-9e86-f53e7bab7ede")
+    (property "Reference" "#PWR203" (at 274.32 57.15 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "GND" (at 274.32 62.23 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 274.32 57.15 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 274.32 57.15 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "b28d9c96-a153-52eb-a6fb-89489eff6b93"))
+    (instances
+      (project
+        "room101"
+        (path
+          "/3c7eec38-b7a4-59e7-8b37-43e8bc65587a/467d3197-f8c3-5d9d-bb19-63f5ab3af656"
+          (reference "#PWR203")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:D_Schottky")
+    (at 314.96 50.8 180)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "556682f9-d392-55f5-bdb0-d60e8bf9d35d")
+    (property "Reference" "D3" (at 314.96 48.26 0) (effects (font (size 1.27 1.27) bold)))
+    (property "Value" "1N5819" (at 314.96 53.34 0) (effects (font (size 1.27 1.27))))
+    (property
+      "Footprint"
+      "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal"
+      (at 314.96 50.8 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~" (at 314.96 50.8 0) (effects (font (size 1.27 1.27)) hide))
+    (property
+      "Manufacturer"
+      "onsemi / Vishay"
+      (at 314.96 50.8 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "1N5819" (at 314.96 50.8 0) (effects (font (size 1.27 1.27)) hide))
+    (property
+      "Description"
+      "Schottky 1 A 40 V DO-41, ESP32 5 V feed"
+      (at 314.96 50.8 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property
+      "Fitted"
+      "on the carrier board"
+      (at 314.96 50.8 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "66d4e6cc-ecf5-57c0-822c-91123b26340e"))
+    (pin "2" (uuid "79be9986-ba67-5266-8ac3-8d13207b9b0c"))
+    (instances
+      (project
+        "room101"
+        (path
+          "/3c7eec38-b7a4-59e7-8b37-43e8bc65587a/467d3197-f8c3-5d9d-bb19-63f5ab3af656"
+          (reference "D3")
+          (unit 1)))))
+  (wire
+    (pts (xy 318.77 50.8) (xy 323.85 50.8))
+    (stroke (width 0) (type default))
+    (uuid "43ede68c-6fe8-5ba3-91f6-164e7d411fc3"))
+  (global_label
+    "+5V_ESP"
+    (shape passive)
+    (at 323.85 50.8 0)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify left))
+    (uuid "fccad466-34a9-55fb-81a9-ecb9efcb9785")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 323.85 50.8 0)
+      (effects (font (size 1.27 1.27)) (justify left) hide)))
+  (symbol
+    (lib_id "power:PWR_FLAG")
+    (at 323.85 50.8 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "b3536be9-7959-5062-be77-f6e911c615ab")
+    (property "Reference" "#FLG204" (at 323.85 50.8 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "PWR_FLAG" (at 325.12 46.99 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "" (at 323.85 50.8 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 323.85 50.8 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "12fcf189-ae9d-5c41-872c-f0f7af66abbb"))
+    (instances
+      (project
+        "room101"
+        (path
+          "/3c7eec38-b7a4-59e7-8b37-43e8bc65587a/467d3197-f8c3-5d9d-bb19-63f5ab3af656"
+          (reference "#FLG204")
+          (unit 1)))))
+  (wire
+    (pts (xy 311.15 50.8) (xy 306.07 50.8))
+    (stroke (width 0) (type default))
+    (uuid "082457e3-56cd-513f-a2c0-64dca0729447"))
+  (global_label
+    "+5V"
+    (shape passive)
+    (at 306.07 50.8 180)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid "4f783a94-610c-52c0-89c2-330bc0821549")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 306.07 50.8 180)
+      (effects (font (size 1.27 1.27)) (justify right) hide)))
+  (symbol
+    (lib_id "Device:C")
+    (at 355.6 50.8 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "7e793607-ef31-50f8-b727-af045097c0c7")
+    (property
+      "Reference"
+      "C3"
+      (at 359.41 49.53 0)
+      (effects (font (size 1.27 1.27) bold) (justify left)))
+    (property "Value" "100nF" (at 359.41 52.07 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property
+      "Footprint"
+      "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+      (at 355.6 50.8 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~" (at 355.6 50.8 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Manufacturer" "KEMET" (at 355.6 50.8 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "C320C104K5R5TA" (at 355.6 50.8 0) (effects (font (size 1.27 1.27)) hide))
+    (property
+      "Description"
+      "Ceramic 100 nF 50 V X7R 5.08 mm"
+      (at 355.6 50.8 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Fitted" "on the carrier board" (at 355.6 50.8 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "6693a30c-a38d-5d51-8d78-1cf5454d7e9d"))
+    (pin "2" (uuid "3c228cea-39d3-53ac-9417-80a097aaed02"))
+    (instances
+      (project
+        "room101"
+        (path
+          "/3c7eec38-b7a4-59e7-8b37-43e8bc65587a/467d3197-f8c3-5d9d-bb19-63f5ab3af656"
+          (reference "C3")
+          (unit 1)))))
+  (wire
+    (pts (xy 355.6 46.99) (xy 355.6 44.45))
+    (stroke (width 0) (type default))
+    (uuid "37f66c22-cb12-57cc-a71a-96507bb6992d"))
+  (symbol
+    (lib_id "room101:+5V_ESP")
+    (at 355.6 44.45 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "6b1d7815-097b-5c6a-a5e0-50f416f205bd")
+    (property "Reference" "#PWR205" (at 355.6 44.45 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "+5V_ESP" (at 355.6 39.37 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 355.6 44.45 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 355.6 44.45 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "ac0a539e-9e38-5a43-ac1b-c22196859224"))
+    (instances
+      (project
+        "room101"
+        (path
+          "/3c7eec38-b7a4-59e7-8b37-43e8bc65587a/467d3197-f8c3-5d9d-bb19-63f5ab3af656"
+          (reference "#PWR205")
+          (unit 1)))))
+  (wire
+    (pts (xy 355.6 54.61) (xy 355.6 57.15))
+    (stroke (width 0) (type default))
+    (uuid "7831ed4a-0f6a-5570-8083-af57075f116b"))
+  (symbol
+    (lib_id "power:GND")
+    (at 355.6 57.15 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "77f777e5-14f4-5b41-a5df-5f07d7a1f71f")
+    (property "Reference" "#PWR206" (at 355.6 57.15 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "GND" (at 355.6 62.23 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 355.6 57.15 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 355.6 57.15 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "f577240a-fa42-50ba-a287-64fb214cd7b8"))
+    (instances
+      (project
+        "room101"
+        (path
+          "/3c7eec38-b7a4-59e7-8b37-43e8bc65587a/467d3197-f8c3-5d9d-bb19-63f5ab3af656"
+          (reference "#PWR206")
+          (unit 1)))))
+  (symbol
+    (lib_id "Connector_Generic:Conn_01x04")
+    (at 55.88 147.32 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "e92815f4-630e-5a10-9282-d427850f421c")
+    (property
+      "Reference"
+      "P1"
+      (at 55.88 142.24 0)
+      (effects (font (size 1.27 1.27) bold) (justify left)))
+    (property
+      "Value"
+      "MT3608 wire pads"
+      (at 55.88 154.94 0)
+      (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "" (at 55.88 147.32 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~" (at 55.88 147.32 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Manufacturer" "" (at 55.88 147.32 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 55.88 147.32 0) (effects (font (size 1.27 1.27)) hide))
+    (property
+      "Description"
+      "4 wire holes: VIN+ AE33, VIN- AC33, VOUT- AC32, VOUT+ U34"
+      (at 55.88 147.32 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property
+      "Fitted"
+      "on the carrier board"
+      (at 55.88 147.32 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "3a74403c-2a48-5e39-a4fe-367c2978ec57"))
+    (pin "2" (uuid "893a1da5-3939-5449-b52b-47b9cb392476"))
+    (pin "3" (uuid "c0f15c66-8b88-5188-9d20-b8bdeeffcbc8"))
+    (pin "4" (uuid "c530d593-baf1-5696-ae7e-d849ad018fee"))
+    (instances
+      (project
+        "room101"
+        (path
+          "/3c7eec38-b7a4-59e7-8b37-43e8bc65587a/467d3197-f8c3-5d9d-bb19-63f5ab3af656"
+          (reference "P1")
+          (unit 1)))))
+  (wire
+    (pts (xy 50.8 144.78) (xy 45.72 144.78))
+    (stroke (width 0) (type default))
+    (uuid "dd6aa4ee-1fa9-53fc-a176-11c5eeb2e592"))
+  (global_label
+    "+5V"
+    (shape passive)
+    (at 45.72 144.78 180)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid "5811b135-c378-5514-a3d1-fced69f942c6")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 45.72 144.78 180)
+      (effects (font (size 1.27 1.27)) (justify right) hide)))
+  (wire
+    (pts (xy 50.8 147.32) (xy 45.72 147.32))
+    (stroke (width 0) (type default))
+    (uuid "0e82d7a5-8f5e-5906-996a-7e08ca96b71f"))
+  (global_label
+    "GND"
+    (shape passive)
+    (at 45.72 147.32 180)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid "899ca167-e7a4-5dfd-9bbb-812b19d7676d")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 45.72 147.32 180)
+      (effects (font (size 1.27 1.27)) (justify right) hide)))
+  (wire
+    (pts (xy 50.8 149.86) (xy 45.72 149.86))
+    (stroke (width 0) (type default))
+    (uuid "008682c5-577d-58c6-b970-51645b2405e8"))
+  (global_label
+    "GND"
+    (shape passive)
+    (at 45.72 149.86 180)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid "0fbeb06f-76f1-5826-a16b-e9035fad6df6")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 45.72 149.86 180)
+      (effects (font (size 1.27 1.27)) (justify right) hide)))
+  (wire
+    (pts (xy 50.8 152.4) (xy 45.72 152.4))
+    (stroke (width 0) (type default))
+    (uuid "5e03f932-69c5-5999-b88c-a60c88ed39db"))
+  (global_label
+    "+12V"
+    (shape passive)
+    (at 45.72 152.4 180)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid "d99c6818-ed85-5338-b2e2-a5d710445e3c")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 45.72 152.4 180)
+      (effects (font (size 1.27 1.27)) (justify right) hide)))
+  (symbol
+    (lib_id "room101:MT3608_Module")
+    (at 137.16 147.32 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board no)
+    (dnp no)
+    (uuid "479efb5d-fe84-5a44-ab48-737174bb463a")
+    (property
+      "Reference"
+      "U1"
+      (at 124.46 140.97 0)
+      (effects (font (size 1.27 1.27) bold) (justify left)))
+    (property
+      "Value"
+      "MT3608 boost 5 V to 12 V"
+      (at 124.46 156.21 0)
+      (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "" (at 137.16 147.32 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~" (at 137.16 147.32 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Manufacturer" "" (at 137.16 147.32 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 137.16 147.32 0) (effects (font (size 1.27 1.27)) hide))
+    (property
+      "Description"
+      "MT3608 DC-DC step-up module, set to 12.0 V"
+      (at 137.16 147.32 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property
+      "Fitted"
+      "off-board module / harness"
+      (at 137.16 147.32 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "faa1f2c6-4fce-54a5-8e56-3fd40afc983d"))
+    (pin "2" (uuid "2288742d-5aee-5342-8db2-eb36b9355804"))
+    (pin "3" (uuid "01d31c80-7ee0-58f2-90a4-f9947e212c6c"))
+    (pin "4" (uuid "81aaa428-91ec-576e-93d5-7e15b579acb0"))
+    (instances
+      (project
+        "room101"
+        (path
+          "/3c7eec38-b7a4-59e7-8b37-43e8bc65587a/467d3197-f8c3-5d9d-bb19-63f5ab3af656"
+          (reference "U1")
+          (unit 1)))))
+  (wire
+    (pts (xy 121.92 144.78) (xy 116.84 144.78))
+    (stroke (width 0) (type default))
+    (uuid "cafbdbc5-4950-5111-8401-7aa06c16db0e"))
+  (global_label
+    "+5V"
+    (shape passive)
+    (at 116.84 144.78 180)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid "064d5ce0-1022-577e-9a6f-340e7c6fc1ab")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 116.84 144.78 180)
+      (effects (font (size 1.27 1.27)) (justify right) hide)))
+  (wire
+    (pts (xy 121.92 147.32) (xy 116.84 147.32))
+    (stroke (width 0) (type default))
+    (uuid "c797ad0c-1257-5944-ad39-4f19a7ed3f15"))
+  (global_label
+    "GND"
+    (shape passive)
+    (at 116.84 147.32 180)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid "59f3a29a-ccb2-53b1-9152-5ce1c9b9cdfd")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 116.84 147.32 180)
+      (effects (font (size 1.27 1.27)) (justify right) hide)))
+  (wire
+    (pts (xy 152.4 144.78) (xy 157.48 144.78))
+    (stroke (width 0) (type default))
+    (uuid "7036d15b-f922-52ce-9fe6-574ba0399f0c"))
+  (global_label
+    "+12V"
+    (shape passive)
+    (at 157.48 144.78 0)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify left))
+    (uuid "f5c01021-8f0f-5ed3-b08e-b10356420d9a")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 157.48 144.78 0)
+      (effects (font (size 1.27 1.27)) (justify left) hide)))
+  (wire
+    (pts (xy 152.4 147.32) (xy 157.48 147.32))
+    (stroke (width 0) (type default))
+    (uuid "c13ac751-02c6-5661-a02f-8cb09055a1f6"))
+  (global_label
+    "GND"
+    (shape passive)
+    (at 157.48 147.32 0)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify left))
+    (uuid "48699cf7-459f-59c1-8ff1-1e16a3c1dbe2")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 157.48 147.32 0)
+      (effects (font (size 1.27 1.27)) (justify left) hide)))
+  (symbol
+    (lib_id "Device:C_Polarized")
+    (at 203.2 147.32 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "0e401641-f3ba-5362-951b-0e167e336e23")
+    (property
+      "Reference"
+      "C2"
+      (at 207.01 146.05 0)
+      (effects (font (size 1.27 1.27) bold) (justify left)))
+    (property
+      "Value"
+      "470uF 25V"
+      (at 207.01 148.59 0)
+      (effects (font (size 1.27 1.27)) (justify left)))
+    (property
+      "Footprint"
+      "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm"
+      (at 203.2 147.32 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~" (at 203.2 147.32 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Manufacturer" "Panasonic" (at 203.2 147.32 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "EEU-FR1E471" (at 203.2 147.32 0) (effects (font (size 1.27 1.27)) hide))
+    (property
+      "Description"
+      "Aluminium electrolytic 470 uF 25 V 10x12.5 mm low ESR"
+      (at 203.2 147.32 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property
+      "Fitted"
+      "on the carrier board"
+      (at 203.2 147.32 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "83b07d91-c013-58d3-90b9-d2c7fe271e13"))
+    (pin "2" (uuid "5f232b37-9a23-559f-922d-b86fcd0e6c70"))
+    (instances
+      (project
+        "room101"
+        (path
+          "/3c7eec38-b7a4-59e7-8b37-43e8bc65587a/467d3197-f8c3-5d9d-bb19-63f5ab3af656"
+          (reference "C2")
+          (unit 1)))))
+  (wire
+    (pts (xy 203.2 143.51) (xy 203.2 140.97))
+    (stroke (width 0) (type default))
+    (uuid "ff5e8459-fbc2-5f47-bab3-1d17e4e40aa3"))
+  (symbol
+    (lib_id "power:+12V")
+    (at 203.2 140.97 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "b14e2496-f852-59ff-a444-4ef12726cab9")
+    (property "Reference" "#PWR207" (at 203.2 140.97 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "+12V" (at 203.2 135.89 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 203.2 140.97 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 203.2 140.97 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "3ef43410-7c74-591b-b77e-0d52130373e7"))
+    (instances
+      (project
+        "room101"
+        (path
+          "/3c7eec38-b7a4-59e7-8b37-43e8bc65587a/467d3197-f8c3-5d9d-bb19-63f5ab3af656"
+          (reference "#PWR207")
+          (unit 1)))))
+  (wire
+    (pts (xy 203.2 151.13) (xy 203.2 153.67))
+    (stroke (width 0) (type default))
+    (uuid "a5b4ec8b-e63d-569b-a10c-9563fcf08361"))
+  (symbol
+    (lib_id "power:GND")
+    (at 203.2 153.67 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "a554198a-0549-5515-a86b-8b4e2a68a4b7")
+    (property "Reference" "#PWR208" (at 203.2 153.67 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "GND" (at 203.2 158.75 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 203.2 153.67 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 203.2 153.67 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "f5869f42-dd98-502f-8007-92527c1e85a6"))
+    (instances
+      (project
+        "room101"
+        (path
+          "/3c7eec38-b7a4-59e7-8b37-43e8bc65587a/467d3197-f8c3-5d9d-bb19-63f5ab3af656"
+          (reference "#PWR208")
+          (unit 1)))))
+  (symbol
+    (lib_id "Mechanical:MountingHole")
+    (at 279.4 137.16 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "5e397ce6-d051-51bd-948f-3b4961f82c18")
+    (property
+      "Reference"
+      "H1"
+      (at 279.4 132.08 0)
+      (effects (font (size 1.27 1.27) bold) (justify left)))
+    (property "Value" "M3" (at 279.4 133.985 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property
+      "Footprint"
+      "MountingHole:MountingHole_3.2mm_M3"
+      (at 279.4 137.16 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~" (at 279.4 137.16 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Manufacturer" "" (at 279.4 137.16 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 279.4 137.16 0) (effects (font (size 1.27 1.27)) hide))
+    (property
+      "Description"
+      "Board corner hole, 3.2 mm, M3 nylon standoff"
+      (at 279.4 137.16 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property
+      "Fitted"
+      "on the carrier board"
+      (at 279.4 137.16 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (instances
+      (project
+        "room101"
+        (path
+          "/3c7eec38-b7a4-59e7-8b37-43e8bc65587a/467d3197-f8c3-5d9d-bb19-63f5ab3af656"
+          (reference "H1")
+          (unit 1)))))
+  (symbol
+    (lib_id "Mechanical:MountingHole")
+    (at 304.8 137.16 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "f3b3518f-dcc8-54d6-ad52-fd2642f4e825")
+    (property
+      "Reference"
+      "H2"
+      (at 304.8 132.08 0)
+      (effects (font (size 1.27 1.27) bold) (justify left)))
+    (property "Value" "M3" (at 304.8 133.985 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property
+      "Footprint"
+      "MountingHole:MountingHole_3.2mm_M3"
+      (at 304.8 137.16 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~" (at 304.8 137.16 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Manufacturer" "" (at 304.8 137.16 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 304.8 137.16 0) (effects (font (size 1.27 1.27)) hide))
+    (property
+      "Description"
+      "Board corner hole, 3.2 mm, M3 nylon standoff"
+      (at 304.8 137.16 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property
+      "Fitted"
+      "on the carrier board"
+      (at 304.8 137.16 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (instances
+      (project
+        "room101"
+        (path
+          "/3c7eec38-b7a4-59e7-8b37-43e8bc65587a/467d3197-f8c3-5d9d-bb19-63f5ab3af656"
+          (reference "H2")
+          (unit 1)))))
+  (symbol
+    (lib_id "Mechanical:MountingHole")
+    (at 330.2 137.16 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "afc69279-0317-5cbf-bb12-f89e6227da48")
+    (property
+      "Reference"
+      "H3"
+      (at 330.2 132.08 0)
+      (effects (font (size 1.27 1.27) bold) (justify left)))
+    (property "Value" "M3" (at 330.2 133.985 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property
+      "Footprint"
+      "MountingHole:MountingHole_3.2mm_M3"
+      (at 330.2 137.16 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~" (at 330.2 137.16 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Manufacturer" "" (at 330.2 137.16 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 330.2 137.16 0) (effects (font (size 1.27 1.27)) hide))
+    (property
+      "Description"
+      "Board corner hole, 3.2 mm, M3 nylon standoff"
+      (at 330.2 137.16 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property
+      "Fitted"
+      "on the carrier board"
+      (at 330.2 137.16 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (instances
+      (project
+        "room101"
+        (path
+          "/3c7eec38-b7a4-59e7-8b37-43e8bc65587a/467d3197-f8c3-5d9d-bb19-63f5ab3af656"
+          (reference "H3")
+          (unit 1)))))
+  (symbol
+    (lib_id "Mechanical:MountingHole")
+    (at 355.6 137.16 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "7a724ce6-c232-54b8-a453-2610951a774b")
+    (property
+      "Reference"
+      "H4"
+      (at 355.6 132.08 0)
+      (effects (font (size 1.27 1.27) bold) (justify left)))
+    (property "Value" "M3" (at 355.6 133.985 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property
+      "Footprint"
+      "MountingHole:MountingHole_3.2mm_M3"
+      (at 355.6 137.16 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~" (at 355.6 137.16 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Manufacturer" "" (at 355.6 137.16 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 355.6 137.16 0) (effects (font (size 1.27 1.27)) hide))
+    (property
+      "Description"
+      "Board corner hole, 3.2 mm, M3 nylon standoff"
+      (at 355.6 137.16 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property
+      "Fitted"
+      "on the carrier board"
+      (at 355.6 137.16 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (instances
+      (project
+        "room101"
+        (path
+          "/3c7eec38-b7a4-59e7-8b37-43e8bc65587a/467d3197-f8c3-5d9d-bb19-63f5ab3af656"
+          (reference "H4")
+          (unit 1)))))
+  (rectangle
+    (start 20.32 20.32)
+    (end 248.92 106.68)
+    (stroke (width 0) (type dash))
+    (fill (type none))
+    (uuid "54255ddf-80e9-5bcc-93c8-d6365c0135a0"))
+  (text
+    "USB power entry (power bank port 1)"
+    (at 21.59 22.86 0)
+    (effects (font (size 1.778 1.778) bold) (justify left bottom))
+    (uuid "a3a05488-3c56-5753-8b2e-629167d9f60b"))
+  (rectangle
+    (start 248.92 20.32)
+    (end 396.24 106.68)
+    (stroke (width 0) (type dash))
+    (fill (type none))
+    (uuid "7da6b818-3d8d-5e49-820e-976106aeaf45"))
+  (text
+    "5 V rail, bulk capacitor, ESP32 feed"
+    (at 250.19 22.86 0)
+    (effects (font (size 1.778 1.778) bold) (justify left bottom))
+    (uuid "b7e253bf-ebed-5711-9554-839631b80b9f"))
+  (rectangle
+    (start 20.32 116.84)
+    (end 248.92 182.88)
+    (stroke (width 0) (type dash))
+    (fill (type none))
+    (uuid "f735be84-c5ea-5106-a667-b536fdb889d8"))
+  (text
+    "12 V fan supply (boost)"
+    (at 21.59 119.38 0)
+    (effects (font (size 1.778 1.778) bold) (justify left bottom))
+    (uuid "644f25ec-e4ad-5c23-8b28-760eb5658689"))
+  (rectangle
+    (start 248.92 116.84)
+    (end 396.24 157.48)
+    (stroke (width 0) (type dash))
+    (fill (type none))
+    (uuid "938f9e8f-dfba-528b-be41-78cdcab4f3c8"))
+  (text
+    "Mounting holes (board corners)"
+    (at 250.19 119.38 0)
+    (effects (font (size 1.778 1.778) bold) (justify left bottom))
+    (uuid "ffd296b1-877d-535b-a310-8ad6d7410f05"))
+  (text
+    "PB1 port 2 (PI_VBUS, PI_GND) feeds the Raspberry Pi on sheet 6. The bank gives 5 V, 3 A\nin total over both ports. F1 protects the board; the Pi is on its own port.\nD3 stops the ESP32's USB 5 V flowing back into the rail while it is being flashed.\nSet U1 to 12.0 V on the bench before its output is connected: C2 is rated 25 V."
+    (at 20.32 198.12 0)
+    (effects (font (size 1.27 1.27)) (justify left top))
+    (uuid "078cd9cc-4d48-5c91-a504-2b5d5519de86"))
+  (text
+    "5 V rail budget, typical / peak:\n  ESP32-S3 with Wi-Fi 0.10 / 0.35 A, MQ-135 heater 0.15 A, relay coil 0.07 A,\n  PIR + I2C sensors + OLED < 0.03 A, nine LED channels up to 0.06 A,\n  fan via U1: 0.2 A x 12 V / 5 V / 0.85 = 0.56 A.\n  Board about 0.5 A typical, 1.2 A peak (F1 holds 1.6 A). Pi 4B on port 2: 0.6 / 1.3 A.\n  Both ports together stay under the bank's 3 A."
+    (at 20.32 228.6 0)
+    (effects (font (size 1.27 1.27)) (justify left top))
+    (uuid "4d52385f-ccb0-56bd-8cf4-e7f228582598")))

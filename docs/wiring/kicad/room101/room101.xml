@@ -1,0 +1,2209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/home/claude/fresh/docs/wiring/kicad/room101/room101.kicad_sch</source>
+    <date>Mon Nov 30 15:37:43 2026</date>
+    <tool>Eeschema 7.0.11+dfsg-1build4</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>Room 101 node: system overview</title>
+        <company>KDU FYP: Smart Building</company>
+        <rev>F</rev>
+        <date>2026-11-29</date>
+        <source>room101.kicad_sch</source>
+        <comment number="1" value="R. V. Rathnayaka (D/BCE/23/0011)"/>
+        <comment number="2" value="Perfboard layout: docs/wiring/room101-solder-board.html"/>
+        <comment number="3" value="Source: docs/wiring/kicad/room101_sch.py (generated)"/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="2" name="/Power/" tstamps="/467d3197-f8c3-5d9d-bb19-63f5ab3af656/">
+      <title_block>
+        <title>Room 101 node: Power</title>
+        <company>KDU FYP: Smart Building</company>
+        <rev>F</rev>
+        <date>2026-11-29</date>
+        <source>power.kicad_sch</source>
+        <comment number="1" value="R. V. Rathnayaka (D/BCE/23/0011)"/>
+        <comment number="2" value="Perfboard layout: docs/wiring/room101-solder-board.html"/>
+        <comment number="3" value="Source: docs/wiring/kicad/room101_sch.py (generated)"/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="3" name="/MCU/" tstamps="/ad3c943a-2231-5533-a386-41f5c0232adc/">
+      <title_block>
+        <title>Room 101 node: MCU</title>
+        <company>KDU FYP: Smart Building</company>
+        <rev>F</rev>
+        <date>2026-11-29</date>
+        <source>mcu.kicad_sch</source>
+        <comment number="1" value="R. V. Rathnayaka (D/BCE/23/0011)"/>
+        <comment number="2" value="Perfboard layout: docs/wiring/room101-solder-board.html"/>
+        <comment number="3" value="Source: docs/wiring/kicad/room101_sch.py (generated)"/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="4" name="/Sensors/" tstamps="/831c2d00-8bc4-5e9a-ac61-0c8c635425d5/">
+      <title_block>
+        <title>Room 101 node: Sensors</title>
+        <company>KDU FYP: Smart Building</company>
+        <rev>F</rev>
+        <date>2026-11-29</date>
+        <source>sensors.kicad_sch</source>
+        <comment number="1" value="R. V. Rathnayaka (D/BCE/23/0011)"/>
+        <comment number="2" value="Perfboard layout: docs/wiring/room101-solder-board.html"/>
+        <comment number="3" value="Source: docs/wiring/kicad/room101_sch.py (generated)"/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="5" name="/Actuators and indicators/" tstamps="/95755840-7f47-54b4-8070-894d422292bc/">
+      <title_block>
+        <title>Room 101 node: Actuators and indicators</title>
+        <company>KDU FYP: Smart Building</company>
+        <rev>F</rev>
+        <date>2026-11-29</date>
+        <source>actuators.kicad_sch</source>
+        <comment number="1" value="R. V. Rathnayaka (D/BCE/23/0011)"/>
+        <comment number="2" value="Perfboard layout: docs/wiring/room101-solder-board.html"/>
+        <comment number="3" value="Source: docs/wiring/kicad/room101_sch.py (generated)"/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="6" name="/Edge node/" tstamps="/16ff5821-46f5-569b-a2d5-2e7b23fc94e9/">
+      <title_block>
+        <title>Room 101 node: Edge node</title>
+        <company>KDU FYP: Smart Building</company>
+        <rev>F</rev>
+        <date>2026-11-29</date>
+        <source>edge.kicad_sch</source>
+        <comment number="1" value="R. V. Rathnayaka (D/BCE/23/0011)"/>
+        <comment number="2" value="Perfboard layout: docs/wiring/room101-solder-board.html"/>
+        <comment number="3" value="Source: docs/wiring/kicad/room101_sch.py (generated)"/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>470uF 25V</value>
+      <footprint>Capacitor_THT:CP_Radial_D10.0mm_P5.00mm</footprint>
+      <fields>
+        <field name="Description">Aluminium electrolytic 470 uF 25 V 10x12.5 mm low ESR</field>
+        <field name="Fitted">on the carrier board</field>
+        <field name="MPN">EEU-FR1E471</field>
+        <field name="Manufacturer">Panasonic</field>
+      </fields>
+      <libsource lib="Device" part="C_Polarized" description="Polarized capacitor"/>
+      <property name="Manufacturer" value="Panasonic"/>
+      <property name="MPN" value="EEU-FR1E471"/>
+      <property name="Description" value="Aluminium electrolytic 470 uF 25 V 10x12.5 mm low ESR"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="Power"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Polarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/Power/" tstamps="/467d3197-f8c3-5d9d-bb19-63f5ab3af656/"/>
+      <tstamps>1d093f50-87b0-52f8-b659-e13b090032dd</tstamps>
+    </comp>
+    <comp ref="C2">
+      <value>470uF 25V</value>
+      <footprint>Capacitor_THT:CP_Radial_D10.0mm_P5.00mm</footprint>
+      <fields>
+        <field name="Description">Aluminium electrolytic 470 uF 25 V 10x12.5 mm low ESR</field>
+        <field name="Fitted">on the carrier board</field>
+        <field name="MPN">EEU-FR1E471</field>
+        <field name="Manufacturer">Panasonic</field>
+      </fields>
+      <libsource lib="Device" part="C_Polarized" description="Polarized capacitor"/>
+      <property name="Manufacturer" value="Panasonic"/>
+      <property name="MPN" value="EEU-FR1E471"/>
+      <property name="Description" value="Aluminium electrolytic 470 uF 25 V 10x12.5 mm low ESR"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="Power"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Polarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/Power/" tstamps="/467d3197-f8c3-5d9d-bb19-63f5ab3af656/"/>
+      <tstamps>0e401641-f3ba-5362-951b-0e167e336e23</tstamps>
+    </comp>
+    <comp ref="C3">
+      <value>100nF</value>
+      <footprint>Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm</footprint>
+      <fields>
+        <field name="Description">Ceramic 100 nF 50 V X7R 5.08 mm</field>
+        <field name="Fitted">on the carrier board</field>
+        <field name="MPN">C320C104K5R5TA</field>
+        <field name="Manufacturer">KEMET</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Manufacturer" value="KEMET"/>
+      <property name="MPN" value="C320C104K5R5TA"/>
+      <property name="Description" value="Ceramic 100 nF 50 V X7R 5.08 mm"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="Power"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/Power/" tstamps="/467d3197-f8c3-5d9d-bb19-63f5ab3af656/"/>
+      <tstamps>7e793607-ef31-50f8-b727-af045097c0c7</tstamps>
+    </comp>
+    <comp ref="D3">
+      <value>1N5819</value>
+      <footprint>Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal</footprint>
+      <fields>
+        <field name="Description">Schottky 1 A 40 V DO-41, ESP32 5 V feed</field>
+        <field name="Fitted">on the carrier board</field>
+        <field name="MPN">1N5819</field>
+        <field name="Manufacturer">onsemi / Vishay</field>
+      </fields>
+      <libsource lib="Device" part="D_Schottky" description="Schottky diode"/>
+      <property name="Manufacturer" value="onsemi / Vishay"/>
+      <property name="MPN" value="1N5819"/>
+      <property name="Description" value="Schottky 1 A 40 V DO-41, ESP32 5 V feed"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="Power"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Schottky diode"/>
+      <property name="ki_keywords" value="diode Schottky"/>
+      <sheetpath names="/Power/" tstamps="/467d3197-f8c3-5d9d-bb19-63f5ab3af656/"/>
+      <tstamps>556682f9-d392-55f5-bdb0-d60e8bf9d35d</tstamps>
+    </comp>
+    <comp ref="F1">
+      <value>1.6 A hold</value>
+      <fields>
+        <field name="Description">PTC resettable fuse 1.6 A hold 3.2 A trip 30 V radial</field>
+        <field name="Fitted">on the carrier board</field>
+        <field name="MPN">MF-R160</field>
+        <field name="Manufacturer">Bourns</field>
+      </fields>
+      <libsource lib="Device" part="Polyfuse" description="Resettable fuse, polymeric positive temperature coefficient"/>
+      <property name="Manufacturer" value="Bourns"/>
+      <property name="MPN" value="MF-R160"/>
+      <property name="Description" value="PTC resettable fuse 1.6 A hold 3.2 A trip 30 V radial"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="Power"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Resettable fuse, polymeric positive temperature coefficient"/>
+      <property name="ki_keywords" value="resettable fuse PTC PPTC polyfuse polyswitch"/>
+      <sheetpath names="/Power/" tstamps="/467d3197-f8c3-5d9d-bb19-63f5ab3af656/"/>
+      <tstamps>430b90c7-4e84-53bc-a96d-3f2ac5998a17</tstamps>
+    </comp>
+    <comp ref="H1">
+      <value>M3</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3</footprint>
+      <fields>
+        <field name="Description">Board corner hole, 3.2 mm, M3 nylon standoff</field>
+        <field name="Fitted">on the carrier board</field>
+      </fields>
+      <libsource lib="Mechanical" part="MountingHole" description="Mounting Hole without connection"/>
+      <property name="Manufacturer" value=""/>
+      <property name="MPN" value=""/>
+      <property name="Description" value="Board corner hole, 3.2 mm, M3 nylon standoff"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="Power"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Mounting Hole without connection"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <sheetpath names="/Power/" tstamps="/467d3197-f8c3-5d9d-bb19-63f5ab3af656/"/>
+      <tstamps>5e397ce6-d051-51bd-948f-3b4961f82c18</tstamps>
+    </comp>
+    <comp ref="H2">
+      <value>M3</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3</footprint>
+      <fields>
+        <field name="Description">Board corner hole, 3.2 mm, M3 nylon standoff</field>
+        <field name="Fitted">on the carrier board</field>
+      </fields>
+      <libsource lib="Mechanical" part="MountingHole" description="Mounting Hole without connection"/>
+      <property name="Manufacturer" value=""/>
+      <property name="MPN" value=""/>
+      <property name="Description" value="Board corner hole, 3.2 mm, M3 nylon standoff"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="Power"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Mounting Hole without connection"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <sheetpath names="/Power/" tstamps="/467d3197-f8c3-5d9d-bb19-63f5ab3af656/"/>
+      <tstamps>f3b3518f-dcc8-54d6-ad52-fd2642f4e825</tstamps>
+    </comp>
+    <comp ref="H3">
+      <value>M3</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3</footprint>
+      <fields>
+        <field name="Description">Board corner hole, 3.2 mm, M3 nylon standoff</field>
+        <field name="Fitted">on the carrier board</field>
+      </fields>
+      <libsource lib="Mechanical" part="MountingHole" description="Mounting Hole without connection"/>
+      <property name="Manufacturer" value=""/>
+      <property name="MPN" value=""/>
+      <property name="Description" value="Board corner hole, 3.2 mm, M3 nylon standoff"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="Power"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Mounting Hole without connection"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <sheetpath names="/Power/" tstamps="/467d3197-f8c3-5d9d-bb19-63f5ab3af656/"/>
+      <tstamps>afc69279-0317-5cbf-bb12-f89e6227da48</tstamps>
+    </comp>
+    <comp ref="H4">
+      <value>M3</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3</footprint>
+      <fields>
+        <field name="Description">Board corner hole, 3.2 mm, M3 nylon standoff</field>
+        <field name="Fitted">on the carrier board</field>
+      </fields>
+      <libsource lib="Mechanical" part="MountingHole" description="Mounting Hole without connection"/>
+      <property name="Manufacturer" value=""/>
+      <property name="MPN" value=""/>
+      <property name="Description" value="Board corner hole, 3.2 mm, M3 nylon standoff"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="Power"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Mounting Hole without connection"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <sheetpath names="/Power/" tstamps="/467d3197-f8c3-5d9d-bb19-63f5ab3af656/"/>
+      <tstamps>7a724ce6-c232-54b8-a453-2610951a774b</tstamps>
+    </comp>
+    <comp ref="J1">
+      <value>USB-A plug breakout</value>
+      <fields>
+        <field name="Description">USB-A male to 4-pin 2.54 mm adapter board</field>
+        <field name="Fitted">off-board module / harness</field>
+      </fields>
+      <libsource lib="room101" part="USB-A_Plug_Breakout" description=""/>
+      <property name="Manufacturer" value=""/>
+      <property name="MPN" value=""/>
+      <property name="Description" value="USB-A male to 4-pin 2.54 mm adapter board"/>
+      <property name="Fitted" value="off-board module / harness"/>
+      <property name="Sheetname" value="Power"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/Power/" tstamps="/467d3197-f8c3-5d9d-bb19-63f5ab3af656/"/>
+      <tstamps>7103142c-7199-54e0-abe1-4c9afac407a3</tstamps>
+    </comp>
+    <comp ref="P1">
+      <value>MT3608 wire pads</value>
+      <fields>
+        <field name="Description">4 wire holes: VIN+ AE33, VIN- AC33, VOUT- AC32, VOUT+ U34</field>
+        <field name="Fitted">on the carrier board</field>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x04" description="Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Manufacturer" value=""/>
+      <property name="MPN" value=""/>
+      <property name="Description" value="4 wire holes: VIN+ AE33, VIN- AC33, VOUT- AC32, VOUT+ U34"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="Power"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="ki_keywords" value="connector"/>
+      <sheetpath names="/Power/" tstamps="/467d3197-f8c3-5d9d-bb19-63f5ab3af656/"/>
+      <tstamps>e92815f4-630e-5a10-9282-d427850f421c</tstamps>
+    </comp>
+    <comp ref="PB1">
+      <value>Baseus PPADM205</value>
+      <fields>
+        <field name="Description">Power bank 20000 mAh 74 Wh 22.5 W, 2x USB-A out</field>
+        <field name="Fitted">off-board module / harness</field>
+        <field name="MPN">PPADM205</field>
+        <field name="Manufacturer">Baseus</field>
+      </fields>
+      <libsource lib="room101" part="PowerBank_2xUSB-A" description=""/>
+      <property name="Manufacturer" value="Baseus"/>
+      <property name="MPN" value="PPADM205"/>
+      <property name="Description" value="Power bank 20000 mAh 74 Wh 22.5 W, 2x USB-A out"/>
+      <property name="Fitted" value="off-board module / harness"/>
+      <property name="Sheetname" value="Power"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/Power/" tstamps="/467d3197-f8c3-5d9d-bb19-63f5ab3af656/"/>
+      <tstamps>6b22f417-e4ad-5d03-a542-9c05365bb601</tstamps>
+    </comp>
+    <comp ref="U1">
+      <value>MT3608 boost 5 V to 12 V</value>
+      <fields>
+        <field name="Description">MT3608 DC-DC step-up module, set to 12.0 V</field>
+        <field name="Fitted">off-board module / harness</field>
+      </fields>
+      <libsource lib="room101" part="MT3608_Module" description=""/>
+      <property name="Manufacturer" value=""/>
+      <property name="MPN" value=""/>
+      <property name="Description" value="MT3608 DC-DC step-up module, set to 12.0 V"/>
+      <property name="Fitted" value="off-board module / harness"/>
+      <property name="Sheetname" value="Power"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/Power/" tstamps="/467d3197-f8c3-5d9d-bb19-63f5ab3af656/"/>
+      <tstamps>479efb5d-fe84-5a44-ab48-737174bb463a</tstamps>
+    </comp>
+    <comp ref="X4">
+      <value>USB IN socket</value>
+      <footprint>Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="Description">Female socket 1x4 2.54 mm</field>
+        <field name="Fitted">on the carrier board</field>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x04" description="Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Manufacturer" value=""/>
+      <property name="MPN" value=""/>
+      <property name="Description" value="Female socket 1x4 2.54 mm"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="Power"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_description" value="Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="ki_keywords" value="connector"/>
+      <sheetpath names="/Power/" tstamps="/467d3197-f8c3-5d9d-bb19-63f5ab3af656/"/>
+      <tstamps>1844aad0-2096-515d-ab3c-1a7e449922cd</tstamps>
+    </comp>
+    <comp ref="U2">
+      <value>ESP32-S3-DevKitC-1 v1.0</value>
+      <fields>
+        <field name="Description">ESP32-S3 dev board, plugs into X1/X2</field>
+        <field name="Fitted">off-board module / harness</field>
+        <field name="MPN">ESP32-S3-DevKitC-1-N8R8</field>
+        <field name="Manufacturer">Espressif</field>
+      </fields>
+      <libsource lib="room101" part="ESP32-S3-DevKitC-1" description=""/>
+      <property name="Manufacturer" value="Espressif"/>
+      <property name="MPN" value="ESP32-S3-DevKitC-1-N8R8"/>
+      <property name="Description" value="ESP32-S3 dev board, plugs into X1/X2"/>
+      <property name="Fitted" value="off-board module / harness"/>
+      <property name="Sheetname" value="MCU"/>
+      <property name="Sheetfile" value="mcu.kicad_sch"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/MCU/" tstamps="/ad3c943a-2231-5533-a386-41f5c0232adc/"/>
+      <tstamps>77e02132-d3fc-5346-98ee-2e8bc42fbeca</tstamps>
+    </comp>
+    <comp ref="X1">
+      <value>ESP32 J1 socket</value>
+      <footprint>Connector_PinSocket_2.54mm:PinSocket_1x22_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="Description">Female socket 1x22 2.54 mm, column 20</field>
+        <field name="Fitted">on the carrier board</field>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x22" description="Generic connector, single row, 01x22, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Manufacturer" value=""/>
+      <property name="MPN" value=""/>
+      <property name="Description" value="Female socket 1x22 2.54 mm, column 20"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="MCU"/>
+      <property name="Sheetfile" value="mcu.kicad_sch"/>
+      <property name="ki_description" value="Generic connector, single row, 01x22, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="ki_keywords" value="connector"/>
+      <sheetpath names="/MCU/" tstamps="/ad3c943a-2231-5533-a386-41f5c0232adc/"/>
+      <tstamps>1fc41671-7a27-5ee5-804e-98b6fe83f3e9</tstamps>
+    </comp>
+    <comp ref="X2">
+      <value>ESP32 J3 socket</value>
+      <footprint>Connector_PinSocket_2.54mm:PinSocket_1x22_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="Description">Female socket 1x22 2.54 mm, column 30, 25.4 mm from X1</field>
+        <field name="Fitted">on the carrier board</field>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x22" description="Generic connector, single row, 01x22, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Manufacturer" value=""/>
+      <property name="MPN" value=""/>
+      <property name="Description" value="Female socket 1x22 2.54 mm, column 30, 25.4 mm from X1"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="MCU"/>
+      <property name="Sheetfile" value="mcu.kicad_sch"/>
+      <property name="ki_description" value="Generic connector, single row, 01x22, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="ki_keywords" value="connector"/>
+      <sheetpath names="/MCU/" tstamps="/ad3c943a-2231-5533-a386-41f5c0232adc/"/>
+      <tstamps>a40a6a80-536f-5f69-a23e-6b2fb214f516</tstamps>
+    </comp>
+    <comp ref="P3">
+      <value>BME280</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="Description">Pin header 1x4 2.54 mm</field>
+        <field name="Fitted">on the carrier board</field>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x04" description="Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Manufacturer" value=""/>
+      <property name="MPN" value=""/>
+      <property name="Description" value="Pin header 1x4 2.54 mm"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="Sensors"/>
+      <property name="Sheetfile" value="sensors.kicad_sch"/>
+      <property name="ki_description" value="Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="ki_keywords" value="connector"/>
+      <sheetpath names="/Sensors/" tstamps="/831c2d00-8bc4-5e9a-ac61-0c8c635425d5/"/>
+      <tstamps>9108f6b3-905d-5734-9ff3-e63e287ca00b</tstamps>
+    </comp>
+    <comp ref="P4">
+      <value>BH1750</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="Description">Pin header 1x5 2.54 mm</field>
+        <field name="Fitted">on the carrier board</field>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x05" description="Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Manufacturer" value=""/>
+      <property name="MPN" value=""/>
+      <property name="Description" value="Pin header 1x5 2.54 mm"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="Sensors"/>
+      <property name="Sheetfile" value="sensors.kicad_sch"/>
+      <property name="ki_description" value="Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="ki_keywords" value="connector"/>
+      <sheetpath names="/Sensors/" tstamps="/831c2d00-8bc4-5e9a-ac61-0c8c635425d5/"/>
+      <tstamps>431d0ad5-ec63-54de-a976-a18ba7a6e0be</tstamps>
+    </comp>
+    <comp ref="P5">
+      <value>OLED</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="Description">Pin header 1x4 2.54 mm</field>
+        <field name="Fitted">on the carrier board</field>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x04" description="Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Manufacturer" value=""/>
+      <property name="MPN" value=""/>
+      <property name="Description" value="Pin header 1x4 2.54 mm"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="Sensors"/>
+      <property name="Sheetfile" value="sensors.kicad_sch"/>
+      <property name="ki_description" value="Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="ki_keywords" value="connector"/>
+      <sheetpath names="/Sensors/" tstamps="/831c2d00-8bc4-5e9a-ac61-0c8c635425d5/"/>
+      <tstamps>b3194a85-e07b-5230-8040-fe44fdea6e40</tstamps>
+    </comp>
+    <comp ref="P6">
+      <value>PIR</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="Description">Pin header 1x3 2.54 mm</field>
+        <field name="Fitted">on the carrier board</field>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x03" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Manufacturer" value=""/>
+      <property name="MPN" value=""/>
+      <property name="Description" value="Pin header 1x3 2.54 mm"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="Sensors"/>
+      <property name="Sheetfile" value="sensors.kicad_sch"/>
+      <property name="ki_description" value="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="ki_keywords" value="connector"/>
+      <sheetpath names="/Sensors/" tstamps="/831c2d00-8bc4-5e9a-ac61-0c8c635425d5/"/>
+      <tstamps>8274c935-bb4b-5510-af15-966b95b9579f</tstamps>
+    </comp>
+    <comp ref="P7">
+      <value>MQ-135</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="Description">Pin header 1x4 2.54 mm</field>
+        <field name="Fitted">on the carrier board</field>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x04" description="Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Manufacturer" value=""/>
+      <property name="MPN" value=""/>
+      <property name="Description" value="Pin header 1x4 2.54 mm"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="Sensors"/>
+      <property name="Sheetfile" value="sensors.kicad_sch"/>
+      <property name="ki_description" value="Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="ki_keywords" value="connector"/>
+      <sheetpath names="/Sensors/" tstamps="/831c2d00-8bc4-5e9a-ac61-0c8c635425d5/"/>
+      <tstamps>1518de1c-a819-5a60-985d-b73e058d5fff</tstamps>
+    </comp>
+    <comp ref="R1">
+      <value>10k</value>
+      <footprint>Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</footprint>
+      <fields>
+        <field name="Description">Metal film 10 k 1 % 1/4 W</field>
+        <field name="Fitted">on the carrier board</field>
+        <field name="MPN">MFR-25FBF52-10K</field>
+        <field name="Manufacturer">Yageo</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="MFR-25FBF52-10K"/>
+      <property name="Description" value="Metal film 10 k 1 % 1/4 W"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="Sensors"/>
+      <property name="Sheetfile" value="sensors.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/Sensors/" tstamps="/831c2d00-8bc4-5e9a-ac61-0c8c635425d5/"/>
+      <tstamps>5a110932-58b5-5a29-b85d-c123464032cf</tstamps>
+    </comp>
+    <comp ref="R2">
+      <value>15k</value>
+      <footprint>Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</footprint>
+      <fields>
+        <field name="Description">Metal film 15 k 1 % 1/4 W</field>
+        <field name="Fitted">on the carrier board</field>
+        <field name="MPN">MFR-25FBF52-15K</field>
+        <field name="Manufacturer">Yageo</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="MFR-25FBF52-15K"/>
+      <property name="Description" value="Metal film 15 k 1 % 1/4 W"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="Sensors"/>
+      <property name="Sheetfile" value="sensors.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/Sensors/" tstamps="/831c2d00-8bc4-5e9a-ac61-0c8c635425d5/"/>
+      <tstamps>5dce903a-8e58-5676-aa0d-86615e28c28d</tstamps>
+    </comp>
+    <comp ref="R3">
+      <value>10k</value>
+      <footprint>Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</footprint>
+      <fields>
+        <field name="Description">Metal film 10 k 1 % 1/4 W</field>
+        <field name="Fitted">on the carrier board</field>
+        <field name="MPN">MFR-25FBF52-10K</field>
+        <field name="Manufacturer">Yageo</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="MFR-25FBF52-10K"/>
+      <property name="Description" value="Metal film 10 k 1 % 1/4 W"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="Sensors"/>
+      <property name="Sheetfile" value="sensors.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/Sensors/" tstamps="/831c2d00-8bc4-5e9a-ac61-0c8c635425d5/"/>
+      <tstamps>158be758-fe5e-5b54-ac4d-dec0f953689d</tstamps>
+    </comp>
+    <comp ref="R4">
+      <value>22k</value>
+      <footprint>Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</footprint>
+      <fields>
+        <field name="Description">Metal film 22 k 1 % 1/4 W</field>
+        <field name="Fitted">on the carrier board</field>
+        <field name="MPN">MFR-25FBF52-22K</field>
+        <field name="Manufacturer">Yageo</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="MFR-25FBF52-22K"/>
+      <property name="Description" value="Metal film 22 k 1 % 1/4 W"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="Sensors"/>
+      <property name="Sheetfile" value="sensors.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/Sensors/" tstamps="/831c2d00-8bc4-5e9a-ac61-0c8c635425d5/"/>
+      <tstamps>cf383dbd-635c-5fc8-9f02-c7a461f38cbe</tstamps>
+    </comp>
+    <comp ref="U3">
+      <value>CJMCU-219 INA219 (0x40)</value>
+      <fields>
+        <field name="Description">High-side current/voltage monitor in the 12 V fan supply, I2C 0x40</field>
+        <field name="Fitted">off-board module / harness</field>
+      </fields>
+      <libsource lib="room101" part="INA219_Module" description=""/>
+      <property name="Manufacturer" value=""/>
+      <property name="MPN" value=""/>
+      <property name="Description" value="High-side current/voltage monitor in the 12 V fan supply, I2C 0x40"/>
+      <property name="Fitted" value="off-board module / harness"/>
+      <property name="Sheetname" value="Sensors"/>
+      <property name="Sheetfile" value="sensors.kicad_sch"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/Sensors/" tstamps="/831c2d00-8bc4-5e9a-ac61-0c8c635425d5/"/>
+      <tstamps>102898cb-dc37-5b5e-b4ae-dd44480b0f7d</tstamps>
+    </comp>
+    <comp ref="U4">
+      <value>GY-BME280 (0x76)</value>
+      <fields>
+        <field name="Description">Temperature, humidity, pressure, I2C 0x76</field>
+        <field name="Fitted">off-board module / harness</field>
+      </fields>
+      <libsource lib="room101" part="BME280_Module" description=""/>
+      <property name="Manufacturer" value=""/>
+      <property name="MPN" value=""/>
+      <property name="Description" value="Temperature, humidity, pressure, I2C 0x76"/>
+      <property name="Fitted" value="off-board module / harness"/>
+      <property name="Sheetname" value="Sensors"/>
+      <property name="Sheetfile" value="sensors.kicad_sch"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/Sensors/" tstamps="/831c2d00-8bc4-5e9a-ac61-0c8c635425d5/"/>
+      <tstamps>9c9a1922-3c3c-5b24-804f-0d138a0aeed3</tstamps>
+    </comp>
+    <comp ref="U5">
+      <value>GY-302 BH1750 (0x23)</value>
+      <fields>
+        <field name="Description">Ambient light, I2C 0x23 (ADDR low)</field>
+        <field name="Fitted">off-board module / harness</field>
+      </fields>
+      <libsource lib="room101" part="BH1750_Module" description=""/>
+      <property name="Manufacturer" value=""/>
+      <property name="MPN" value=""/>
+      <property name="Description" value="Ambient light, I2C 0x23 (ADDR low)"/>
+      <property name="Fitted" value="off-board module / harness"/>
+      <property name="Sheetname" value="Sensors"/>
+      <property name="Sheetfile" value="sensors.kicad_sch"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/Sensors/" tstamps="/831c2d00-8bc4-5e9a-ac61-0c8c635425d5/"/>
+      <tstamps>f19cc019-82e5-5b09-bae4-aec03f6c0ce4</tstamps>
+    </comp>
+    <comp ref="U6">
+      <value>JMD0.96A-2 0.96in OLED (0x3C)</value>
+      <fields>
+        <field name="Description">128x64 SSD1306 OLED, I2C 0x3C</field>
+        <field name="Fitted">off-board module / harness</field>
+      </fields>
+      <libsource lib="room101" part="OLED_SSD1306_I2C" description=""/>
+      <property name="Manufacturer" value=""/>
+      <property name="MPN" value=""/>
+      <property name="Description" value="128x64 SSD1306 OLED, I2C 0x3C"/>
+      <property name="Fitted" value="off-board module / harness"/>
+      <property name="Sheetname" value="Sensors"/>
+      <property name="Sheetfile" value="sensors.kicad_sch"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/Sensors/" tstamps="/831c2d00-8bc4-5e9a-ac61-0c8c635425d5/"/>
+      <tstamps>726b6dd4-684e-5896-8052-be77a2fb67ef</tstamps>
+    </comp>
+    <comp ref="U7">
+      <value>MQ-135 module</value>
+      <fields>
+        <field name="Description">Gas sensor module, 5 V heater; outputs up to 5 V</field>
+        <field name="Fitted">off-board module / harness</field>
+      </fields>
+      <libsource lib="room101" part="MQ-135_Module" description=""/>
+      <property name="Manufacturer" value=""/>
+      <property name="MPN" value=""/>
+      <property name="Description" value="Gas sensor module, 5 V heater; outputs up to 5 V"/>
+      <property name="Fitted" value="off-board module / harness"/>
+      <property name="Sheetname" value="Sensors"/>
+      <property name="Sheetfile" value="sensors.kicad_sch"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/Sensors/" tstamps="/831c2d00-8bc4-5e9a-ac61-0c8c635425d5/"/>
+      <tstamps>508672ff-ef53-5c3e-93f0-006970c3075b</tstamps>
+    </comp>
+    <comp ref="U8">
+      <value>HC-SR501 PIR</value>
+      <fields>
+        <field name="Description">PIR motion sensor, 5 V supply, 3.3 V output</field>
+        <field name="Fitted">off-board module / harness</field>
+      </fields>
+      <libsource lib="room101" part="HC-SR501" description=""/>
+      <property name="Manufacturer" value=""/>
+      <property name="MPN" value=""/>
+      <property name="Description" value="PIR motion sensor, 5 V supply, 3.3 V output"/>
+      <property name="Fitted" value="off-board module / harness"/>
+      <property name="Sheetname" value="Sensors"/>
+      <property name="Sheetfile" value="sensors.kicad_sch"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/Sensors/" tstamps="/831c2d00-8bc4-5e9a-ac61-0c8c635425d5/"/>
+      <tstamps>0b0a3da8-568a-585a-a2a0-10a2ba916334</tstamps>
+    </comp>
+    <comp ref="X3">
+      <value>INA219 socket</value>
+      <footprint>Connector_PinSocket_2.54mm:PinSocket_1x06_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="Description">Female socket 1x6 2.54 mm</field>
+        <field name="Fitted">on the carrier board</field>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x06" description="Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Manufacturer" value=""/>
+      <property name="MPN" value=""/>
+      <property name="Description" value="Female socket 1x6 2.54 mm"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="Sensors"/>
+      <property name="Sheetfile" value="sensors.kicad_sch"/>
+      <property name="ki_description" value="Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="ki_keywords" value="connector"/>
+      <sheetpath names="/Sensors/" tstamps="/831c2d00-8bc4-5e9a-ac61-0c8c635425d5/"/>
+      <tstamps>1693a1da-2b6a-5761-b5cf-d0b8d7fe0283</tstamps>
+    </comp>
+    <comp ref="D2">
+      <value>1N4007</value>
+      <footprint>Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal</footprint>
+      <fields>
+        <field name="Description">Flyback diode across the fan, 1 A 1000 V DO-41</field>
+        <field name="Fitted">on the carrier board</field>
+        <field name="MPN">1N4007</field>
+        <field name="Manufacturer">onsemi / Vishay</field>
+      </fields>
+      <libsource lib="Device" part="D" description="Diode"/>
+      <property name="Manufacturer" value="onsemi / Vishay"/>
+      <property name="MPN" value="1N4007"/>
+      <property name="Description" value="Flyback diode across the fan, 1 A 1000 V DO-41"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="Actuators and indicators"/>
+      <property name="Sheetfile" value="actuators.kicad_sch"/>
+      <property name="ki_description" value="Diode"/>
+      <property name="ki_keywords" value="diode"/>
+      <sheetpath names="/Actuators and indicators/" tstamps="/95755840-7f47-54b4-8070-894d422292bc/"/>
+      <tstamps>033b18ef-6e9b-59f2-84c0-592cfb0e08d5</tstamps>
+    </comp>
+    <comp ref="JP1">
+      <value>Relay option</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="Description">Pin header 1x3 + jumper cap: 1-2 option B (direct), 2-3 option A (via Q1)</field>
+        <field name="Fitted">on the carrier board</field>
+      </fields>
+      <libsource lib="Jumper" part="Jumper_3_Open" description="Jumper, 3-pole, both open"/>
+      <property name="Manufacturer" value=""/>
+      <property name="MPN" value=""/>
+      <property name="Description" value="Pin header 1x3 + jumper cap: 1-2 option B (direct), 2-3 option A (via Q1)"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="Actuators and indicators"/>
+      <property name="Sheetfile" value="actuators.kicad_sch"/>
+      <property name="ki_description" value="Jumper, 3-pole, both open"/>
+      <property name="ki_keywords" value="Jumper SPDT"/>
+      <sheetpath names="/Actuators and indicators/" tstamps="/95755840-7f47-54b4-8070-894d422292bc/"/>
+      <tstamps>6b621483-5672-574f-9596-9c1fcdf63d46</tstamps>
+    </comp>
+    <comp ref="K1">
+      <value>CW-020 relay module</value>
+      <fields>
+        <field name="Description">1-channel 5 V relay module; fan on COM-NO</field>
+        <field name="Fitted">off-board module / harness</field>
+      </fields>
+      <libsource lib="room101" part="CW-020_Relay_Module" description=""/>
+      <property name="Manufacturer" value=""/>
+      <property name="MPN" value=""/>
+      <property name="Description" value="1-channel 5 V relay module; fan on COM-NO"/>
+      <property name="Fitted" value="off-board module / harness"/>
+      <property name="Sheetname" value="Actuators and indicators"/>
+      <property name="Sheetfile" value="actuators.kicad_sch"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/Actuators and indicators/" tstamps="/95755840-7f47-54b4-8070-894d422292bc/"/>
+      <tstamps>25daf255-4fd7-5926-b0d6-fda3a55f85e3</tstamps>
+    </comp>
+    <comp ref="LED1">
+      <value>HW-478 RGB module</value>
+      <fields>
+        <field name="Description">RGB LED module, common cathode (room light)</field>
+        <field name="Fitted">off-board module / harness</field>
+      </fields>
+      <libsource lib="room101" part="HW-478_RGB_Module" description=""/>
+      <property name="Manufacturer" value=""/>
+      <property name="MPN" value=""/>
+      <property name="Description" value="RGB LED module, common cathode (room light)"/>
+      <property name="Fitted" value="off-board module / harness"/>
+      <property name="Sheetname" value="Actuators and indicators"/>
+      <property name="Sheetfile" value="actuators.kicad_sch"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/Actuators and indicators/" tstamps="/95755840-7f47-54b4-8070-894d422292bc/"/>
+      <tstamps>0f8c49e1-4aa9-5209-b201-691d4c4ad0c6</tstamps>
+    </comp>
+    <comp ref="LED2">
+      <value>RGB LED 5 mm CC</value>
+      <fields>
+        <field name="Description">5 mm RGB LED, common cathode, legs R-K-G-B (ac)</field>
+        <field name="Fitted">off-board module / harness</field>
+      </fields>
+      <libsource lib="Device" part="LED_RKGB" description="RGB LED, red/cathode/green/blue"/>
+      <property name="Manufacturer" value=""/>
+      <property name="MPN" value=""/>
+      <property name="Description" value="5 mm RGB LED, common cathode, legs R-K-G-B (ac)"/>
+      <property name="Fitted" value="off-board module / harness"/>
+      <property name="Sheetname" value="Actuators and indicators"/>
+      <property name="Sheetfile" value="actuators.kicad_sch"/>
+      <property name="exclude_from_board"/>
+      <property name="ki_description" value="RGB LED, red/cathode/green/blue"/>
+      <property name="ki_keywords" value="LED RGB diode"/>
+      <sheetpath names="/Actuators and indicators/" tstamps="/95755840-7f47-54b4-8070-894d422292bc/"/>
+      <tstamps>bf090c9b-ac52-5dce-981f-ff2d1c4b14c9</tstamps>
+    </comp>
+    <comp ref="LED3">
+      <value>RGB LED 5 mm CC</value>
+      <fields>
+        <field name="Description">5 mm RGB LED, common cathode, legs R-K-G-B (status)</field>
+        <field name="Fitted">off-board module / harness</field>
+      </fields>
+      <libsource lib="Device" part="LED_RKGB" description="RGB LED, red/cathode/green/blue"/>
+      <property name="Manufacturer" value=""/>
+      <property name="MPN" value=""/>
+      <property name="Description" value="5 mm RGB LED, common cathode, legs R-K-G-B (status)"/>
+      <property name="Fitted" value="off-board module / harness"/>
+      <property name="Sheetname" value="Actuators and indicators"/>
+      <property name="Sheetfile" value="actuators.kicad_sch"/>
+      <property name="exclude_from_board"/>
+      <property name="ki_description" value="RGB LED, red/cathode/green/blue"/>
+      <property name="ki_keywords" value="LED RGB diode"/>
+      <sheetpath names="/Actuators and indicators/" tstamps="/95755840-7f47-54b4-8070-894d422292bc/"/>
+      <tstamps>772984b9-ec77-5cfd-b581-95d2c07b9329</tstamps>
+    </comp>
+    <comp ref="M1">
+      <value>12 V fan</value>
+      <fields>
+        <field name="Description">12 V DC brushless fan, &lt; 0.2 A</field>
+        <field name="Fitted">off-board module / harness</field>
+      </fields>
+      <libsource lib="Motor" part="Fan" description="Fan"/>
+      <property name="Manufacturer" value=""/>
+      <property name="MPN" value=""/>
+      <property name="Description" value="12 V DC brushless fan, &lt; 0.2 A"/>
+      <property name="Fitted" value="off-board module / harness"/>
+      <property name="Sheetname" value="Actuators and indicators"/>
+      <property name="Sheetfile" value="actuators.kicad_sch"/>
+      <property name="exclude_from_board"/>
+      <property name="ki_description" value="Fan"/>
+      <property name="ki_keywords" value="Fan Motor"/>
+      <sheetpath names="/Actuators and indicators/" tstamps="/95755840-7f47-54b4-8070-894d422292bc/"/>
+      <tstamps>30713951-d413-522b-b648-4281f0c552de</tstamps>
+    </comp>
+    <comp ref="P8">
+      <value>RELAY</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="Description">Pin header 1x3 2.54 mm</field>
+        <field name="Fitted">on the carrier board</field>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x03" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Manufacturer" value=""/>
+      <property name="MPN" value=""/>
+      <property name="Description" value="Pin header 1x3 2.54 mm"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="Actuators and indicators"/>
+      <property name="Sheetfile" value="actuators.kicad_sch"/>
+      <property name="ki_description" value="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="ki_keywords" value="connector"/>
+      <sheetpath names="/Actuators and indicators/" tstamps="/95755840-7f47-54b4-8070-894d422292bc/"/>
+      <tstamps>31c50252-4f59-5935-8765-7d271f632801</tstamps>
+    </comp>
+    <comp ref="P9">
+      <value>LIGHT LED</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="Description">Pin header 1x4 2.54 mm</field>
+        <field name="Fitted">on the carrier board</field>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x04" description="Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Manufacturer" value=""/>
+      <property name="MPN" value=""/>
+      <property name="Description" value="Pin header 1x4 2.54 mm"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="Actuators and indicators"/>
+      <property name="Sheetfile" value="actuators.kicad_sch"/>
+      <property name="ki_description" value="Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="ki_keywords" value="connector"/>
+      <sheetpath names="/Actuators and indicators/" tstamps="/95755840-7f47-54b4-8070-894d422292bc/"/>
+      <tstamps>faf441c5-ccc0-5f2b-8164-eabb4afe48dc</tstamps>
+    </comp>
+    <comp ref="P10">
+      <value>AC LED</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="Description">Pin header 1x4 2.54 mm</field>
+        <field name="Fitted">on the carrier board</field>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x04" description="Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Manufacturer" value=""/>
+      <property name="MPN" value=""/>
+      <property name="Description" value="Pin header 1x4 2.54 mm"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="Actuators and indicators"/>
+      <property name="Sheetfile" value="actuators.kicad_sch"/>
+      <property name="ki_description" value="Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="ki_keywords" value="connector"/>
+      <sheetpath names="/Actuators and indicators/" tstamps="/95755840-7f47-54b4-8070-894d422292bc/"/>
+      <tstamps>96b98592-41ce-5068-a52f-40c50bee6a62</tstamps>
+    </comp>
+    <comp ref="P11">
+      <value>STATUS LED</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="Description">Pin header 1x4 2.54 mm</field>
+        <field name="Fitted">on the carrier board</field>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x04" description="Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Manufacturer" value=""/>
+      <property name="MPN" value=""/>
+      <property name="Description" value="Pin header 1x4 2.54 mm"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="Actuators and indicators"/>
+      <property name="Sheetfile" value="actuators.kicad_sch"/>
+      <property name="ki_description" value="Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="ki_keywords" value="connector"/>
+      <sheetpath names="/Actuators and indicators/" tstamps="/95755840-7f47-54b4-8070-894d422292bc/"/>
+      <tstamps>f008107e-9a57-5ffb-8605-2bf2bb2e8438</tstamps>
+    </comp>
+    <comp ref="Q1">
+      <value>BC547B</value>
+      <footprint>Package_TO_SOT_THT:TO-92_Inline</footprint>
+      <fields>
+        <field name="Description">NPN 45 V 100 mA TO-92 (C-B-E), relay option A</field>
+        <field name="Fitted">on the carrier board</field>
+        <field name="MPN">BC547BG</field>
+        <field name="Manufacturer">onsemi</field>
+      </fields>
+      <libsource lib="Transistor_BJT" part="BC547" description="0.1A Ic, 45V Vce, Small Signal NPN Transistor, TO-92"/>
+      <property name="Manufacturer" value="onsemi"/>
+      <property name="MPN" value="BC547BG"/>
+      <property name="Description" value="NPN 45 V 100 mA TO-92 (C-B-E), relay option A"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="Actuators and indicators"/>
+      <property name="Sheetfile" value="actuators.kicad_sch"/>
+      <property name="ki_description" value="0.1A Ic, 45V Vce, Small Signal NPN Transistor, TO-92"/>
+      <property name="ki_keywords" value="NPN Transistor"/>
+      <sheetpath names="/Actuators and indicators/" tstamps="/95755840-7f47-54b4-8070-894d422292bc/"/>
+      <tstamps>850b8254-7bd1-5f0e-81e4-9e81194dc35a</tstamps>
+    </comp>
+    <comp ref="R5">
+      <value>1k</value>
+      <footprint>Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</footprint>
+      <fields>
+        <field name="Description">Metal film 1 k 1 % 1/4 W</field>
+        <field name="Fitted">on the carrier board</field>
+        <field name="MPN">MFR-25FBF52-1K</field>
+        <field name="Manufacturer">Yageo</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="MFR-25FBF52-1K"/>
+      <property name="Description" value="Metal film 1 k 1 % 1/4 W"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="Actuators and indicators"/>
+      <property name="Sheetfile" value="actuators.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/Actuators and indicators/" tstamps="/95755840-7f47-54b4-8070-894d422292bc/"/>
+      <tstamps>1acaf407-c8c4-5ac6-8358-71ddcc7e1d73</tstamps>
+    </comp>
+    <comp ref="R6">
+      <value>10k</value>
+      <footprint>Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</footprint>
+      <fields>
+        <field name="Description">Metal film 10 k 1 % 1/4 W</field>
+        <field name="Fitted">on the carrier board</field>
+        <field name="MPN">MFR-25FBF52-10K</field>
+        <field name="Manufacturer">Yageo</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="MFR-25FBF52-10K"/>
+      <property name="Description" value="Metal film 10 k 1 % 1/4 W"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="Actuators and indicators"/>
+      <property name="Sheetfile" value="actuators.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/Actuators and indicators/" tstamps="/95755840-7f47-54b4-8070-894d422292bc/"/>
+      <tstamps>cf7ca910-76f4-5c4b-9d79-db22ca4fca84</tstamps>
+    </comp>
+    <comp ref="R7">
+      <value>150</value>
+      <footprint>Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</footprint>
+      <fields>
+        <field name="Description">Metal film 150 ohm 1 % 1/4 W, light LED R</field>
+        <field name="Fitted">on the carrier board</field>
+        <field name="MPN">MFR-25FBF52-150R</field>
+        <field name="Manufacturer">Yageo</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="MFR-25FBF52-150R"/>
+      <property name="Description" value="Metal film 150 ohm 1 % 1/4 W, light LED R"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="Actuators and indicators"/>
+      <property name="Sheetfile" value="actuators.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/Actuators and indicators/" tstamps="/95755840-7f47-54b4-8070-894d422292bc/"/>
+      <tstamps>7316a7f6-f16a-5201-84ab-2392375b714b</tstamps>
+    </comp>
+    <comp ref="R8">
+      <value>68</value>
+      <footprint>Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</footprint>
+      <fields>
+        <field name="Description">Metal film 68 ohm 1 % 1/4 W, light LED G</field>
+        <field name="Fitted">on the carrier board</field>
+        <field name="MPN">MFR-25FBF52-68R</field>
+        <field name="Manufacturer">Yageo</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="MFR-25FBF52-68R"/>
+      <property name="Description" value="Metal film 68 ohm 1 % 1/4 W, light LED G"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="Actuators and indicators"/>
+      <property name="Sheetfile" value="actuators.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/Actuators and indicators/" tstamps="/95755840-7f47-54b4-8070-894d422292bc/"/>
+      <tstamps>3007807c-4c77-52da-8cb6-0fc500641908</tstamps>
+    </comp>
+    <comp ref="R9">
+      <value>68</value>
+      <footprint>Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</footprint>
+      <fields>
+        <field name="Description">Metal film 68 ohm 1 % 1/4 W, light LED B</field>
+        <field name="Fitted">on the carrier board</field>
+        <field name="MPN">MFR-25FBF52-68R</field>
+        <field name="Manufacturer">Yageo</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="MFR-25FBF52-68R"/>
+      <property name="Description" value="Metal film 68 ohm 1 % 1/4 W, light LED B"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="Actuators and indicators"/>
+      <property name="Sheetfile" value="actuators.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/Actuators and indicators/" tstamps="/95755840-7f47-54b4-8070-894d422292bc/"/>
+      <tstamps>81a11e0d-87d3-588b-8b82-9364bf159df0</tstamps>
+    </comp>
+    <comp ref="R10">
+      <value>150</value>
+      <footprint>Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</footprint>
+      <fields>
+        <field name="Description">Metal film 150 ohm 1 % 1/4 W, ac LED R</field>
+        <field name="Fitted">on the carrier board</field>
+        <field name="MPN">MFR-25FBF52-150R</field>
+        <field name="Manufacturer">Yageo</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="MFR-25FBF52-150R"/>
+      <property name="Description" value="Metal film 150 ohm 1 % 1/4 W, ac LED R"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="Actuators and indicators"/>
+      <property name="Sheetfile" value="actuators.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/Actuators and indicators/" tstamps="/95755840-7f47-54b4-8070-894d422292bc/"/>
+      <tstamps>ebcb5a35-35a8-5b46-b6fd-d38fa84d0291</tstamps>
+    </comp>
+    <comp ref="R11">
+      <value>68</value>
+      <footprint>Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</footprint>
+      <fields>
+        <field name="Description">Metal film 68 ohm 1 % 1/4 W, ac LED G</field>
+        <field name="Fitted">on the carrier board</field>
+        <field name="MPN">MFR-25FBF52-68R</field>
+        <field name="Manufacturer">Yageo</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="MFR-25FBF52-68R"/>
+      <property name="Description" value="Metal film 68 ohm 1 % 1/4 W, ac LED G"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="Actuators and indicators"/>
+      <property name="Sheetfile" value="actuators.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/Actuators and indicators/" tstamps="/95755840-7f47-54b4-8070-894d422292bc/"/>
+      <tstamps>e45b6298-61bf-5d2d-86e6-50d9f79ad489</tstamps>
+    </comp>
+    <comp ref="R12">
+      <value>68</value>
+      <footprint>Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</footprint>
+      <fields>
+        <field name="Description">Metal film 68 ohm 1 % 1/4 W, ac LED B</field>
+        <field name="Fitted">on the carrier board</field>
+        <field name="MPN">MFR-25FBF52-68R</field>
+        <field name="Manufacturer">Yageo</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="MFR-25FBF52-68R"/>
+      <property name="Description" value="Metal film 68 ohm 1 % 1/4 W, ac LED B"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="Actuators and indicators"/>
+      <property name="Sheetfile" value="actuators.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/Actuators and indicators/" tstamps="/95755840-7f47-54b4-8070-894d422292bc/"/>
+      <tstamps>27c53b5f-f21b-5fc3-b744-694040fa666e</tstamps>
+    </comp>
+    <comp ref="R13">
+      <value>150</value>
+      <footprint>Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</footprint>
+      <fields>
+        <field name="Description">Metal film 150 ohm 1 % 1/4 W, status LED R</field>
+        <field name="Fitted">on the carrier board</field>
+        <field name="MPN">MFR-25FBF52-150R</field>
+        <field name="Manufacturer">Yageo</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="MFR-25FBF52-150R"/>
+      <property name="Description" value="Metal film 150 ohm 1 % 1/4 W, status LED R"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="Actuators and indicators"/>
+      <property name="Sheetfile" value="actuators.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/Actuators and indicators/" tstamps="/95755840-7f47-54b4-8070-894d422292bc/"/>
+      <tstamps>fa70719e-a232-586a-8ae4-a744d52b53ff</tstamps>
+    </comp>
+    <comp ref="R14">
+      <value>68</value>
+      <footprint>Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</footprint>
+      <fields>
+        <field name="Description">Metal film 68 ohm 1 % 1/4 W, status LED G</field>
+        <field name="Fitted">on the carrier board</field>
+        <field name="MPN">MFR-25FBF52-68R</field>
+        <field name="Manufacturer">Yageo</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="MFR-25FBF52-68R"/>
+      <property name="Description" value="Metal film 68 ohm 1 % 1/4 W, status LED G"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="Actuators and indicators"/>
+      <property name="Sheetfile" value="actuators.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/Actuators and indicators/" tstamps="/95755840-7f47-54b4-8070-894d422292bc/"/>
+      <tstamps>a245aa7f-6721-58bf-9cc4-15632b776400</tstamps>
+    </comp>
+    <comp ref="R15">
+      <value>68</value>
+      <footprint>Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</footprint>
+      <fields>
+        <field name="Description">Metal film 68 ohm 1 % 1/4 W, status LED B</field>
+        <field name="Fitted">on the carrier board</field>
+        <field name="MPN">MFR-25FBF52-68R</field>
+        <field name="Manufacturer">Yageo</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="MFR-25FBF52-68R"/>
+      <property name="Description" value="Metal film 68 ohm 1 % 1/4 W, status LED B"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="Actuators and indicators"/>
+      <property name="Sheetfile" value="actuators.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/Actuators and indicators/" tstamps="/95755840-7f47-54b4-8070-894d422292bc/"/>
+      <tstamps>2176d4a5-748c-5468-bdd1-c40620b82f83</tstamps>
+    </comp>
+    <comp ref="TB1">
+      <value>RELAY COM/NO</value>
+      <footprint>TerminalBlock:TerminalBlock_bornier-2_P5.08mm</footprint>
+      <fields>
+        <field name="Description">Screw terminal 2-pos 5.08 mm</field>
+        <field name="Fitted">on the carrier board</field>
+        <field name="MPN">KF301-2P</field>
+      </fields>
+      <libsource lib="Connector" part="Screw_Terminal_01x02" description="Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Manufacturer" value=""/>
+      <property name="MPN" value="KF301-2P"/>
+      <property name="Description" value="Screw terminal 2-pos 5.08 mm"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="Actuators and indicators"/>
+      <property name="Sheetfile" value="actuators.kicad_sch"/>
+      <property name="ki_description" value="Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="ki_keywords" value="screw terminal"/>
+      <sheetpath names="/Actuators and indicators/" tstamps="/95755840-7f47-54b4-8070-894d422292bc/"/>
+      <tstamps>d76d90c2-0974-5970-ace1-7b27a7df9068</tstamps>
+    </comp>
+    <comp ref="TB2">
+      <value>FAN</value>
+      <footprint>TerminalBlock:TerminalBlock_bornier-2_P5.08mm</footprint>
+      <fields>
+        <field name="Description">Screw terminal 2-pos 5.08 mm</field>
+        <field name="Fitted">on the carrier board</field>
+        <field name="MPN">KF301-2P</field>
+      </fields>
+      <libsource lib="Connector" part="Screw_Terminal_01x02" description="Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Manufacturer" value=""/>
+      <property name="MPN" value="KF301-2P"/>
+      <property name="Description" value="Screw terminal 2-pos 5.08 mm"/>
+      <property name="Fitted" value="on the carrier board"/>
+      <property name="Sheetname" value="Actuators and indicators"/>
+      <property name="Sheetfile" value="actuators.kicad_sch"/>
+      <property name="ki_description" value="Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="ki_keywords" value="screw terminal"/>
+      <sheetpath names="/Actuators and indicators/" tstamps="/95755840-7f47-54b4-8070-894d422292bc/"/>
+      <tstamps>cd1151f4-0bdc-5ca3-9c53-1bc99585021c</tstamps>
+    </comp>
+    <comp ref="A1">
+      <value>Raspberry Pi 4 Model B</value>
+      <fields>
+        <field name="Description">Edge brain: MQTT broker, BLE gateway, AI models, dashboard</field>
+        <field name="Fitted">off-board module / harness</field>
+        <field name="MPN">SC0193/4GB</field>
+        <field name="Manufacturer">Raspberry Pi Ltd</field>
+      </fields>
+      <libsource lib="room101" part="RaspberryPi_4B" description=""/>
+      <property name="Manufacturer" value="Raspberry Pi Ltd"/>
+      <property name="MPN" value="SC0193/4GB"/>
+      <property name="Description" value="Edge brain: MQTT broker, BLE gateway, AI models, dashboard"/>
+      <property name="Fitted" value="off-board module / harness"/>
+      <property name="Sheetname" value="Edge node"/>
+      <property name="Sheetfile" value="edge.kicad_sch"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/Edge node/" tstamps="/16ff5821-46f5-569b-a2d5-2e7b23fc94e9/"/>
+      <tstamps>bf6d7540-3abe-59ec-b9b4-ea4a45b23d4d</tstamps>
+    </comp>
+    <comp ref="W1">
+      <value>USB-A to USB-C cable</value>
+      <fields>
+        <field name="Description">USB-A to USB-C cable, 3 A, &lt;= 1 m</field>
+        <field name="Fitted">off-board module / harness</field>
+      </fields>
+      <libsource lib="room101" part="Cable_USB-A_USB-C" description=""/>
+      <property name="Manufacturer" value=""/>
+      <property name="MPN" value=""/>
+      <property name="Description" value="USB-A to USB-C cable, 3 A, &lt;= 1 m"/>
+      <property name="Fitted" value="off-board module / harness"/>
+      <property name="Sheetname" value="Edge node"/>
+      <property name="Sheetfile" value="edge.kicad_sch"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/Edge node/" tstamps="/16ff5821-46f5-569b-a2d5-2e7b23fc94e9/"/>
+      <tstamps>f58c240d-7dce-5bb8-a1db-029b9447282b</tstamps>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Connector" part="Screw_Terminal_01x02">
+      <description>Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>TerminalBlock*:*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Screw_Terminal_01x02</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector_Generic" part="Conn_01x03">
+      <description>Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x03</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector_Generic" part="Conn_01x04">
+      <description>Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x04</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector_Generic" part="Conn_01x05">
+      <description>Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x05</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+        <pin num="5" name="Pin_5" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector_Generic" part="Conn_01x06">
+      <description>Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x06</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+        <pin num="5" name="Pin_5" type="passive"/>
+        <pin num="6" name="Pin_6" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector_Generic" part="Conn_01x22">
+      <description>Generic connector, single row, 01x22, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x22</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+        <pin num="5" name="Pin_5" type="passive"/>
+        <pin num="6" name="Pin_6" type="passive"/>
+        <pin num="7" name="Pin_7" type="passive"/>
+        <pin num="8" name="Pin_8" type="passive"/>
+        <pin num="9" name="Pin_9" type="passive"/>
+        <pin num="10" name="Pin_10" type="passive"/>
+        <pin num="11" name="Pin_11" type="passive"/>
+        <pin num="12" name="Pin_12" type="passive"/>
+        <pin num="13" name="Pin_13" type="passive"/>
+        <pin num="14" name="Pin_14" type="passive"/>
+        <pin num="15" name="Pin_15" type="passive"/>
+        <pin num="16" name="Pin_16" type="passive"/>
+        <pin num="17" name="Pin_17" type="passive"/>
+        <pin num="18" name="Pin_18" type="passive"/>
+        <pin num="19" name="Pin_19" type="passive"/>
+        <pin num="20" name="Pin_20" type="passive"/>
+        <pin num="21" name="Pin_21" type="passive"/>
+        <pin num="22" name="Pin_22" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="C">
+      <description>Unpolarized capacitor</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>C_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="C_Polarized">
+      <description>Polarized capacitor</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>CP_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C_Polarized</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="D">
+      <description>Diode</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>TO-???*</fp>
+        <fp>*_Diode_*</fp>
+        <fp>*SingleDiode*</fp>
+        <fp>D_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">D</field>
+        <field name="Datasheet">~</field>
+        <field name="Sim.Device">D</field>
+        <field name="Sim.Pins">1=K 2=A</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="D_Schottky">
+      <description>Schottky diode</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>TO-???*</fp>
+        <fp>*_Diode_*</fp>
+        <fp>*SingleDiode*</fp>
+        <fp>D_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">D_Schottky</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="LED_RKGB">
+      <description>RGB LED, red/cathode/green/blue</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>LED*</fp>
+        <fp>LED_SMD:*</fp>
+        <fp>LED_THT:*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">LED_RKGB</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="RA" type="passive"/>
+        <pin num="2" name="K" type="passive"/>
+        <pin num="3" name="GA" type="passive"/>
+        <pin num="4" name="BA" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="Polyfuse">
+      <description>Resettable fuse, polymeric positive temperature coefficient</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>*polyfuse*</fp>
+        <fp>*PTC*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">F</field>
+        <field name="Value">Polyfuse</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="R">
+      <description>Resistor</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>R_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Jumper" part="Jumper_3_Open">
+      <description>Jumper, 3-pole, both open</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Jumper*</fp>
+        <fp>TestPoint*3Pads*</fp>
+        <fp>TestPoint*Bridge*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">JP</field>
+        <field name="Value">Jumper_3_Open</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="A" type="passive"/>
+        <pin num="2" name="C" type="passive"/>
+        <pin num="3" name="B" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Mechanical" part="MountingHole">
+      <description>Mounting Hole without connection</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>MountingHole*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">H</field>
+        <field name="Value">MountingHole</field>
+        <field name="Datasheet">~</field>
+      </fields>
+    </libpart>
+    <libpart lib="Motor" part="Fan">
+      <description>Fan</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>PinHeader*P2.54mm*</fp>
+        <fp>TerminalBlock*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">M</field>
+        <field name="Value">Fan</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="+" type="passive"/>
+        <pin num="2" name="-" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Transistor_BJT" part="BC547">
+      <description>0.1A Ic, 45V Vce, Small Signal NPN Transistor, TO-92</description>
+      <docs>https://www.onsemi.com/pub/Collateral/BC550-D.pdf</docs>
+      <footprints>
+        <fp>TO?92*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">BC547</field>
+        <field name="Footprint">Package_TO_SOT_THT:TO-92_Inline</field>
+        <field name="Datasheet">https://www.onsemi.com/pub/Collateral/BC550-D.pdf</field>
+      </fields>
+      <pins>
+        <pin num="1" name="C" type="passive"/>
+        <pin num="2" name="B" type="input"/>
+        <pin num="3" name="E" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="room101" part="BH1750_Module">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">BH1750_Module</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VCC" type="power_in"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="SCL" type="input"/>
+        <pin num="4" name="SDA" type="bidirectional"/>
+        <pin num="5" name="ADDR" type="input"/>
+      </pins>
+    </libpart>
+    <libpart lib="room101" part="BME280_Module">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">BME280_Module</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VIN" type="power_in"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="SCL" type="input"/>
+        <pin num="4" name="SDA" type="bidirectional"/>
+      </pins>
+    </libpart>
+    <libpart lib="room101" part="CW-020_Relay_Module">
+      <fields>
+        <field name="Reference">K</field>
+        <field name="Value">CW-020_Relay_Module</field>
+      </fields>
+      <pins>
+        <pin num="1" name="IN" type="input"/>
+        <pin num="2" name="VCC" type="power_in"/>
+        <pin num="3" name="GND" type="power_in"/>
+        <pin num="4" name="COM" type="passive"/>
+        <pin num="5" name="NO" type="passive"/>
+        <pin num="6" name="NC" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="room101" part="Cable_USB-A_USB-C">
+      <fields>
+        <field name="Reference">W</field>
+        <field name="Value">Cable_USB-A_USB-C</field>
+      </fields>
+      <pins>
+        <pin num="1" name="A_VBUS" type="passive"/>
+        <pin num="2" name="A_GND" type="passive"/>
+        <pin num="3" name="C_VBUS" type="passive"/>
+        <pin num="4" name="C_GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="room101" part="ESP32-S3-DevKitC-1">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">ESP32-S3-DevKitC-1</field>
+      </fields>
+      <pins>
+        <pin num="J1-1" name="3V3" type="power_out"/>
+        <pin num="J1-2" name="3V3" type="passive"/>
+        <pin num="J1-3" name="RST" type="input"/>
+        <pin num="J1-4" name="GPIO4" type="bidirectional"/>
+        <pin num="J1-5" name="GPIO5" type="bidirectional"/>
+        <pin num="J1-6" name="GPIO6" type="bidirectional"/>
+        <pin num="J1-7" name="GPIO7" type="bidirectional"/>
+        <pin num="J1-8" name="GPIO15" type="bidirectional"/>
+        <pin num="J1-9" name="GPIO16" type="bidirectional"/>
+        <pin num="J1-10" name="GPIO17" type="bidirectional"/>
+        <pin num="J1-11" name="GPIO18" type="bidirectional"/>
+        <pin num="J1-12" name="GPIO8" type="bidirectional"/>
+        <pin num="J1-13" name="GPIO3" type="bidirectional"/>
+        <pin num="J1-14" name="GPIO46" type="bidirectional"/>
+        <pin num="J1-15" name="GPIO9" type="bidirectional"/>
+        <pin num="J1-16" name="GPIO10" type="bidirectional"/>
+        <pin num="J1-17" name="GPIO11" type="bidirectional"/>
+        <pin num="J1-18" name="GPIO12" type="bidirectional"/>
+        <pin num="J1-19" name="GPIO13" type="bidirectional"/>
+        <pin num="J1-20" name="GPIO14" type="bidirectional"/>
+        <pin num="J1-21" name="5V" type="power_in"/>
+        <pin num="J1-22" name="GND" type="power_in"/>
+        <pin num="J3-1" name="GND" type="power_in"/>
+        <pin num="J3-2" name="U0TXD/GPIO43" type="output"/>
+        <pin num="J3-3" name="U0RXD/GPIO44" type="input"/>
+        <pin num="J3-4" name="GPIO1" type="bidirectional"/>
+        <pin num="J3-5" name="GPIO2" type="bidirectional"/>
+        <pin num="J3-6" name="GPIO42" type="bidirectional"/>
+        <pin num="J3-7" name="GPIO41" type="bidirectional"/>
+        <pin num="J3-8" name="GPIO40" type="bidirectional"/>
+        <pin num="J3-9" name="GPIO39" type="bidirectional"/>
+        <pin num="J3-10" name="GPIO38" type="bidirectional"/>
+        <pin num="J3-11" name="GPIO37" type="bidirectional"/>
+        <pin num="J3-12" name="GPIO36" type="bidirectional"/>
+        <pin num="J3-13" name="GPIO35" type="bidirectional"/>
+        <pin num="J3-14" name="GPIO0/BOOT" type="bidirectional"/>
+        <pin num="J3-15" name="GPIO45" type="bidirectional"/>
+        <pin num="J3-16" name="GPIO48/RGB" type="bidirectional"/>
+        <pin num="J3-17" name="GPIO47" type="bidirectional"/>
+        <pin num="J3-18" name="GPIO21" type="bidirectional"/>
+        <pin num="J3-19" name="GPIO20/USB_D+" type="bidirectional"/>
+        <pin num="J3-20" name="GPIO19/USB_D-" type="bidirectional"/>
+        <pin num="J3-21" name="GND" type="power_in"/>
+        <pin num="J3-22" name="GND" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="room101" part="HC-SR501">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">HC-SR501</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VCC" type="power_in"/>
+        <pin num="2" name="OUT" type="output"/>
+        <pin num="3" name="GND" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="room101" part="HW-478_RGB_Module">
+      <fields>
+        <field name="Reference">LED</field>
+        <field name="Value">HW-478_RGB_Module</field>
+      </fields>
+      <pins>
+        <pin num="1" name="R" type="passive"/>
+        <pin num="2" name="G" type="passive"/>
+        <pin num="3" name="B" type="passive"/>
+        <pin num="4" name="-" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="room101" part="INA219_Module">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">INA219_Module</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VCC" type="power_in"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="SCL" type="input"/>
+        <pin num="4" name="SDA" type="bidirectional"/>
+        <pin num="5" name="VIN-" type="passive"/>
+        <pin num="6" name="VIN+" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="room101" part="MQ-135_Module">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">MQ-135_Module</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VCC" type="power_in"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="DO" type="output"/>
+        <pin num="4" name="AO" type="output"/>
+      </pins>
+    </libpart>
+    <libpart lib="room101" part="MT3608_Module">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">MT3608_Module</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VIN+" type="power_in"/>
+        <pin num="2" name="VIN-" type="power_in"/>
+        <pin num="3" name="VOUT+" type="power_out"/>
+        <pin num="4" name="VOUT-" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="room101" part="OLED_SSD1306_I2C">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">OLED_SSD1306_I2C</field>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="power_in"/>
+        <pin num="2" name="VCC" type="power_in"/>
+        <pin num="3" name="SCL" type="input"/>
+        <pin num="4" name="SDA" type="bidirectional"/>
+      </pins>
+    </libpart>
+    <libpart lib="room101" part="PowerBank_2xUSB-A">
+      <fields>
+        <field name="Reference">PB</field>
+        <field name="Value">PowerBank_2xUSB-A</field>
+      </fields>
+      <pins>
+        <pin num="1" name="USB1_VBUS" type="power_out"/>
+        <pin num="2" name="USB1_D-" type="passive"/>
+        <pin num="3" name="USB1_D+" type="passive"/>
+        <pin num="4" name="USB1_GND" type="power_out"/>
+        <pin num="5" name="USB2_VBUS" type="power_out"/>
+        <pin num="6" name="USB2_D-" type="passive"/>
+        <pin num="7" name="USB2_D+" type="passive"/>
+        <pin num="8" name="USB2_GND" type="power_out"/>
+      </pins>
+    </libpart>
+    <libpart lib="room101" part="RaspberryPi_4B">
+      <fields>
+        <field name="Reference">A</field>
+        <field name="Value">RaspberryPi_4B</field>
+      </fields>
+      <pins>
+        <pin num="1" name="USB-C_VBUS" type="power_in"/>
+        <pin num="2" name="USB-C_GND" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="room101" part="USB-A_Plug_Breakout">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">USB-A_Plug_Breakout</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VBUS" type="passive"/>
+        <pin num="2" name="D-" type="passive"/>
+        <pin num="3" name="D+" type="passive"/>
+        <pin num="4" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="room101">
+      <uri>/home/claude/fresh/docs/wiring/kicad/room101/room101.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="+3V3">
+      <node ref="P3" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="P4" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="P5" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="U2" pin="J1-1" pinfunction="3V3" pintype="power_out"/>
+      <node ref="U2" pin="J1-2" pinfunction="3V3" pintype="passive"/>
+      <node ref="U3" pin="1" pinfunction="VCC" pintype="power_in"/>
+      <node ref="U4" pin="1" pinfunction="VIN" pintype="power_in"/>
+      <node ref="U5" pin="1" pinfunction="VCC" pintype="power_in"/>
+      <node ref="U6" pin="2" pinfunction="VCC" pintype="power_in"/>
+      <node ref="X1" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="X1" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="X3" pin="1" pinfunction="Pin_1" pintype="passive"/>
+    </net>
+    <net code="2" name="+5V">
+      <node ref="C1" pin="1" pintype="passive"/>
+      <node ref="D3" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="F1" pin="2" pintype="passive"/>
+      <node ref="K1" pin="2" pinfunction="VCC" pintype="power_in"/>
+      <node ref="P1" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="P6" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="P7" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="P8" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="U1" pin="1" pinfunction="VIN+" pintype="power_in"/>
+      <node ref="U7" pin="1" pinfunction="VCC" pintype="power_in"/>
+      <node ref="U8" pin="1" pinfunction="VCC" pintype="power_in"/>
+    </net>
+    <net code="3" name="+5V_ESP">
+      <node ref="C3" pin="1" pintype="passive"/>
+      <node ref="D3" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="U2" pin="J1-21" pinfunction="5V" pintype="power_in"/>
+      <node ref="X1" pin="21" pinfunction="Pin_21" pintype="passive"/>
+    </net>
+    <net code="4" name="+12V">
+      <node ref="C2" pin="1" pintype="passive"/>
+      <node ref="P1" pin="4" pinfunction="Pin_4" pintype="passive"/>
+      <node ref="U1" pin="3" pinfunction="VOUT+" pintype="power_out"/>
+      <node ref="U3" pin="6" pinfunction="VIN+" pintype="passive"/>
+      <node ref="X3" pin="6" pinfunction="Pin_6" pintype="passive"/>
+    </net>
+    <net code="5" name="AC_B">
+      <node ref="R12" pin="2" pintype="passive"/>
+      <node ref="U2" pin="J1-19" pinfunction="GPIO13" pintype="bidirectional"/>
+      <node ref="X1" pin="19" pinfunction="Pin_19" pintype="passive"/>
+    </net>
+    <net code="6" name="AC_B_LED">
+      <node ref="LED2" pin="4" pinfunction="BA" pintype="passive"/>
+      <node ref="P10" pin="4" pinfunction="Pin_4" pintype="passive"/>
+      <node ref="R12" pin="1" pintype="passive"/>
+    </net>
+    <net code="7" name="AC_G">
+      <node ref="R11" pin="2" pintype="passive"/>
+      <node ref="U2" pin="J1-18" pinfunction="GPIO12" pintype="bidirectional"/>
+      <node ref="X1" pin="18" pinfunction="Pin_18" pintype="passive"/>
+    </net>
+    <net code="8" name="AC_G_LED">
+      <node ref="LED2" pin="3" pinfunction="GA" pintype="passive"/>
+      <node ref="P10" pin="3" pinfunction="Pin_3" pintype="passive"/>
+      <node ref="R11" pin="1" pintype="passive"/>
+    </net>
+    <net code="9" name="AC_R">
+      <node ref="R10" pin="2" pintype="passive"/>
+      <node ref="U2" pin="J1-17" pinfunction="GPIO11" pintype="bidirectional"/>
+      <node ref="X1" pin="17" pinfunction="Pin_17" pintype="passive"/>
+    </net>
+    <net code="10" name="AC_R_LED">
+      <node ref="LED2" pin="1" pinfunction="RA" pintype="passive"/>
+      <node ref="P10" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="R10" pin="1" pintype="passive"/>
+    </net>
+    <net code="11" name="FAN_POS">
+      <node ref="D2" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="K1" pin="5" pinfunction="NO" pintype="passive"/>
+      <node ref="M1" pin="1" pinfunction="+" pintype="passive"/>
+      <node ref="TB1" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="TB2" pin="1" pinfunction="Pin_1" pintype="passive"/>
+    </net>
+    <net code="12" name="FAN_SUPPLY">
+      <node ref="K1" pin="4" pinfunction="COM" pintype="passive"/>
+      <node ref="TB1" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="U3" pin="5" pinfunction="VIN-" pintype="passive"/>
+      <node ref="X3" pin="5" pinfunction="Pin_5" pintype="passive"/>
+    </net>
+    <net code="13" name="GND">
+      <node ref="C1" pin="2" pintype="passive"/>
+      <node ref="C2" pin="2" pintype="passive"/>
+      <node ref="C3" pin="2" pintype="passive"/>
+      <node ref="D2" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="J1" pin="4" pinfunction="GND" pintype="passive"/>
+      <node ref="K1" pin="3" pinfunction="GND" pintype="power_in"/>
+      <node ref="LED1" pin="4" pinfunction="-" pintype="passive"/>
+      <node ref="LED2" pin="2" pinfunction="K" pintype="passive"/>
+      <node ref="LED3" pin="2" pinfunction="K" pintype="passive"/>
+      <node ref="M1" pin="2" pinfunction="-" pintype="passive"/>
+      <node ref="P1" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="P1" pin="3" pinfunction="Pin_3" pintype="passive"/>
+      <node ref="P10" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="P11" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="P3" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="P4" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="P4" pin="5" pinfunction="Pin_5" pintype="passive"/>
+      <node ref="P5" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="P6" pin="3" pinfunction="Pin_3" pintype="passive"/>
+      <node ref="P7" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="P8" pin="3" pinfunction="Pin_3" pintype="passive"/>
+      <node ref="P9" pin="4" pinfunction="Pin_4" pintype="passive"/>
+      <node ref="PB1" pin="4" pinfunction="USB1_GND" pintype="power_out"/>
+      <node ref="Q1" pin="3" pinfunction="E" pintype="passive"/>
+      <node ref="R2" pin="2" pintype="passive"/>
+      <node ref="R4" pin="2" pintype="passive"/>
+      <node ref="R6" pin="2" pintype="passive"/>
+      <node ref="TB2" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="U1" pin="2" pinfunction="VIN-" pintype="power_in"/>
+      <node ref="U1" pin="4" pinfunction="VOUT-" pintype="passive"/>
+      <node ref="U2" pin="J1-22" pinfunction="GND" pintype="power_in"/>
+      <node ref="U2" pin="J3-1" pinfunction="GND" pintype="power_in"/>
+      <node ref="U2" pin="J3-21" pinfunction="GND" pintype="power_in"/>
+      <node ref="U2" pin="J3-22" pinfunction="GND" pintype="power_in"/>
+      <node ref="U3" pin="2" pinfunction="GND" pintype="power_in"/>
+      <node ref="U4" pin="2" pinfunction="GND" pintype="power_in"/>
+      <node ref="U5" pin="2" pinfunction="GND" pintype="power_in"/>
+      <node ref="U5" pin="5" pinfunction="ADDR" pintype="input"/>
+      <node ref="U6" pin="1" pinfunction="GND" pintype="power_in"/>
+      <node ref="U7" pin="2" pinfunction="GND" pintype="power_in"/>
+      <node ref="U8" pin="3" pinfunction="GND" pintype="power_in"/>
+      <node ref="X1" pin="22" pinfunction="Pin_22" pintype="passive"/>
+      <node ref="X2" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="X2" pin="21" pinfunction="Pin_21" pintype="passive"/>
+      <node ref="X2" pin="22" pinfunction="Pin_22" pintype="passive"/>
+      <node ref="X3" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="X4" pin="4" pinfunction="Pin_4" pintype="passive"/>
+    </net>
+    <net code="14" name="I2C_SCL">
+      <node ref="P3" pin="3" pinfunction="Pin_3" pintype="passive"/>
+      <node ref="P4" pin="3" pinfunction="Pin_3" pintype="passive"/>
+      <node ref="P5" pin="3" pinfunction="Pin_3" pintype="passive"/>
+      <node ref="U2" pin="J1-12" pinfunction="GPIO8" pintype="bidirectional"/>
+      <node ref="U3" pin="3" pinfunction="SCL" pintype="input"/>
+      <node ref="U4" pin="3" pinfunction="SCL" pintype="input"/>
+      <node ref="U5" pin="3" pinfunction="SCL" pintype="input"/>
+      <node ref="U6" pin="3" pinfunction="SCL" pintype="input"/>
+      <node ref="X1" pin="12" pinfunction="Pin_12" pintype="passive"/>
+      <node ref="X3" pin="3" pinfunction="Pin_3" pintype="passive"/>
+    </net>
+    <net code="15" name="I2C_SDA">
+      <node ref="P3" pin="4" pinfunction="Pin_4" pintype="passive"/>
+      <node ref="P4" pin="4" pinfunction="Pin_4" pintype="passive"/>
+      <node ref="P5" pin="4" pinfunction="Pin_4" pintype="passive"/>
+      <node ref="U2" pin="J1-15" pinfunction="GPIO9" pintype="bidirectional"/>
+      <node ref="U3" pin="4" pinfunction="SDA" pintype="bidirectional"/>
+      <node ref="U4" pin="4" pinfunction="SDA" pintype="bidirectional"/>
+      <node ref="U5" pin="4" pinfunction="SDA" pintype="bidirectional"/>
+      <node ref="U6" pin="4" pinfunction="SDA" pintype="bidirectional"/>
+      <node ref="X1" pin="15" pinfunction="Pin_15" pintype="passive"/>
+      <node ref="X3" pin="4" pinfunction="Pin_4" pintype="passive"/>
+    </net>
+    <net code="16" name="LIGHT_B">
+      <node ref="R9" pin="2" pintype="passive"/>
+      <node ref="U2" pin="J1-5" pinfunction="GPIO5" pintype="bidirectional"/>
+      <node ref="X1" pin="5" pinfunction="Pin_5" pintype="passive"/>
+    </net>
+    <net code="17" name="LIGHT_B_LED">
+      <node ref="LED1" pin="3" pinfunction="B" pintype="passive"/>
+      <node ref="P9" pin="3" pinfunction="Pin_3" pintype="passive"/>
+      <node ref="R9" pin="1" pintype="passive"/>
+    </net>
+    <net code="18" name="LIGHT_G">
+      <node ref="R8" pin="2" pintype="passive"/>
+      <node ref="U2" pin="J1-7" pinfunction="GPIO7" pintype="bidirectional"/>
+      <node ref="X1" pin="7" pinfunction="Pin_7" pintype="passive"/>
+    </net>
+    <net code="19" name="LIGHT_G_LED">
+      <node ref="LED1" pin="2" pinfunction="G" pintype="passive"/>
+      <node ref="P9" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="R8" pin="1" pintype="passive"/>
+    </net>
+    <net code="20" name="LIGHT_R">
+      <node ref="R7" pin="2" pintype="passive"/>
+      <node ref="U2" pin="J1-6" pinfunction="GPIO6" pintype="bidirectional"/>
+      <node ref="X1" pin="6" pinfunction="Pin_6" pintype="passive"/>
+    </net>
+    <net code="21" name="LIGHT_R_LED">
+      <node ref="LED1" pin="1" pinfunction="R" pintype="passive"/>
+      <node ref="P9" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="R7" pin="1" pintype="passive"/>
+    </net>
+    <net code="22" name="MQ_AO">
+      <node ref="P7" pin="4" pinfunction="Pin_4" pintype="passive"/>
+      <node ref="R1" pin="1" pintype="passive"/>
+      <node ref="U7" pin="4" pinfunction="AO" pintype="output"/>
+    </net>
+    <net code="23" name="MQ_AO_DIV">
+      <node ref="R1" pin="2" pintype="passive"/>
+      <node ref="R2" pin="1" pintype="passive"/>
+      <node ref="U2" pin="J3-4" pinfunction="GPIO1" pintype="bidirectional"/>
+      <node ref="X2" pin="4" pinfunction="Pin_4" pintype="passive"/>
+    </net>
+    <net code="24" name="MQ_DO">
+      <node ref="P7" pin="3" pinfunction="Pin_3" pintype="passive"/>
+      <node ref="R3" pin="1" pintype="passive"/>
+      <node ref="U7" pin="3" pinfunction="DO" pintype="output"/>
+    </net>
+    <net code="25" name="MQ_DO_DIV">
+      <node ref="R3" pin="2" pintype="passive"/>
+      <node ref="R4" pin="1" pintype="passive"/>
+      <node ref="U2" pin="J3-5" pinfunction="GPIO2" pintype="bidirectional"/>
+      <node ref="X2" pin="5" pinfunction="Pin_5" pintype="passive"/>
+    </net>
+    <net code="26" name="PIR_OUT">
+      <node ref="P6" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="U2" pin="J1-4" pinfunction="GPIO4" pintype="bidirectional"/>
+      <node ref="U8" pin="2" pinfunction="OUT" pintype="output"/>
+      <node ref="X1" pin="4" pinfunction="Pin_4" pintype="passive"/>
+    </net>
+    <net code="27" name="PI_GND">
+      <node ref="A1" pin="2" pinfunction="USB-C_GND" pintype="power_in"/>
+      <node ref="PB1" pin="8" pinfunction="USB2_GND" pintype="power_out"/>
+      <node ref="W1" pin="2" pinfunction="A_GND" pintype="passive"/>
+      <node ref="W1" pin="4" pinfunction="C_GND" pintype="passive"/>
+    </net>
+    <net code="28" name="PI_VBUS">
+      <node ref="A1" pin="1" pinfunction="USB-C_VBUS" pintype="power_in"/>
+      <node ref="PB1" pin="5" pinfunction="USB2_VBUS" pintype="power_out"/>
+      <node ref="W1" pin="1" pinfunction="A_VBUS" pintype="passive"/>
+      <node ref="W1" pin="3" pinfunction="C_VBUS" pintype="passive"/>
+    </net>
+    <net code="29" name="Q1_B">
+      <node ref="Q1" pin="2" pinfunction="B" pintype="input"/>
+      <node ref="R5" pin="1" pintype="passive"/>
+      <node ref="R6" pin="1" pintype="passive"/>
+    </net>
+    <net code="30" name="Q1_C">
+      <node ref="JP1" pin="3" pinfunction="B" pintype="passive"/>
+      <node ref="Q1" pin="1" pinfunction="C" pintype="passive"/>
+    </net>
+    <net code="31" name="RELAY_CTRL">
+      <node ref="JP1" pin="1" pinfunction="A" pintype="passive"/>
+      <node ref="R5" pin="2" pintype="passive"/>
+      <node ref="U2" pin="J1-16" pinfunction="GPIO10" pintype="bidirectional"/>
+      <node ref="X1" pin="16" pinfunction="Pin_16" pintype="passive"/>
+    </net>
+    <net code="32" name="RELAY_IN">
+      <node ref="JP1" pin="2" pinfunction="C" pintype="passive"/>
+      <node ref="K1" pin="1" pinfunction="IN" pintype="input"/>
+      <node ref="P8" pin="1" pinfunction="Pin_1" pintype="passive"/>
+    </net>
+    <net code="33" name="STATUS_B">
+      <node ref="R15" pin="2" pintype="passive"/>
+      <node ref="U2" pin="J1-9" pinfunction="GPIO16" pintype="bidirectional"/>
+      <node ref="X1" pin="9" pinfunction="Pin_9" pintype="passive"/>
+    </net>
+    <net code="34" name="STATUS_B_LED">
+      <node ref="LED3" pin="4" pinfunction="BA" pintype="passive"/>
+      <node ref="P11" pin="4" pinfunction="Pin_4" pintype="passive"/>
+      <node ref="R15" pin="1" pintype="passive"/>
+    </net>
+    <net code="35" name="STATUS_G">
+      <node ref="R14" pin="2" pintype="passive"/>
+      <node ref="U2" pin="J1-8" pinfunction="GPIO15" pintype="bidirectional"/>
+      <node ref="X1" pin="8" pinfunction="Pin_8" pintype="passive"/>
+    </net>
+    <net code="36" name="STATUS_G_LED">
+      <node ref="LED3" pin="3" pinfunction="GA" pintype="passive"/>
+      <node ref="P11" pin="3" pinfunction="Pin_3" pintype="passive"/>
+      <node ref="R14" pin="1" pintype="passive"/>
+    </net>
+    <net code="37" name="STATUS_R">
+      <node ref="R13" pin="2" pintype="passive"/>
+      <node ref="U2" pin="J1-20" pinfunction="GPIO14" pintype="bidirectional"/>
+      <node ref="X1" pin="20" pinfunction="Pin_20" pintype="passive"/>
+    </net>
+    <net code="38" name="STATUS_R_LED">
+      <node ref="LED3" pin="1" pinfunction="RA" pintype="passive"/>
+      <node ref="P11" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="R13" pin="1" pintype="passive"/>
+    </net>
+    <net code="39" name="U2_GPIO3">
+      <node ref="U2" pin="J1-13" pinfunction="GPIO3" pintype="bidirectional"/>
+      <node ref="X1" pin="13" pinfunction="Pin_13" pintype="passive"/>
+    </net>
+    <net code="40" name="U2_GPIO17">
+      <node ref="U2" pin="J1-10" pinfunction="GPIO17" pintype="bidirectional"/>
+      <node ref="X1" pin="10" pinfunction="Pin_10" pintype="passive"/>
+    </net>
+    <net code="41" name="U2_GPIO18">
+      <node ref="U2" pin="J1-11" pinfunction="GPIO18" pintype="bidirectional"/>
+      <node ref="X1" pin="11" pinfunction="Pin_11" pintype="passive"/>
+    </net>
+    <net code="42" name="U2_GPIO46">
+      <node ref="U2" pin="J1-14" pinfunction="GPIO46" pintype="bidirectional"/>
+      <node ref="X1" pin="14" pinfunction="Pin_14" pintype="passive"/>
+    </net>
+    <net code="43" name="U2_J3_06">
+      <node ref="U2" pin="J3-6" pinfunction="GPIO42" pintype="bidirectional"/>
+      <node ref="X2" pin="6" pinfunction="Pin_6" pintype="passive"/>
+    </net>
+    <net code="44" name="U2_J3_07">
+      <node ref="U2" pin="J3-7" pinfunction="GPIO41" pintype="bidirectional"/>
+      <node ref="X2" pin="7" pinfunction="Pin_7" pintype="passive"/>
+    </net>
+    <net code="45" name="U2_J3_08">
+      <node ref="U2" pin="J3-8" pinfunction="GPIO40" pintype="bidirectional"/>
+      <node ref="X2" pin="8" pinfunction="Pin_8" pintype="passive"/>
+    </net>
+    <net code="46" name="U2_J3_09">
+      <node ref="U2" pin="J3-9" pinfunction="GPIO39" pintype="bidirectional"/>
+      <node ref="X2" pin="9" pinfunction="Pin_9" pintype="passive"/>
+    </net>
+    <net code="47" name="U2_J3_10">
+      <node ref="U2" pin="J3-10" pinfunction="GPIO38" pintype="bidirectional"/>
+      <node ref="X2" pin="10" pinfunction="Pin_10" pintype="passive"/>
+    </net>
+    <net code="48" name="U2_J3_11">
+      <node ref="U2" pin="J3-11" pinfunction="GPIO37" pintype="bidirectional"/>
+      <node ref="X2" pin="11" pinfunction="Pin_11" pintype="passive"/>
+    </net>
+    <net code="49" name="U2_J3_12">
+      <node ref="U2" pin="J3-12" pinfunction="GPIO36" pintype="bidirectional"/>
+      <node ref="X2" pin="12" pinfunction="Pin_12" pintype="passive"/>
+    </net>
+    <net code="50" name="U2_J3_13">
+      <node ref="U2" pin="J3-13" pinfunction="GPIO35" pintype="bidirectional"/>
+      <node ref="X2" pin="13" pinfunction="Pin_13" pintype="passive"/>
+    </net>
+    <net code="51" name="U2_J3_14">
+      <node ref="U2" pin="J3-14" pinfunction="GPIO0/BOOT" pintype="bidirectional"/>
+      <node ref="X2" pin="14" pinfunction="Pin_14" pintype="passive"/>
+    </net>
+    <net code="52" name="U2_J3_15">
+      <node ref="U2" pin="J3-15" pinfunction="GPIO45" pintype="bidirectional"/>
+      <node ref="X2" pin="15" pinfunction="Pin_15" pintype="passive"/>
+    </net>
+    <net code="53" name="U2_J3_16">
+      <node ref="U2" pin="J3-16" pinfunction="GPIO48/RGB" pintype="bidirectional"/>
+      <node ref="X2" pin="16" pinfunction="Pin_16" pintype="passive"/>
+    </net>
+    <net code="54" name="U2_J3_17">
+      <node ref="U2" pin="J3-17" pinfunction="GPIO47" pintype="bidirectional"/>
+      <node ref="X2" pin="17" pinfunction="Pin_17" pintype="passive"/>
+    </net>
+    <net code="55" name="U2_J3_18">
+      <node ref="U2" pin="J3-18" pinfunction="GPIO21" pintype="bidirectional"/>
+      <node ref="X2" pin="18" pinfunction="Pin_18" pintype="passive"/>
+    </net>
+    <net code="56" name="U2_J3_19">
+      <node ref="U2" pin="J3-19" pinfunction="GPIO20/USB_D+" pintype="bidirectional"/>
+      <node ref="X2" pin="19" pinfunction="Pin_19" pintype="passive"/>
+    </net>
+    <net code="57" name="U2_J3_20">
+      <node ref="U2" pin="J3-20" pinfunction="GPIO19/USB_D-" pintype="bidirectional"/>
+      <node ref="X2" pin="20" pinfunction="Pin_20" pintype="passive"/>
+    </net>
+    <net code="58" name="U2_RST">
+      <node ref="U2" pin="J1-3" pinfunction="RST" pintype="input"/>
+      <node ref="X1" pin="3" pinfunction="Pin_3" pintype="passive"/>
+    </net>
+    <net code="59" name="U2_RXD0">
+      <node ref="U2" pin="J3-3" pinfunction="U0RXD/GPIO44" pintype="input"/>
+      <node ref="X2" pin="3" pinfunction="Pin_3" pintype="passive"/>
+    </net>
+    <net code="60" name="U2_TXD0">
+      <node ref="U2" pin="J3-2" pinfunction="U0TXD/GPIO43" pintype="output"/>
+      <node ref="X2" pin="2" pinfunction="Pin_2" pintype="passive"/>
+    </net>
+    <net code="61" name="USB1_DM">
+      <node ref="J1" pin="2" pinfunction="D-" pintype="passive"/>
+      <node ref="PB1" pin="2" pinfunction="USB1_D-" pintype="passive"/>
+      <node ref="X4" pin="2" pinfunction="Pin_2" pintype="passive"/>
+    </net>
+    <net code="62" name="USB1_DP">
+      <node ref="J1" pin="3" pinfunction="D+" pintype="passive"/>
+      <node ref="PB1" pin="3" pinfunction="USB1_D+" pintype="passive"/>
+      <node ref="X4" pin="3" pinfunction="Pin_3" pintype="passive"/>
+    </net>
+    <net code="63" name="VBUS">
+      <node ref="F1" pin="1" pintype="passive"/>
+      <node ref="J1" pin="1" pinfunction="VBUS" pintype="passive"/>
+      <node ref="PB1" pin="1" pinfunction="USB1_VBUS" pintype="power_out"/>
+      <node ref="X4" pin="1" pinfunction="Pin_1" pintype="passive"/>
+    </net>
+    <net code="64" name="unconnected-(K1-NC-Pad6)">
+      <node ref="K1" pin="6" pinfunction="NC" pintype="passive+no_connect"/>
+    </net>
+    <net code="65" name="unconnected-(PB1-USB2_D+-Pad7)">
+      <node ref="PB1" pin="7" pinfunction="USB2_D+" pintype="passive+no_connect"/>
+    </net>
+    <net code="66" name="unconnected-(PB1-USB2_D--Pad6)">
+      <node ref="PB1" pin="6" pinfunction="USB2_D-" pintype="passive+no_connect"/>
+    </net>
+  </nets>
+</export>

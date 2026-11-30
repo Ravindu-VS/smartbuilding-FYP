@@ -4,12 +4,12 @@ from datetime import datetime, timedelta
 
 import pytest
 
-from twin.controllers import Decision, Observation, ScheduleController
-from twin.runner import run_episode
-from twin.safety import GuardedController, InputGuard, blocking
-from twin.scenarios import SCENARIOS, ScenarioBuilding, SensorPath
-from twin.spec import build_spec
-from twin.validation import validate_records
+from ai.controllers import Decision, Observation, ScheduleController
+from simulation.runner import run_episode
+from ai.safety import GuardedController, InputGuard, blocking
+from simulation.scenarios import SCENARIOS, ScenarioBuilding, SensorPath
+from simulation.spec import build_spec
+from simulation.validation import validate_records
 
 START = datetime(2026, 3, 2)
 

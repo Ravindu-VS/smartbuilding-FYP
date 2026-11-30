@@ -1,6 +1,6 @@
 # The 26 rooms
 
-Generated from `twin/building_config.py` and `twin/spec.py` (`python -c "from twin.spec import build_spec"`).
+Generated from `simulation/building_config.py` and `simulation/spec.py` (`python -c "from simulation.spec import build_spec"`).
 Room numbers are labels: 101 is the real room, 102-126 the simulated rooms in configuration order. The room id is the
 key used by the code, the API, the store and the 3D twin.
 

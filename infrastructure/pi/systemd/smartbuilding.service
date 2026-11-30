@@ -1,0 +1,18 @@
+# /etc/systemd/system/smartbuilding.service (installed by infrastructure/pi/install.sh)
+# Starts the Pi's edge stack at boot, after Docker, the network and Bluetooth.
+[Unit]
+Description=Smart Building edge stack (Mosquitto, PostgreSQL, edge brain)
+Requires=docker.service
+After=docker.service network-online.target bluetooth.target
+Wants=network-online.target bluetooth.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=@PI_DIR@
+ExecStart=/usr/bin/docker compose up -d --wait --wait-timeout 300
+ExecStop=/usr/bin/docker compose stop
+TimeoutStartSec=420
+
+[Install]
+WantedBy=multi-user.target

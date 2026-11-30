@@ -4,7 +4,7 @@
 # Run on any machine with Node.js 20+:  bash scripts/build_dashboard_for_pi.sh
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-cd "$ROOT/dashboard/fyp-research-twin"
+cd "$ROOT/frontend"
 [ -d node_modules ] || npm ci --no-audit --no-fund
 NEXT_OUTPUT=export NEXT_PUBLIC_EDGE_URL=same-origin npx next build
 rm -rf "$ROOT/dashboard_dist"

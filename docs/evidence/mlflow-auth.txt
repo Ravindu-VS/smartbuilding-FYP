@@ -1,0 +1,17 @@
+# MLflow behind its basic-auth app (infrastructure/mlflow), 29 Nov 2026. docker compose with random secrets:
+# postgres, mlflow, trainer, ml-api, prometheus (images built from this repository).
+
+mlflow log:  ensure_users: MLflow user 'ml-api' created (read-only)
+trainer:     exited 0, room-occupancy version 1 registered (test_f1 0.984)
+ml-api:      /health/ready -> {"ready":true}; POST /predict -> occupancy_probability 0.9845, model room-occupancy v1 @production
+
+GET  /health                                       no login -> 200
+GET  /api/2.0/mlflow/registered-models/search      no login -> 401, admin -> 200
+POST /api/2.0/mlflow/registered-models/delete      ml-api (read-only) -> 403
+Prometheus target mlflow                           up (http://mlflow:5001/metrics), 90 series with job="mlflow"
+port 5001 from the host                            not reachable (not published)
+
+MLflow recreated while the model API ran: one model poll got 401 while the users were being rebuilt; the API kept
+serving version 1 and loaded it again 49 s later (ready the whole time).
+Passwords found in the logs of all five containers: 0.
+Not run here: the Kubernetes manifests with auth (kustomize build passes; the CI kind job deploys them).

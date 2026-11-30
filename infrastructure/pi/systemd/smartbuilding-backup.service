@@ -1,0 +1,10 @@
+# /etc/systemd/system/smartbuilding-backup.service: one backup of the edge database and output folder
+[Unit]
+Description=Smart Building edge backup (pg_dump of the edge store)
+Requires=docker.service
+After=smartbuilding.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=@PI_DIR@
+ExecStart=/usr/bin/docker compose --profile backup run --rm backup

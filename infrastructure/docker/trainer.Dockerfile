@@ -5,9 +5,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_
 WORKDIR /app
 COPY requirements/trainer.txt requirements/trainer.txt
 RUN pip install -r requirements/trainer.txt
-COPY ml/__init__.py ml/common.py ml/drift.py ml/
+COPY ai/__init__.py ai/
+COPY ai/ml/__init__.py ai/ml/common.py ai/ml/drift.py ai/ml/
 COPY mlops/ mlops/
-COPY sbops/ sbops/
+COPY monitoring/__init__.py monitoring/logs.py monitoring/
 COPY data/raw/kaggle_occupancy/ data/raw/kaggle_occupancy/
 RUN useradd --system --uid 10001 --home-dir /app --shell /usr/sbin/nologin app
 USER app

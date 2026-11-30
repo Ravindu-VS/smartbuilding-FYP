@@ -39,11 +39,11 @@ scrape_configs:
     static_configs:
       - targets: ["ingestion:8090"]
 
-  - job_name: mlflow                   # mlflow server --expose-prometheus (request counts and latency)
-    metrics_path: /metrics
+  - job_name: mlflow                   # mlflow server --expose-prometheus (request counts and latency), served
+    metrics_path: /metrics             # without a login on the internal port 5001 (infrastructure/mlflow)
     scrape_interval: 30s
     static_configs:
-      - targets: ["mlflow:5000"]
+      - targets: ["mlflow:5001"]
 
   - job_name: node
     static_configs:
